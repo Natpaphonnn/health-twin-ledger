@@ -71,6 +71,17 @@ def report(tags: list[str] | None = None) -> dict:
         meta = dict(hmeta, n_persons=len({u["person_id"] for u in sub}), n_units=len(sub),
                     note="Haiku eval units restricted to the Sonnet replication persons and questions")
         allm["runs"]["synthea_eval_anthropic__replication_subset"] = {"meta": meta, "metrics": all_metrics(sub, cfg)}
+        # amendment 3 sensitivity: Sonnet units scored with the Haiku eval run's calibrated thresholds
+        from .metrics import ledger_metrics
+
+        hm = allm["runs"]["synthea_eval_anthropic"]["metrics"] if "synthea_eval_anthropic" in allm["runs"] else None
+        if hm:
+            sm = allm["runs"]["synthea_replication_sonnet"]["metrics"]
+            for name, tau, k in (("tolerant", hm["tau_primary"], None), ("strict", hm["tau_alt_rule"], "alt")):
+                lm = ledger_metrics(rep, tau, k, cfg["bootstrap"]["n"], cfg["bootstrap"]["seed"],
+                                    variants=["hybrid", "selfcite", "trace"])
+                sm["sensitivity"][f"haiku_eval_tau_{name}"] = {
+                    v: {x: lm[v][x]["value"] for x in ("precision", "recall", "f1", "false_reassurance_rate")} for v in lm}
     cs = cost_summary()
     allm["cost"] = cs
     METRICS.write_text(json.dumps(allm, indent=1, sort_keys=True) + "\n")

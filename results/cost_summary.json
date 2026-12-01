@@ -7,10 +7,10 @@
    "usd": 11.3862
   },
   "anthropic:claude-sonnet-5-5": {
-   "calls": 1,
-   "input_tokens": 658,
-   "output_tokens": 114,
-   "usd": 0.0025
+   "calls": 9061,
+   "input_tokens": 8481933,
+   "output_tokens": 2480174,
+   "usd": 20.884
   },
   "mock:rule-v1": {
    "calls": 2420,
@@ -19,6 +19,6 @@
    "usd": 0.0
   }
  },
- "calls": 114981,
- "total_usd": 11.3886
+ "calls": 124041,
+ "total_usd": 32.2702
 }
