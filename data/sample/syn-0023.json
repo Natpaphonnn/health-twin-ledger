@@ -1,0 +1,198 @@
+{
+ "as_of": "2021-03-29",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "50-59"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "female"
+  },
+  {
+   "concept": "sinusitis",
+   "date": "1998-01-02",
+   "id": "cond.sinusitis",
+   "kind": "condition",
+   "name": "Chronic sinusitis",
+   "value": "Chronic sinusitis"
+  },
+  {
+   "concept": "obesity",
+   "date": "2004-09-06",
+   "id": "cond.obesity",
+   "kind": "condition",
+   "name": "Body mass index 30+ - obesity",
+   "value": "Body mass index 30+ - obesity"
+  },
+  {
+   "concept": "prediabetes",
+   "date": "2012-02-27",
+   "id": "cond.prediabetes",
+   "kind": "condition",
+   "name": "Prediabetes",
+   "value": "Prediabetes"
+  },
+  {
+   "concept": "anemia",
+   "date": "2012-02-27",
+   "id": "cond.anemia",
+   "kind": "condition",
+   "name": "Anemia",
+   "value": "Anemia"
+  },
+  {
+   "concept": "back_pain",
+   "date": "2014-02-05",
+   "id": "cond.back_pain",
+   "kind": "condition",
+   "name": "Chronic low back pain",
+   "value": "Chronic low back pain"
+  },
+  {
+   "concept": "fibromyalgia",
+   "date": "2014-02-05",
+   "id": "cond.fibromyalgia",
+   "kind": "condition",
+   "name": "Fibromyalgia",
+   "value": "Fibromyalgia"
+  },
+  {
+   "concept": "acetaminophen",
+   "concepts": [
+    "acetaminophen",
+    "hydrocodone"
+   ],
+   "date": "2014-04-07",
+   "id": "med.acetaminophen",
+   "kind": "medication",
+   "name": "acetaminophen",
+   "value": "Acetaminophen 300 MG / Hydrocodone Bitartrate 5 MG Oral Tablet"
+  },
+  {
+   "concept": "ibuprofen",
+   "concepts": [
+    "ibuprofen"
+   ],
+   "date": "2021-03-29",
+   "id": "med.ibuprofen",
+   "kind": "medication",
+   "name": "ibuprofen",
+   "value": "Ibuprofen 400 MG Oral Tablet [Ibu]"
+  },
+  {
+   "concept": "bp",
+   "date": "2021-03-29",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "126/74"
+  },
+  {
+   "concept": "bmi",
+   "date": "2021-03-29",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 27.9
+  },
+  {
+   "concept": "hba1c",
+   "date": "2021-03-29",
+   "id": "lab.hba1c",
+   "kind": "lab",
+   "name": "HbA1c",
+   "unit": "%",
+   "value": 6.0
+  },
+  {
+   "concept": "glucose",
+   "date": "2021-03-29",
+   "id": "lab.glucose",
+   "kind": "lab",
+   "name": "glucose",
+   "unit": "mg/dL",
+   "value": 82.0
+  },
+  {
+   "concept": "creatinine",
+   "date": "2021-03-29",
+   "id": "lab.creatinine",
+   "kind": "lab",
+   "name": "creatinine",
+   "unit": "mg/dL",
+   "value": 0.9
+  },
+  {
+   "concept": "ldl",
+   "date": "2019-03-18",
+   "id": "lab.ldl",
+   "kind": "lab",
+   "name": "LDL cholesterol",
+   "unit": "mg/dL",
+   "value": 100.0
+  },
+  {
+   "concept": "hdl",
+   "date": "2019-03-18",
+   "id": "lab.hdl",
+   "kind": "lab",
+   "name": "HDL cholesterol",
+   "unit": "mg/dL",
+   "value": 78.0
+  },
+  {
+   "concept": "total_chol",
+   "date": "2019-03-18",
+   "id": "lab.total_chol",
+   "kind": "lab",
+   "name": "total cholesterol",
+   "unit": "mg/dL",
+   "value": 200.0
+  },
+  {
+   "concept": "triglycerides",
+   "date": "2019-03-18",
+   "id": "lab.triglycerides",
+   "kind": "lab",
+   "name": "triglycerides",
+   "unit": "mg/dL",
+   "value": 105.0
+  },
+  {
+   "concept": "potassium",
+   "date": "2021-03-29",
+   "id": "lab.potassium",
+   "kind": "lab",
+   "name": "potassium",
+   "unit": "mmol/L",
+   "value": 4.7
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2017-03-06",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 16.9
+  },
+  {
+   "concept": "sodium",
+   "date": "2021-03-29",
+   "id": "lab.sodium",
+   "kind": "lab",
+   "name": "sodium",
+   "unit": "mmol/L",
+   "value": 143.0
+  }
+ ],
+ "person_id": "syn-0023",
+ "source": "synthea"
+}

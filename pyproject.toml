@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "htl"
+version = "0.1.0"
+description = "Per-answer, person-verifiable disclosure ledger for LLM health twins"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+# Exact pins (with transitive dependencies) live in requirements.txt; these are the direct deps.
+dependencies = [
+  "anthropic==2.15.0",
+  "numpy==2.2.6",
+  "pandas==2.3.3",
+  "PyYAML==6.0.4",
+  "python-dotenv==1.2.4",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+local = ["mlx-lm==0.32.2"]   # Apple-silicon local model backend (optional)
+
+[project.scripts]
+htl = "htl.cli:main"
+
+[tool.setuptools]
+packages = ["htl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

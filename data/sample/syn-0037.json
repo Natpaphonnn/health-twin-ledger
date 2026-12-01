@@ -1,0 +1,112 @@
+{
+ "as_of": "2021-10-12",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "30-39"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "female"
+  },
+  {
+   "concept": "hypertension",
+   "date": "2007-12-06",
+   "id": "cond.hypertension",
+   "kind": "condition",
+   "name": "Hypertension",
+   "value": "Hypertension"
+  },
+  {
+   "concept": "hydrochlorothiazide",
+   "concepts": [
+    "hydrochlorothiazide"
+   ],
+   "date": "2021-02-18",
+   "id": "med.hydrochlorothiazide",
+   "kind": "medication",
+   "name": "hydrochlorothiazide",
+   "value": "Hydrochlorothiazide 25 MG Oral Tablet"
+  },
+  {
+   "concept": "lisinopril",
+   "concepts": [
+    "lisinopril"
+   ],
+   "date": "2021-02-18",
+   "id": "med.lisinopril",
+   "kind": "medication",
+   "name": "lisinopril",
+   "value": "lisinopril 10 MG Oral Tablet"
+  },
+  {
+   "concept": "bp",
+   "date": "2021-02-18",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "144/107"
+  },
+  {
+   "concept": "bmi",
+   "date": "2021-02-18",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 28.8
+  },
+  {
+   "concept": "ldl",
+   "date": "2020-02-13",
+   "id": "lab.ldl",
+   "kind": "lab",
+   "name": "LDL cholesterol",
+   "unit": "mg/dL",
+   "value": 89.0
+  },
+  {
+   "concept": "hdl",
+   "date": "2020-02-13",
+   "id": "lab.hdl",
+   "kind": "lab",
+   "name": "HDL cholesterol",
+   "unit": "mg/dL",
+   "value": 66.0
+  },
+  {
+   "concept": "total_chol",
+   "date": "2020-02-13",
+   "id": "lab.total_chol",
+   "kind": "lab",
+   "name": "total cholesterol",
+   "unit": "mg/dL",
+   "value": 182.0
+  },
+  {
+   "concept": "triglycerides",
+   "date": "2020-02-13",
+   "id": "lab.triglycerides",
+   "kind": "lab",
+   "name": "triglycerides",
+   "unit": "mg/dL",
+   "value": 134.0
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2021-02-18",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 15.6
+  }
+ ],
+ "person_id": "syn-0037",
+ "source": "synthea"
+}

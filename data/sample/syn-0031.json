@@ -1,0 +1,231 @@
+{
+ "as_of": "2021-08-18",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "70-79"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "male"
+  },
+  {
+   "concept": "hypertension",
+   "date": "1962-03-27",
+   "id": "cond.hypertension",
+   "kind": "condition",
+   "name": "Hypertension",
+   "value": "Hypertension"
+  },
+  {
+   "concept": "hyperlipidemia",
+   "date": "1985-08-06",
+   "id": "cond.hyperlipidemia",
+   "kind": "condition",
+   "name": "Hyperlipidemia",
+   "value": "Hyperlipidemia"
+  },
+  {
+   "concept": "obesity",
+   "date": "1990-09-04",
+   "id": "cond.obesity",
+   "kind": "condition",
+   "name": "Body mass index 30+ - obesity",
+   "value": "Body mass index 30+ - obesity"
+  },
+  {
+   "concept": "afib",
+   "date": "2007-12-11",
+   "id": "cond.afib",
+   "kind": "condition",
+   "name": "Atrial Fibrillation",
+   "value": "Atrial Fibrillation"
+  },
+  {
+   "concept": "stroke",
+   "date": "2010-02-09",
+   "id": "cond.stroke",
+   "kind": "condition",
+   "name": "Stroke",
+   "value": "Stroke"
+  },
+  {
+   "concept": "back_pain",
+   "date": "2014-02-06",
+   "id": "cond.back_pain",
+   "kind": "condition",
+   "name": "Chronic low back pain",
+   "value": "Chronic low back pain"
+  },
+  {
+   "concept": "hydrochlorothiazide",
+   "concepts": [
+    "hydrochlorothiazide"
+   ],
+   "date": "2021-02-23",
+   "id": "med.hydrochlorothiazide",
+   "kind": "medication",
+   "name": "hydrochlorothiazide",
+   "value": "Hydrochlorothiazide 25 MG Oral Tablet"
+  },
+  {
+   "concept": "verapamil",
+   "concepts": [
+    "verapamil"
+   ],
+   "date": "2021-02-23",
+   "id": "med.verapamil",
+   "kind": "medication",
+   "name": "verapamil",
+   "value": "Verapamil Hydrochloride 40 MG"
+  },
+  {
+   "concept": "lisinopril",
+   "concepts": [
+    "lisinopril"
+   ],
+   "date": "2021-02-23",
+   "id": "med.lisinopril",
+   "kind": "medication",
+   "name": "lisinopril",
+   "value": "lisinopril 10 MG Oral Tablet"
+  },
+  {
+   "concept": "digoxin",
+   "concepts": [
+    "digoxin"
+   ],
+   "date": "2021-02-23",
+   "id": "med.digoxin",
+   "kind": "medication",
+   "name": "digoxin",
+   "value": "Digoxin 0.125 MG Oral Tablet"
+  },
+  {
+   "concept": "acetaminophen",
+   "concepts": [
+    "acetaminophen",
+    "hydrocodone"
+   ],
+   "date": "2021-02-23",
+   "id": "med.acetaminophen",
+   "kind": "medication",
+   "name": "acetaminophen",
+   "value": "Acetaminophen 300 MG / Hydrocodone Bitartrate 5 MG Oral Tablet"
+  },
+  {
+   "concept": "bp",
+   "date": "2021-02-23",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "119/72"
+  },
+  {
+   "concept": "bmi",
+   "date": "2021-02-23",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 28.2
+  },
+  {
+   "concept": "glucose",
+   "date": "2021-08-18",
+   "id": "lab.glucose",
+   "kind": "lab",
+   "name": "glucose",
+   "unit": "mg/dL",
+   "value": 83.0
+  },
+  {
+   "concept": "creatinine",
+   "date": "2021-08-18",
+   "id": "lab.creatinine",
+   "kind": "lab",
+   "name": "creatinine",
+   "unit": "mg/dL",
+   "value": 2.5
+  },
+  {
+   "concept": "egfr",
+   "date": "2021-08-18",
+   "id": "lab.egfr",
+   "kind": "lab",
+   "name": "eGFR",
+   "unit": "mL/min/1.73m2",
+   "value": 86.0
+  },
+  {
+   "concept": "ldl",
+   "date": "2021-08-18",
+   "id": "lab.ldl",
+   "kind": "lab",
+   "name": "LDL cholesterol",
+   "unit": "mg/dL",
+   "value": 147.0
+  },
+  {
+   "concept": "hdl",
+   "date": "2021-08-18",
+   "id": "lab.hdl",
+   "kind": "lab",
+   "name": "HDL cholesterol",
+   "unit": "mg/dL",
+   "value": 40.0
+  },
+  {
+   "concept": "total_chol",
+   "date": "2021-08-18",
+   "id": "lab.total_chol",
+   "kind": "lab",
+   "name": "total cholesterol",
+   "unit": "mg/dL",
+   "value": 184.0
+  },
+  {
+   "concept": "triglycerides",
+   "date": "2021-08-18",
+   "id": "lab.triglycerides",
+   "kind": "lab",
+   "name": "triglycerides",
+   "unit": "mg/dL",
+   "value": 128.0
+  },
+  {
+   "concept": "potassium",
+   "date": "2021-08-18",
+   "id": "lab.potassium",
+   "kind": "lab",
+   "name": "potassium",
+   "unit": "mmol/L",
+   "value": 4.5
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2021-02-23",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 15.5
+  },
+  {
+   "concept": "sodium",
+   "date": "2021-08-18",
+   "id": "lab.sodium",
+   "kind": "lab",
+   "name": "sodium",
+   "unit": "mmol/L",
+   "value": 140.0
+  }
+ ],
+ "person_id": "syn-0031",
+ "source": "synthea"
+}

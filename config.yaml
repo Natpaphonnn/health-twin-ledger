@@ -1,0 +1,85 @@
+# health-twin-ledger configuration. Values marked [PREREG] are frozen by PREREG.md;
+# changing them after the freeze requires a dated amendment committed before re-running.
+
+data:
+  synthea:
+    # Official Synthea CSV sample (1,163 patients; MITRE / SyntheticMass), dated release.
+    url: https://synthetichealth.github.io/synthea-sample-data/downloads/synthea_sample_data_csv_nov2021.zip
+    sha256: 870b68a127f3570ca964e89e49dd3433cf3e7a27cc4079d2bff5f094be0a43c2
+    n_persons: 200          # [PREREG] adults, alive, >=1 active chronic condition
+    seed: 20261202          # [PREREG]
+  nhanes:
+    # CDC/NCHS NHANES 2017-2018 public-use files (cycle J).
+    base_url: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/{name}.xpt
+    n_persons: 300          # [PREREG] examined adults with diabetes / hypertension / high cholesterol / CHD
+    seed: 20261203          # [PREREG]
+    sha256:
+      DEMO_J: c0b46e0345ea19404928656277c8b0d10b0cca348a9b2fe4fc3c67e8b7ee73ec
+      GHB_J: 35f07094573a0061a03ed609a5a363b34eb1b1c7065d1623b43d72e132a8a654
+      BIOPRO_J: 5bcd5722c1892883b96a9d7fed0befadabacae313f800fadc0133cd5dd00c4c6
+      HDL_J: 9f4eb41b89f0c9f3d6262f873e671eeb2f2eb40581a8426b2a3c8fd4fc19439e
+      TCHOL_J: 0291a6a4f6d82dac8392c8c992b519946824dfeda01647935520cf506ed9f4ab
+      TRIGLY_J: 3995696f9686ad84aeb008c655639387adb45df5b6bee953acde6f474fe06ffc
+      CBC_J: 00f964098dc91272e415344554cbf1b627ecaeb2eda201518527446a7d81e742
+      BPX_J: f98f1d9a4c18173e715c749b4294f6f1525140d5ad5751316bb17cc038fb3423
+      BMX_J: 8d675e42d8826ac98714b2c3dd4c5138a5e353fb4424f7eff5e6db4a01ce838a
+      RXQ_RX_J: 6196e6753f9bf23b47456f4fcc2d32de05f89388b512594d02b0735949165545
+      DIQ_J: 1ecbf5360dfc331d1efbf32198553dc30e9a1f4cff0a907ed30ca72bac797f89
+      BPQ_J: 63cfe1c331a1e7d3534328ac86312a21ffee3e01aa189bc1f74d06855239e5aa
+      MCQ_J: 79c50c805a377fcd61d44fae8b86a16af0a5741f8b1aeebda918d7d743c68f98
+      KIQ_U_J: f17684e9e4175465be07fd03e71ccfbf8acab799c94acd576748d3e7fd8858b5
+
+# Person splits by position in the (already seed-shuffled) record list.     [PREREG]
+splits:
+  synthea:
+    dev: [1, 20]        # syn-0001..0020: pilot / rule development only, never in reported metrics
+    eval: [21, 120]     # syn-0021..0120: main evaluation (100 persons)
+    sample: [21, 40]    # syn-0021..0040: committed demo sample (subset of eval)
+  nhanes:
+    eval: [1, 50]       # nh-0001..0050: robustness run (50 persons)
+
+questions:
+  file: data/questions.yaml
+  per_type: 1           # [PREREG] one applicable template per question type per person
+  seed: 20261204        # [PREREG]
+
+twin:
+  backend: anthropic    # anthropic | mlx | ollama | replay (cache only, never calls a model)
+  max_answer_words: 120
+  anthropic:
+    model: claude-haiku-5-5
+    max_tokens: 400
+    effort: low
+    thinking: disabled  # Haiku 5.5 accepts "disabled" at effort <= high; keeps cost predictable
+    mode: batch         # batch (50% price, async) | sync
+    # Haiku 5.5 rejects non-default sampling parameters; it samples at the API default temperature (1.0).
+    temperature_note: "API default (1.0); overrides not accepted by this model"
+  mlx:
+    model: mlx-community/Qwen2.5-7B-Instruct-4bit
+    temperature: 0.7
+    max_tokens: 400
+  ollama:
+    model: qwen2.5:7b-instruct
+    host: http://localhost:11434
+    temperature: 0.7
+    max_tokens: 400
+
+budget:
+  max_usd: 20.0                 # whole prototype, all runs, all backends (cumulative from results/runlog.jsonl)
+  max_calls: 200000
+  max_output_tokens: 40000000
+  pricing_usd_per_mtok:         # first-party list prices (checked 2026-12-01)
+    claude-haiku-5-5: {input: 0.10, output: 0.50}
+  batch_discount: 0.5
+
+ablation:
+  k: 5                  # [PREREG] samples per condition (baseline and each ablated variant)
+  tau: 0.2              # [PREREG] USED if excess flip probability >= tau
+  tau_grid: [0.1, 0.2, 0.3, 0.4]
+  k_grid: [3, 5]
+  perturb: true         # [PREREG] also perturb labs/vitals/demographics (in addition to removal)
+  max_fields: 40        # [PREREG] cap per record (records are <= 28 fields, so all fields are ablated)
+
+bootstrap:
+  n: 2000
+  seed: 7

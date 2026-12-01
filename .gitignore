@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- health-twin-ledger ---
+.env
+data/raw/
+data/generated/
+*.parquet
+results/cache/*
+!results/cache/demo_responses.jsonl
+.DS_Store
+results/runlog.jsonl
+results/batches/
+*.egg-info/

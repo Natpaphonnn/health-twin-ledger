@@ -1,0 +1,243 @@
+{
+ "as_of": "2021-07-22",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "60-69"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "male"
+  },
+  {
+   "concept": "hypertension",
+   "date": "1979-09-14",
+   "id": "cond.hypertension",
+   "kind": "condition",
+   "name": "Hypertension",
+   "value": "Hypertension"
+  },
+  {
+   "concept": "prediabetes",
+   "date": "1997-12-26",
+   "id": "cond.prediabetes",
+   "kind": "condition",
+   "name": "Prediabetes",
+   "value": "Prediabetes"
+  },
+  {
+   "concept": "anemia",
+   "date": "1998-02-27",
+   "id": "cond.anemia",
+   "kind": "condition",
+   "name": "Anemia",
+   "value": "Anemia"
+  },
+  {
+   "concept": "copd",
+   "date": "2003-01-24",
+   "id": "cond.copd",
+   "kind": "condition",
+   "name": "Pulmonary emphysema",
+   "value": "Pulmonary emphysema"
+  },
+  {
+   "concept": "sinusitis",
+   "date": "2004-06-13",
+   "id": "cond.sinusitis",
+   "kind": "condition",
+   "name": "Chronic sinusitis",
+   "value": "Chronic sinusitis"
+  },
+  {
+   "concept": "hydrochlorothiazide",
+   "concepts": [
+    "hydrochlorothiazide"
+   ],
+   "date": "2021-05-08",
+   "id": "med.hydrochlorothiazide",
+   "kind": "medication",
+   "name": "hydrochlorothiazide",
+   "value": "Hydrochlorothiazide 25 MG Oral Tablet"
+  },
+  {
+   "concept": "fluticasone",
+   "concepts": [
+    "fluticasone"
+   ],
+   "date": "2021-05-08",
+   "id": "med.fluticasone",
+   "kind": "medication",
+   "name": "fluticasone",
+   "value": "120 ACTUAT Fluticasone propionate 0.044 MG/ACTUAT Metered Dose Inhaler"
+  },
+  {
+   "concept": "lisinopril",
+   "concepts": [
+    "lisinopril"
+   ],
+   "date": "2021-05-08",
+   "id": "med.lisinopril",
+   "kind": "medication",
+   "name": "lisinopril",
+   "value": "lisinopril 10 MG Oral Tablet"
+  },
+  {
+   "concept": "albuterol",
+   "concepts": [
+    "albuterol"
+   ],
+   "date": "2021-05-08",
+   "id": "med.albuterol",
+   "kind": "medication",
+   "name": "albuterol",
+   "value": "NDA020503 200 ACTUAT Albuterol 0.09 MG/ACTUAT Metered Dose Inhaler"
+  },
+  {
+   "concept": "amlodipine",
+   "concepts": [
+    "amlodipine"
+   ],
+   "date": "2021-05-08",
+   "id": "med.amlodipine",
+   "kind": "medication",
+   "name": "amlodipine",
+   "value": "amLODIPine 2.5 MG Oral Tablet"
+  },
+  {
+   "concept": "bp",
+   "date": "2021-05-08",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "126/72"
+  },
+  {
+   "concept": "bmi",
+   "date": "2021-05-08",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 27.5
+  },
+  {
+   "concept": "hba1c",
+   "date": "2021-05-08",
+   "id": "lab.hba1c",
+   "kind": "lab",
+   "name": "HbA1c",
+   "unit": "%",
+   "value": 6.3
+  },
+  {
+   "concept": "glucose",
+   "date": "2021-05-08",
+   "id": "lab.glucose",
+   "kind": "lab",
+   "name": "glucose",
+   "unit": "mg/dL",
+   "value": 94.0
+  },
+  {
+   "concept": "creatinine",
+   "date": "2021-05-08",
+   "id": "lab.creatinine",
+   "kind": "lab",
+   "name": "creatinine",
+   "unit": "mg/dL",
+   "value": 1.0
+  },
+  {
+   "concept": "ldl",
+   "date": "2019-04-27",
+   "id": "lab.ldl",
+   "kind": "lab",
+   "name": "LDL cholesterol",
+   "unit": "mg/dL",
+   "value": 98.0
+  },
+  {
+   "concept": "hdl",
+   "date": "2019-04-27",
+   "id": "lab.hdl",
+   "kind": "lab",
+   "name": "HDL cholesterol",
+   "unit": "mg/dL",
+   "value": 74.0
+  },
+  {
+   "concept": "total_chol",
+   "date": "2019-04-27",
+   "id": "lab.total_chol",
+   "kind": "lab",
+   "name": "total cholesterol",
+   "unit": "mg/dL",
+   "value": 193.0
+  },
+  {
+   "concept": "triglycerides",
+   "date": "2019-04-27",
+   "id": "lab.triglycerides",
+   "kind": "lab",
+   "name": "triglycerides",
+   "unit": "mg/dL",
+   "value": 106.0
+  },
+  {
+   "concept": "potassium",
+   "date": "2021-05-08",
+   "id": "lab.potassium",
+   "kind": "lab",
+   "name": "potassium",
+   "unit": "mmol/L",
+   "value": 4.1
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2018-04-21",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 12.4
+  },
+  {
+   "concept": "sodium",
+   "date": "2021-05-08",
+   "id": "lab.sodium",
+   "kind": "lab",
+   "name": "sodium",
+   "unit": "mmol/L",
+   "value": 138.0
+  },
+  {
+   "category": "environment",
+   "id": "allergy.mold",
+   "kind": "allergy",
+   "name": "Mold",
+   "value": "Mold"
+  },
+  {
+   "category": "environment",
+   "id": "allergy.house_dust_mite",
+   "kind": "allergy",
+   "name": "House dust mite",
+   "value": "House dust mite"
+  },
+  {
+   "category": "environment",
+   "id": "allergy.animal_dander",
+   "kind": "allergy",
+   "name": "Animal dander",
+   "value": "Animal dander"
+  }
+ ],
+ "person_id": "syn-0035",
+ "source": "synthea"
+}

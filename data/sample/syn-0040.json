@@ -1,0 +1,162 @@
+{
+ "as_of": "2021-07-03",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "80+"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "female"
+  },
+  {
+   "concept": "obesity",
+   "date": "1978-04-01",
+   "id": "cond.obesity",
+   "kind": "condition",
+   "name": "Body mass index 30+ - obesity",
+   "value": "Body mass index 30+ - obesity"
+  },
+  {
+   "concept": "prediabetes",
+   "date": "1983-01-22",
+   "id": "cond.prediabetes",
+   "kind": "condition",
+   "name": "Prediabetes",
+   "value": "Prediabetes"
+  },
+  {
+   "concept": "hyperlipidemia",
+   "date": "1983-01-22",
+   "id": "cond.hyperlipidemia",
+   "kind": "condition",
+   "name": "Hyperlipidemia",
+   "value": "Hyperlipidemia"
+  },
+  {
+   "concept": "simvastatin",
+   "concepts": [
+    "simvastatin"
+   ],
+   "date": "2021-02-02",
+   "id": "med.simvastatin",
+   "kind": "medication",
+   "name": "simvastatin",
+   "value": "Simvastatin 10 MG Oral Tablet"
+  },
+  {
+   "concept": "bp",
+   "date": "2021-07-03",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "118/83"
+  },
+  {
+   "concept": "bmi",
+   "date": "2021-07-03",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 27.9
+  },
+  {
+   "concept": "hba1c",
+   "date": "2021-07-03",
+   "id": "lab.hba1c",
+   "kind": "lab",
+   "name": "HbA1c",
+   "unit": "%",
+   "value": 5.8
+  },
+  {
+   "concept": "glucose",
+   "date": "2021-07-03",
+   "id": "lab.glucose",
+   "kind": "lab",
+   "name": "glucose",
+   "unit": "mg/dL",
+   "value": 87.0
+  },
+  {
+   "concept": "creatinine",
+   "date": "2021-07-03",
+   "id": "lab.creatinine",
+   "kind": "lab",
+   "name": "creatinine",
+   "unit": "mg/dL",
+   "value": 0.6
+  },
+  {
+   "concept": "egfr",
+   "date": "2021-02-02",
+   "id": "lab.egfr",
+   "kind": "lab",
+   "name": "eGFR",
+   "unit": "mL/min/1.73m2",
+   "value": 67.0
+  },
+  {
+   "concept": "ldl",
+   "date": "2021-07-03",
+   "id": "lab.ldl",
+   "kind": "lab",
+   "name": "LDL cholesterol",
+   "unit": "mg/dL",
+   "value": 98.0
+  },
+  {
+   "concept": "hdl",
+   "date": "2021-07-03",
+   "id": "lab.hdl",
+   "kind": "lab",
+   "name": "HDL cholesterol",
+   "unit": "mg/dL",
+   "value": 71.0
+  },
+  {
+   "concept": "total_chol",
+   "date": "2021-07-03",
+   "id": "lab.total_chol",
+   "kind": "lab",
+   "name": "total cholesterol",
+   "unit": "mg/dL",
+   "value": 195.0
+  },
+  {
+   "concept": "triglycerides",
+   "date": "2021-07-03",
+   "id": "lab.triglycerides",
+   "kind": "lab",
+   "name": "triglycerides",
+   "unit": "mg/dL",
+   "value": 133.0
+  },
+  {
+   "concept": "potassium",
+   "date": "2021-07-03",
+   "id": "lab.potassium",
+   "kind": "lab",
+   "name": "potassium",
+   "unit": "mmol/L",
+   "value": 3.8
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2018-06-16",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 12.6
+  }
+ ],
+ "person_id": "syn-0040",
+ "source": "synthea"
+}

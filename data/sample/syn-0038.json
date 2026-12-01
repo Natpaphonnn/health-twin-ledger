@@ -1,0 +1,197 @@
+{
+ "as_of": "2021-10-21",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "50-59"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "female"
+  },
+  {
+   "concept": "diabetes",
+   "date": "2002-10-10",
+   "id": "cond.diabetes",
+   "kind": "condition",
+   "name": "Diabetes",
+   "value": "Diabetes"
+  },
+  {
+   "concept": "diabetic_kidney",
+   "date": "2002-10-10",
+   "id": "cond.diabetic_kidney",
+   "kind": "condition",
+   "name": "Chronic kidney disease stage 1",
+   "value": "Chronic kidney disease stage 1"
+  },
+  {
+   "concept": "diabetic_kidney",
+   "date": "2002-10-10",
+   "id": "cond.diabetic_kidney_2",
+   "kind": "condition",
+   "name": "Diabetic renal disease",
+   "value": "Diabetic renal disease"
+  },
+  {
+   "concept": "hyperlipidemia",
+   "date": "2004-09-02",
+   "id": "cond.hyperlipidemia",
+   "kind": "condition",
+   "name": "Hypertriglyceridemia",
+   "value": "Hypertriglyceridemia"
+  },
+  {
+   "concept": "diabetic_neuropathy",
+   "date": "2004-09-02",
+   "id": "cond.diabetic_neuropathy",
+   "kind": "condition",
+   "name": "Neuropathy due to type 2 diabetes mellitus",
+   "value": "Neuropathy due to type 2 diabetes mellitus"
+  },
+  {
+   "concept": "metabolic_syndrome",
+   "date": "2005-06-16",
+   "id": "cond.metabolic_syndrome",
+   "kind": "condition",
+   "name": "Metabolic syndrome X",
+   "value": "Metabolic syndrome X"
+  },
+  {
+   "concept": "ibuprofen",
+   "concepts": [
+    "ibuprofen"
+   ],
+   "date": "2021-10-21",
+   "id": "med.ibuprofen",
+   "kind": "medication",
+   "name": "ibuprofen",
+   "value": "Ibuprofen 400 MG Oral Tablet [Ibu]"
+  },
+  {
+   "concept": "acetaminophen",
+   "concepts": [
+    "acetaminophen"
+   ],
+   "date": "2021-10-21",
+   "id": "med.acetaminophen",
+   "kind": "medication",
+   "name": "acetaminophen",
+   "value": "Acetaminophen 325 MG Oral Tablet [Tylenol]"
+  },
+  {
+   "concept": "bp",
+   "date": "2021-10-21",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "118/77"
+  },
+  {
+   "concept": "bmi",
+   "date": "2021-10-21",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 27.8
+  },
+  {
+   "concept": "hba1c",
+   "date": "2021-10-21",
+   "id": "lab.hba1c",
+   "kind": "lab",
+   "name": "HbA1c",
+   "unit": "%",
+   "value": 4.0
+  },
+  {
+   "concept": "glucose",
+   "date": "2021-10-21",
+   "id": "lab.glucose",
+   "kind": "lab",
+   "name": "glucose",
+   "unit": "mg/dL",
+   "value": 105.0
+  },
+  {
+   "concept": "creatinine",
+   "date": "2021-10-21",
+   "id": "lab.creatinine",
+   "kind": "lab",
+   "name": "creatinine",
+   "unit": "mg/dL",
+   "value": 1.2
+  },
+  {
+   "concept": "egfr",
+   "date": "2021-10-21",
+   "id": "lab.egfr",
+   "kind": "lab",
+   "name": "eGFR",
+   "unit": "mL/min/1.73m2",
+   "value": 58.0
+  },
+  {
+   "concept": "ldl",
+   "date": "2021-10-21",
+   "id": "lab.ldl",
+   "kind": "lab",
+   "name": "LDL cholesterol",
+   "unit": "mg/dL",
+   "value": 126.0
+  },
+  {
+   "concept": "hdl",
+   "date": "2021-10-21",
+   "id": "lab.hdl",
+   "kind": "lab",
+   "name": "HDL cholesterol",
+   "unit": "mg/dL",
+   "value": 51.0
+  },
+  {
+   "concept": "total_chol",
+   "date": "2021-10-21",
+   "id": "lab.total_chol",
+   "kind": "lab",
+   "name": "total cholesterol",
+   "unit": "mg/dL",
+   "value": 210.0
+  },
+  {
+   "concept": "triglycerides",
+   "date": "2021-10-21",
+   "id": "lab.triglycerides",
+   "kind": "lab",
+   "name": "triglycerides",
+   "unit": "mg/dL",
+   "value": 164.0
+  },
+  {
+   "concept": "potassium",
+   "date": "2021-10-21",
+   "id": "lab.potassium",
+   "kind": "lab",
+   "name": "potassium",
+   "unit": "mmol/L",
+   "value": 4.2
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2018-05-10",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 16.2
+  }
+ ],
+ "person_id": "syn-0038",
+ "source": "synthea"
+}

@@ -1,0 +1,147 @@
+{
+ "as_of": "2021-06-10",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "40-49"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "male"
+  },
+  {
+   "concept": "hypertension",
+   "date": "1997-08-03",
+   "id": "cond.hypertension",
+   "kind": "condition",
+   "name": "Hypertension",
+   "value": "Hypertension"
+  },
+  {
+   "concept": "sinusitis",
+   "date": "2013-09-18",
+   "id": "cond.sinusitis",
+   "kind": "condition",
+   "name": "Chronic sinusitis",
+   "value": "Chronic sinusitis"
+  },
+  {
+   "concept": "back_pain",
+   "date": "2014-02-04",
+   "id": "cond.back_pain",
+   "kind": "condition",
+   "name": "Chronic low back pain",
+   "value": "Chronic low back pain"
+  },
+  {
+   "concept": "neck_pain",
+   "date": "2014-02-04",
+   "id": "cond.neck_pain",
+   "kind": "condition",
+   "name": "Chronic neck pain",
+   "value": "Chronic neck pain"
+  },
+  {
+   "concept": "hydrochlorothiazide",
+   "concepts": [
+    "hydrochlorothiazide"
+   ],
+   "date": "2020-12-13",
+   "id": "med.hydrochlorothiazide",
+   "kind": "medication",
+   "name": "hydrochlorothiazide",
+   "value": "Hydrochlorothiazide 25 MG Oral Tablet"
+  },
+  {
+   "concept": "lisinopril",
+   "concepts": [
+    "lisinopril"
+   ],
+   "date": "2020-12-13",
+   "id": "med.lisinopril",
+   "kind": "medication",
+   "name": "lisinopril",
+   "value": "lisinopril 10 MG Oral Tablet"
+  },
+  {
+   "concept": "amlodipine",
+   "concepts": [
+    "amlodipine"
+   ],
+   "date": "2020-12-13",
+   "id": "med.amlodipine",
+   "kind": "medication",
+   "name": "amlodipine",
+   "value": "amLODIPine 2.5 MG Oral Tablet"
+  },
+  {
+   "concept": "bp",
+   "date": "2020-12-13",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "125/76"
+  },
+  {
+   "concept": "bmi",
+   "date": "2020-12-13",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 30.0
+  },
+  {
+   "concept": "ldl",
+   "date": "2018-12-02",
+   "id": "lab.ldl",
+   "kind": "lab",
+   "name": "LDL cholesterol",
+   "unit": "mg/dL",
+   "value": 89.0
+  },
+  {
+   "concept": "hdl",
+   "date": "2018-12-02",
+   "id": "lab.hdl",
+   "kind": "lab",
+   "name": "HDL cholesterol",
+   "unit": "mg/dL",
+   "value": 72.0
+  },
+  {
+   "concept": "total_chol",
+   "date": "2018-12-02",
+   "id": "lab.total_chol",
+   "kind": "lab",
+   "name": "total cholesterol",
+   "unit": "mg/dL",
+   "value": 190.0
+  },
+  {
+   "concept": "triglycerides",
+   "date": "2018-12-02",
+   "id": "lab.triglycerides",
+   "kind": "lab",
+   "name": "triglycerides",
+   "unit": "mg/dL",
+   "value": 144.0
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2020-12-13",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 12.4
+  }
+ ],
+ "person_id": "syn-0030",
+ "source": "synthea"
+}

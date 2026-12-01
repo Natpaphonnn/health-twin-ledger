@@ -1,0 +1,101 @@
+{
+ "as_of": "2021-08-29",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "30-39"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "female"
+  },
+  {
+   "concept": "hypertension",
+   "date": "2003-05-18",
+   "id": "cond.hypertension",
+   "kind": "condition",
+   "name": "Hypertension",
+   "value": "Hypertension"
+  },
+  {
+   "concept": "hydrochlorothiazide",
+   "concepts": [
+    "hydrochlorothiazide"
+   ],
+   "date": "2021-08-29",
+   "id": "med.hydrochlorothiazide",
+   "kind": "medication",
+   "name": "hydrochlorothiazide",
+   "value": "Hydrochlorothiazide 25 MG Oral Tablet"
+  },
+  {
+   "concept": "bp",
+   "date": "2021-08-29",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "140/79"
+  },
+  {
+   "concept": "bmi",
+   "date": "2021-08-29",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 29.3
+  },
+  {
+   "concept": "ldl",
+   "date": "2021-08-29",
+   "id": "lab.ldl",
+   "kind": "lab",
+   "name": "LDL cholesterol",
+   "unit": "mg/dL",
+   "value": 89.0
+  },
+  {
+   "concept": "hdl",
+   "date": "2021-08-29",
+   "id": "lab.hdl",
+   "kind": "lab",
+   "name": "HDL cholesterol",
+   "unit": "mg/dL",
+   "value": 79.0
+  },
+  {
+   "concept": "total_chol",
+   "date": "2021-08-29",
+   "id": "lab.total_chol",
+   "kind": "lab",
+   "name": "total cholesterol",
+   "unit": "mg/dL",
+   "value": 189.0
+  },
+  {
+   "concept": "triglycerides",
+   "date": "2021-08-29",
+   "id": "lab.triglycerides",
+   "kind": "lab",
+   "name": "triglycerides",
+   "unit": "mg/dL",
+   "value": 108.0
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2021-08-29",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 16.4
+  }
+ ],
+ "person_id": "syn-0021",
+ "source": "synthea"
+}

@@ -1,0 +1,189 @@
+{
+ "as_of": "2021-08-19",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "60-69"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "female"
+  },
+  {
+   "concept": "hypertension",
+   "date": "1978-10-13",
+   "id": "cond.hypertension",
+   "kind": "condition",
+   "name": "Hypertension",
+   "value": "Hypertension"
+  },
+  {
+   "concept": "obesity",
+   "date": "2001-02-16",
+   "id": "cond.obesity",
+   "kind": "condition",
+   "name": "Body mass index 30+ - obesity",
+   "value": "Body mass index 30+ - obesity"
+  },
+  {
+   "concept": "hyperlipidemia",
+   "date": "2009-04-03",
+   "id": "cond.hyperlipidemia",
+   "kind": "condition",
+   "name": "Hyperlipidemia",
+   "value": "Hyperlipidemia"
+  },
+  {
+   "concept": "prediabetes",
+   "date": "2014-05-02",
+   "id": "cond.prediabetes",
+   "kind": "condition",
+   "name": "Prediabetes",
+   "value": "Prediabetes"
+  },
+  {
+   "concept": "anemia",
+   "date": "2015-05-08",
+   "id": "cond.anemia",
+   "kind": "condition",
+   "name": "Anemia",
+   "value": "Anemia"
+  },
+  {
+   "concept": "simvastatin",
+   "concepts": [
+    "simvastatin"
+   ],
+   "date": "2021-04-21",
+   "id": "med.simvastatin",
+   "kind": "medication",
+   "name": "simvastatin",
+   "value": "Simvastatin 10 MG Oral Tablet"
+  },
+  {
+   "concept": "hydrochlorothiazide",
+   "concepts": [
+    "hydrochlorothiazide"
+   ],
+   "date": "2021-06-11",
+   "id": "med.hydrochlorothiazide",
+   "kind": "medication",
+   "name": "hydrochlorothiazide",
+   "value": "Hydrochlorothiazide 25 MG Oral Tablet"
+  },
+  {
+   "concept": "bp",
+   "date": "2021-06-11",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "109/81"
+  },
+  {
+   "concept": "bmi",
+   "date": "2021-06-11",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 28.3
+  },
+  {
+   "concept": "hba1c",
+   "date": "2021-06-11",
+   "id": "lab.hba1c",
+   "kind": "lab",
+   "name": "HbA1c",
+   "unit": "%",
+   "value": 6.0
+  },
+  {
+   "concept": "glucose",
+   "date": "2021-06-11",
+   "id": "lab.glucose",
+   "kind": "lab",
+   "name": "glucose",
+   "unit": "mg/dL",
+   "value": 64.0
+  },
+  {
+   "concept": "creatinine",
+   "date": "2021-06-11",
+   "id": "lab.creatinine",
+   "kind": "lab",
+   "name": "creatinine",
+   "unit": "mg/dL",
+   "value": 1.1
+  },
+  {
+   "concept": "egfr",
+   "date": "2021-04-21",
+   "id": "lab.egfr",
+   "kind": "lab",
+   "name": "eGFR",
+   "unit": "mL/min/1.73m2",
+   "value": 80.0
+  },
+  {
+   "concept": "ldl",
+   "date": "2021-06-11",
+   "id": "lab.ldl",
+   "kind": "lab",
+   "name": "LDL cholesterol",
+   "unit": "mg/dL",
+   "value": 83.0
+  },
+  {
+   "concept": "hdl",
+   "date": "2021-06-11",
+   "id": "lab.hdl",
+   "kind": "lab",
+   "name": "HDL cholesterol",
+   "unit": "mg/dL",
+   "value": 63.0
+  },
+  {
+   "concept": "total_chol",
+   "date": "2021-06-11",
+   "id": "lab.total_chol",
+   "kind": "lab",
+   "name": "total cholesterol",
+   "unit": "mg/dL",
+   "value": 170.0
+  },
+  {
+   "concept": "triglycerides",
+   "date": "2021-06-11",
+   "id": "lab.triglycerides",
+   "kind": "lab",
+   "name": "triglycerides",
+   "unit": "mg/dL",
+   "value": 121.0
+  },
+  {
+   "concept": "potassium",
+   "date": "2021-06-11",
+   "id": "lab.potassium",
+   "kind": "lab",
+   "name": "potassium",
+   "unit": "mmol/L",
+   "value": 4.4
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2017-05-19",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 14.6
+  }
+ ],
+ "person_id": "syn-0033",
+ "source": "synthea"
+}

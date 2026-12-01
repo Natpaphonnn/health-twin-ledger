@@ -1,0 +1,142 @@
+{
+ "as_of": "2021-04-30",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "10-19"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "female"
+  },
+  {
+   "concept": "seizure",
+   "date": "2002-10-02",
+   "id": "cond.seizure",
+   "kind": "condition",
+   "name": "Seizure disorder",
+   "value": "Seizure disorder"
+  },
+  {
+   "concept": "seizure",
+   "date": "2002-10-02",
+   "id": "cond.seizure_2",
+   "kind": "condition",
+   "name": "History of single seizure",
+   "value": "History of single seizure"
+  },
+  {
+   "concept": "back_pain",
+   "date": "2020-04-05",
+   "id": "cond.back_pain",
+   "kind": "condition",
+   "name": "Chronic low back pain",
+   "value": "Chronic low back pain"
+  },
+  {
+   "concept": "neck_pain",
+   "date": "2020-04-05",
+   "id": "cond.neck_pain",
+   "kind": "condition",
+   "name": "Chronic neck pain",
+   "value": "Chronic neck pain"
+  },
+  {
+   "concept": "hypertension",
+   "date": "2020-04-24",
+   "id": "cond.hypertension",
+   "kind": "condition",
+   "name": "Hypertension",
+   "value": "Hypertension"
+  },
+  {
+   "concept": "acetaminophen",
+   "concepts": [
+    "acetaminophen",
+    "hydrocodone"
+   ],
+   "date": "2020-08-18",
+   "id": "med.acetaminophen",
+   "kind": "medication",
+   "name": "acetaminophen",
+   "value": "Acetaminophen 300 MG / Hydrocodone Bitartrate 5 MG Oral Tablet"
+  },
+  {
+   "concept": "contraceptive",
+   "concepts": [
+    "contraceptive"
+   ],
+   "date": "2021-02-02",
+   "id": "med.contraceptive",
+   "kind": "medication",
+   "name": "contraceptive",
+   "value": "Levora 0.15/30 28 Day Pack"
+  },
+  {
+   "concept": "tramadol",
+   "concepts": [
+    "tramadol"
+   ],
+   "date": "2021-04-30",
+   "id": "med.tramadol",
+   "kind": "medication",
+   "name": "tramadol",
+   "value": "tramadol hydrochloride 50 MG Oral Tablet"
+  },
+  {
+   "concept": "lisinopril",
+   "concepts": [
+    "lisinopril"
+   ],
+   "date": "2021-04-30",
+   "id": "med.lisinopril",
+   "kind": "medication",
+   "name": "lisinopril",
+   "value": "lisinopril 10 MG Oral Tablet"
+  },
+  {
+   "concept": "hydrocodone",
+   "concepts": [
+    "hydrocodone"
+   ],
+   "date": "2021-04-30",
+   "id": "med.hydrocodone",
+   "kind": "medication",
+   "name": "hydrocodone",
+   "value": "12 HR Hydrocodone Bitartrate 10 MG Extended Release Oral Capsule"
+  },
+  {
+   "concept": "bp",
+   "date": "2021-04-30",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "123/80"
+  },
+  {
+   "concept": "bmi",
+   "date": "2021-04-30",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 19.5
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2018-04-13",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 15.4
+  }
+ ],
+ "person_id": "syn-0022",
+ "source": "synthea"
+}

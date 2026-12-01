@@ -1,0 +1,143 @@
+{
+ "as_of": "2021-08-17",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "20-29"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "female"
+  },
+  {
+   "concept": "migraine",
+   "date": "2007-09-05",
+   "id": "cond.migraine",
+   "kind": "condition",
+   "name": "Chronic intractable migraine without aura",
+   "value": "Chronic intractable migraine without aura"
+  },
+  {
+   "concept": "chronic_pain",
+   "date": "2007-11-09",
+   "id": "cond.chronic_pain",
+   "kind": "condition",
+   "name": "Chronic pain",
+   "value": "Chronic pain"
+  },
+  {
+   "concept": "hypertension",
+   "date": "2011-06-21",
+   "id": "cond.hypertension",
+   "kind": "condition",
+   "name": "Hypertension",
+   "value": "Hypertension"
+  },
+  {
+   "concept": "drug_use",
+   "date": "2018-01-09",
+   "id": "cond.drug_use",
+   "kind": "condition",
+   "name": "Drug overdose",
+   "value": "Drug overdose"
+  },
+  {
+   "concept": "diphenhydramine",
+   "concepts": [
+    "diphenhydramine"
+   ],
+   "date": "1994-10-21",
+   "id": "med.diphenhydramine",
+   "kind": "medication",
+   "name": "diphenhydramine",
+   "value": "diphenhydrAMINE Hydrochloride 25 MG Oral Tablet"
+  },
+  {
+   "concept": "epinephrine",
+   "concepts": [
+    "epinephrine"
+   ],
+   "date": "1994-10-21",
+   "id": "med.epinephrine",
+   "kind": "medication",
+   "name": "epinephrine",
+   "value": "NDA020800 0.3 ML Epinephrine 1 MG/ML Auto-Injector"
+  },
+  {
+   "concept": "lisinopril",
+   "concepts": [
+    "lisinopril"
+   ],
+   "date": "2021-08-17",
+   "id": "med.lisinopril",
+   "kind": "medication",
+   "name": "lisinopril",
+   "value": "lisinopril 10 MG Oral Tablet"
+  },
+  {
+   "concept": "amlodipine",
+   "concepts": [
+    "amlodipine"
+   ],
+   "date": "2021-08-17",
+   "id": "med.amlodipine",
+   "kind": "medication",
+   "name": "amlodipine",
+   "value": "amLODIPine 2.5 MG Oral Tablet"
+  },
+  {
+   "concept": "bp",
+   "date": "2021-08-17",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "187/115"
+  },
+  {
+   "concept": "bmi",
+   "date": "2021-08-17",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 23.7
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2019-08-06",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 13.7
+  },
+  {
+   "category": "environment",
+   "id": "allergy.mold",
+   "kind": "allergy",
+   "name": "Mold",
+   "value": "Mold"
+  },
+  {
+   "category": "environment",
+   "id": "allergy.house_dust_mite",
+   "kind": "allergy",
+   "name": "House dust mite",
+   "value": "House dust mite"
+  },
+  {
+   "category": "environment",
+   "id": "allergy.animal_dander",
+   "kind": "allergy",
+   "name": "Animal dander",
+   "value": "Animal dander"
+  }
+ ],
+ "person_id": "syn-0028",
+ "source": "synthea"
+}

@@ -1,0 +1,151 @@
+{
+ "as_of": "2021-07-13",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "40-49"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "female"
+  },
+  {
+   "concept": "obesity",
+   "date": "1983-07-28",
+   "id": "cond.obesity",
+   "kind": "condition",
+   "name": "Body mass index 30+ - obesity",
+   "value": "Body mass index 30+ - obesity"
+  },
+  {
+   "concept": "prediabetes",
+   "date": "2016-07-28",
+   "id": "cond.prediabetes",
+   "kind": "condition",
+   "name": "Prediabetes",
+   "value": "Prediabetes"
+  },
+  {
+   "concept": "anemia",
+   "date": "2018-08-02",
+   "id": "cond.anemia",
+   "kind": "condition",
+   "name": "Anemia",
+   "value": "Anemia"
+  },
+  {
+   "concept": "bp",
+   "date": "2020-12-17",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "106/88"
+  },
+  {
+   "concept": "bmi",
+   "date": "2020-12-17",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 24.4
+  },
+  {
+   "concept": "hba1c",
+   "date": "2020-12-17",
+   "id": "lab.hba1c",
+   "kind": "lab",
+   "name": "HbA1c",
+   "unit": "%",
+   "value": 6.0
+  },
+  {
+   "concept": "glucose",
+   "date": "2020-12-17",
+   "id": "lab.glucose",
+   "kind": "lab",
+   "name": "glucose",
+   "unit": "mg/dL",
+   "value": 78.0
+  },
+  {
+   "concept": "creatinine",
+   "date": "2020-12-17",
+   "id": "lab.creatinine",
+   "kind": "lab",
+   "name": "creatinine",
+   "unit": "mg/dL",
+   "value": 0.7
+  },
+  {
+   "concept": "ldl",
+   "date": "2018-08-02",
+   "id": "lab.ldl",
+   "kind": "lab",
+   "name": "LDL cholesterol",
+   "unit": "mg/dL",
+   "value": 88.0
+  },
+  {
+   "concept": "hdl",
+   "date": "2018-08-02",
+   "id": "lab.hdl",
+   "kind": "lab",
+   "name": "HDL cholesterol",
+   "unit": "mg/dL",
+   "value": 69.0
+  },
+  {
+   "concept": "total_chol",
+   "date": "2018-08-02",
+   "id": "lab.total_chol",
+   "kind": "lab",
+   "name": "total cholesterol",
+   "unit": "mg/dL",
+   "value": 180.0
+  },
+  {
+   "concept": "triglycerides",
+   "date": "2018-08-02",
+   "id": "lab.triglycerides",
+   "kind": "lab",
+   "name": "triglycerides",
+   "unit": "mg/dL",
+   "value": 114.0
+  },
+  {
+   "concept": "potassium",
+   "date": "2020-12-17",
+   "id": "lab.potassium",
+   "kind": "lab",
+   "name": "potassium",
+   "unit": "mmol/L",
+   "value": 4.9
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2018-08-02",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 11.2
+  },
+  {
+   "concept": "sodium",
+   "date": "2020-12-17",
+   "id": "lab.sodium",
+   "kind": "lab",
+   "name": "sodium",
+   "unit": "mmol/L",
+   "value": 142.0
+  }
+ ],
+ "person_id": "syn-0027",
+ "source": "synthea"
+}

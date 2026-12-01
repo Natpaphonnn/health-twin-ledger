@@ -1,0 +1,171 @@
+{
+ "as_of": "2021-03-25",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "40-49"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "female"
+  },
+  {
+   "concept": "back_pain",
+   "date": "2014-02-06",
+   "id": "cond.back_pain",
+   "kind": "condition",
+   "name": "Chronic low back pain",
+   "value": "Chronic low back pain"
+  },
+  {
+   "concept": "prediabetes",
+   "date": "2014-06-10",
+   "id": "cond.prediabetes",
+   "kind": "condition",
+   "name": "Prediabetes",
+   "value": "Prediabetes"
+  },
+  {
+   "concept": "anemia",
+   "date": "2014-06-10",
+   "id": "cond.anemia",
+   "kind": "condition",
+   "name": "Anemia",
+   "value": "Anemia"
+  },
+  {
+   "concept": "ferrous_sulfate",
+   "concepts": [
+    "ferrous_sulfate"
+   ],
+   "date": "2014-06-10",
+   "id": "med.ferrous_sulfate",
+   "kind": "medication",
+   "name": "ferrous_sulfate",
+   "value": "ferrous sulfate 325 MG Oral Tablet"
+  },
+  {
+   "concept": null,
+   "concepts": [],
+   "date": "2021-03-05",
+   "id": "med.kyleena_19_5_mg_intrauterine_system",
+   "kind": "medication",
+   "name": "Kyleena 19.5 MG Intrauterine System",
+   "value": "Kyleena 19.5 MG Intrauterine System"
+  },
+  {
+   "concept": "bp",
+   "date": "2020-07-13",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "114/77"
+  },
+  {
+   "concept": "bmi",
+   "date": "2020-03-31",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 30.4
+  },
+  {
+   "concept": "hba1c",
+   "date": "2020-03-31",
+   "id": "lab.hba1c",
+   "kind": "lab",
+   "name": "HbA1c",
+   "unit": "%",
+   "value": 6.1
+  },
+  {
+   "concept": "glucose",
+   "date": "2020-03-31",
+   "id": "lab.glucose",
+   "kind": "lab",
+   "name": "glucose",
+   "unit": "mg/dL",
+   "value": 82.0
+  },
+  {
+   "concept": "creatinine",
+   "date": "2020-03-31",
+   "id": "lab.creatinine",
+   "kind": "lab",
+   "name": "creatinine",
+   "unit": "mg/dL",
+   "value": 0.9
+  },
+  {
+   "concept": "ldl",
+   "date": "2017-06-13",
+   "id": "lab.ldl",
+   "kind": "lab",
+   "name": "LDL cholesterol",
+   "unit": "mg/dL",
+   "value": 62.0
+  },
+  {
+   "concept": "hdl",
+   "date": "2017-06-13",
+   "id": "lab.hdl",
+   "kind": "lab",
+   "name": "HDL cholesterol",
+   "unit": "mg/dL",
+   "value": 74.0
+  },
+  {
+   "concept": "total_chol",
+   "date": "2017-06-13",
+   "id": "lab.total_chol",
+   "kind": "lab",
+   "name": "total cholesterol",
+   "unit": "mg/dL",
+   "value": 162.0
+  },
+  {
+   "concept": "triglycerides",
+   "date": "2017-06-13",
+   "id": "lab.triglycerides",
+   "kind": "lab",
+   "name": "triglycerides",
+   "unit": "mg/dL",
+   "value": 129.0
+  },
+  {
+   "concept": "potassium",
+   "date": "2020-03-31",
+   "id": "lab.potassium",
+   "kind": "lab",
+   "name": "potassium",
+   "unit": "mmol/L",
+   "value": 4.1
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2019-11-12",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 14.3
+  },
+  {
+   "concept": "sodium",
+   "date": "2020-03-31",
+   "id": "lab.sodium",
+   "kind": "lab",
+   "name": "sodium",
+   "unit": "mmol/L",
+   "value": 143.0
+  }
+ ],
+ "person_id": "syn-0029",
+ "source": "synthea"
+}

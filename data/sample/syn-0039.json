@@ -1,0 +1,186 @@
+{
+ "as_of": "2020-12-10",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "40-49"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "male"
+  },
+  {
+   "concept": "obesity",
+   "date": "1993-02-08",
+   "id": "cond.obesity",
+   "kind": "condition",
+   "name": "Body mass index 30+ - obesity",
+   "value": "Body mass index 30+ - obesity"
+  },
+  {
+   "concept": "prediabetes",
+   "date": "2008-02-25",
+   "id": "cond.prediabetes",
+   "kind": "condition",
+   "name": "Prediabetes",
+   "value": "Prediabetes"
+  },
+  {
+   "concept": "diabetes",
+   "date": "2011-02-28",
+   "id": "cond.diabetes",
+   "kind": "condition",
+   "name": "Diabetes",
+   "value": "Diabetes"
+  },
+  {
+   "concept": "hyperlipidemia",
+   "date": "2013-12-16",
+   "id": "cond.hyperlipidemia",
+   "kind": "condition",
+   "name": "Hypertriglyceridemia",
+   "value": "Hypertriglyceridemia"
+  },
+  {
+   "concept": "diabetic_neuropathy",
+   "date": "2013-12-16",
+   "id": "cond.diabetic_neuropathy",
+   "kind": "condition",
+   "name": "Neuropathy due to type 2 diabetes mellitus",
+   "value": "Neuropathy due to type 2 diabetes mellitus"
+  },
+  {
+   "concept": "metabolic_syndrome",
+   "date": "2013-12-16",
+   "id": "cond.metabolic_syndrome",
+   "kind": "condition",
+   "name": "Metabolic syndrome X",
+   "value": "Metabolic syndrome X"
+  },
+  {
+   "concept": "ferrous_sulfate",
+   "concepts": [
+    "ferrous_sulfate"
+   ],
+   "date": "2013-12-16",
+   "id": "med.ferrous_sulfate",
+   "kind": "medication",
+   "name": "ferrous_sulfate",
+   "value": "ferrous sulfate 325 MG Oral Tablet"
+  },
+  {
+   "concept": "bp",
+   "date": "2019-12-30",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "131/85"
+  },
+  {
+   "concept": "bmi",
+   "date": "2019-12-30",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 28.5
+  },
+  {
+   "concept": "hba1c",
+   "date": "2019-12-30",
+   "id": "lab.hba1c",
+   "kind": "lab",
+   "name": "HbA1c",
+   "unit": "%",
+   "value": 7.1
+  },
+  {
+   "concept": "glucose",
+   "date": "2019-12-30",
+   "id": "lab.glucose",
+   "kind": "lab",
+   "name": "glucose",
+   "unit": "mg/dL",
+   "value": 109.0
+  },
+  {
+   "concept": "creatinine",
+   "date": "2019-12-30",
+   "id": "lab.creatinine",
+   "kind": "lab",
+   "name": "creatinine",
+   "unit": "mg/dL",
+   "value": 1.2
+  },
+  {
+   "concept": "egfr",
+   "date": "2019-12-30",
+   "id": "lab.egfr",
+   "kind": "lab",
+   "name": "eGFR",
+   "unit": "mL/min/1.73m2",
+   "value": 146.0
+  },
+  {
+   "concept": "ldl",
+   "date": "2019-12-30",
+   "id": "lab.ldl",
+   "kind": "lab",
+   "name": "LDL cholesterol",
+   "unit": "mg/dL",
+   "value": 136.0
+  },
+  {
+   "concept": "hdl",
+   "date": "2019-12-30",
+   "id": "lab.hdl",
+   "kind": "lab",
+   "name": "HDL cholesterol",
+   "unit": "mg/dL",
+   "value": 55.0
+  },
+  {
+   "concept": "total_chol",
+   "date": "2019-12-30",
+   "id": "lab.total_chol",
+   "kind": "lab",
+   "name": "total cholesterol",
+   "unit": "mg/dL",
+   "value": 227.0
+  },
+  {
+   "concept": "triglycerides",
+   "date": "2019-12-30",
+   "id": "lab.triglycerides",
+   "kind": "lab",
+   "name": "triglycerides",
+   "unit": "mg/dL",
+   "value": 178.0
+  },
+  {
+   "concept": "potassium",
+   "date": "2019-12-30",
+   "id": "lab.potassium",
+   "kind": "lab",
+   "name": "potassium",
+   "unit": "mmol/L",
+   "value": 4.1
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2019-12-30",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 17.4
+  }
+ ],
+ "person_id": "syn-0039",
+ "source": "synthea"
+}

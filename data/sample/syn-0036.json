@@ -1,0 +1,65 @@
+{
+ "as_of": "2021-10-04",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "20-29"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "male"
+  },
+  {
+   "concept": "hypertension",
+   "date": "2018-06-24",
+   "id": "cond.hypertension",
+   "kind": "condition",
+   "name": "Hypertension",
+   "value": "Hypertension"
+  },
+  {
+   "concept": "lisinopril",
+   "concepts": [
+    "lisinopril"
+   ],
+   "date": "2021-10-03",
+   "id": "med.lisinopril",
+   "kind": "medication",
+   "name": "lisinopril",
+   "value": "lisinopril 10 MG Oral Tablet"
+  },
+  {
+   "concept": "bp",
+   "date": "2021-10-03",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "151/111"
+  },
+  {
+   "concept": "bmi",
+   "date": "2021-10-03",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 26.4
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2021-07-11",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 16.8
+  }
+ ],
+ "person_id": "syn-0036",
+ "source": "synthea"
+}

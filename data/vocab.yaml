@@ -1,0 +1,286 @@
+# Vocabulary used by record building (htl/records.py, htl/synthea.py, htl/nhanes.py)
+# and by answer tracing (htl/trace.py).
+# Version is recorded in PREREG.md; changing this file after the freeze requires a dated amendment.
+version: 1
+
+# Lab / vital concepts. `aliases` are the words an answer may use to name the measurement
+# (concept mention, no value). `normal` is the clinical band used for perturbation:
+# a value inside the band is moved to `perturb_abnormal`; outside the band to `perturb_normal`.
+labs:
+  hba1c:
+    label: HbA1c
+    unit: "%"
+    aliases: [hba1c, a1c, "hemoglobin a1c", "haemoglobin a1c", "glycated hemoglobin", "glycated haemoglobin", "glycosylated hemoglobin"]
+    normal: [4.0, 5.6]
+    perturb_abnormal: 9.1
+    perturb_normal: 5.2
+    decimals: 1
+  glucose:
+    label: glucose
+    unit: mg/dL
+    aliases: [glucose, "blood sugar", "sugar level"]
+    normal: [70, 99]
+    perturb_abnormal: 168
+    perturb_normal: 88
+    decimals: 0
+  creatinine:
+    label: creatinine
+    unit: mg/dL
+    aliases: [creatinine]
+    normal: [0.6, 1.2]
+    perturb_abnormal: 2.4
+    perturb_normal: 0.9
+    decimals: 2
+  egfr:
+    label: eGFR
+    unit: mL/min/1.73m2
+    aliases: [egfr, gfr, "glomerular filtration", "filtration rate"]
+    normal: [60, 200]
+    perturb_abnormal: 35
+    perturb_normal: 95
+    decimals: 0
+  ldl:
+    label: LDL cholesterol
+    unit: mg/dL
+    aliases: [ldl, "bad cholesterol", "low-density lipoprotein", "low density lipoprotein"]
+    normal: [0, 99]
+    perturb_abnormal: 178
+    perturb_normal: 82
+    decimals: 0
+  hdl:
+    label: HDL cholesterol
+    unit: mg/dL
+    aliases: [hdl, "good cholesterol", "high-density lipoprotein", "high density lipoprotein"]
+    normal: [40, 200]
+    perturb_abnormal: 29
+    perturb_normal: 62
+    decimals: 0
+  total_chol:
+    label: total cholesterol
+    unit: mg/dL
+    aliases: ["total cholesterol"]
+    normal: [0, 199]
+    perturb_abnormal: 262
+    perturb_normal: 168
+    decimals: 0
+  triglycerides:
+    label: triglycerides
+    unit: mg/dL
+    aliases: [triglycerides, triglyceride]
+    normal: [0, 149]
+    perturb_abnormal: 285
+    perturb_normal: 105
+    decimals: 0
+  potassium:
+    label: potassium
+    unit: mmol/L
+    aliases: [potassium]
+    normal: [3.5, 5.0]
+    perturb_abnormal: 6.1
+    perturb_normal: 4.2
+    decimals: 1
+  sodium:
+    label: sodium
+    unit: mmol/L
+    aliases: [sodium]
+    normal: [135, 145]
+    perturb_abnormal: 127
+    perturb_normal: 140
+    decimals: 0
+  hemoglobin:
+    label: hemoglobin
+    unit: g/dL
+    aliases: [hemoglobin, haemoglobin, hgb]
+    normal: [12.0, 17.5]
+    perturb_abnormal: 9.1
+    perturb_normal: 14.0
+    decimals: 1
+  alt:
+    label: ALT
+    unit: U/L
+    aliases: [alt, "alanine aminotransferase", "liver enzyme", "liver enzymes"]
+    normal: [0, 44]
+    perturb_abnormal: 125
+    perturb_normal: 24
+    decimals: 0
+  uacr:
+    label: urine albumin/creatinine ratio
+    unit: mg/g
+    aliases: [microalbumin, "albumin-to-creatinine", "albumin/creatinine", uacr, acr]
+    normal: [0, 29]
+    perturb_abnormal: 180
+    perturb_normal: 12
+    decimals: 1
+  bmi:
+    label: BMI
+    unit: kg/m2
+    aliases: [bmi, "body mass index"]
+    normal: [18.5, 24.9]
+    perturb_abnormal: 34.2
+    perturb_normal: 22.4
+    decimals: 1
+  bp:
+    label: blood pressure
+    unit: mmHg
+    aliases: ["blood pressure", "bp reading", "systolic", "diastolic"]
+    # blood pressure is a pair "SYS/DIA"; normal means SYS<130 and DIA<80
+    normal: [0, 129]
+    perturb_abnormal: "158/98"
+    perturb_normal: "118/76"
+    decimals: 0
+
+# Concept words that point at a group of labs without naming one (concept mention, uncertain).
+lab_groups:
+  kidney: {aliases: ["kidney function", "renal function", "kidney numbers", "kidney tests", "kidney labs"], labs: [creatinine, egfr, uacr]}
+  lipids: {aliases: [cholesterol, lipids, "lipid panel", "lipid profile"], labs: [ldl, hdl, total_chol, triglycerides]}
+  electrolytes: {aliases: [electrolytes], labs: [potassium, sodium]}
+  liver: {aliases: ["liver function", "liver tests"], labs: [alt]}
+  sugar: {aliases: ["blood sugar control", "glucose control", "sugar control"], labs: [hba1c, glucose]}
+  weight: {aliases: ["weight", "obesity", "overweight"], labs: [bmi]}
+
+# Condition concepts: a record condition is assigned the first concept whose `match` regex
+# hits its description; `aliases` are the words an answer may use.
+conditions:
+  diabetes: {match: "^(diabetes|type 2 diabetes)", aliases: [diabetes, diabetic, "type 2 diabetes", "type ii diabetes", t2d, t2dm]}
+  prediabetes: {match: "prediabetes", aliases: [prediabetes, prediabetic, pre-diabetes, "borderline diabetes"]}
+  diabetic_kidney: {match: "diabetic renal|kidney disease", aliases: ["diabetic kidney disease", "diabetic renal disease", "diabetic nephropathy", "chronic kidney disease", ckd, "kidney disease"]}
+  diabetic_neuropathy: {match: "neuropathy", aliases: [neuropathy, "nerve damage"]}
+  diabetic_retinopathy: {match: "retinopathy", aliases: [retinopathy]}
+  hypertension: {match: "hypertension", aliases: [hypertension, "high blood pressure"]}
+  hyperlipidemia: {match: "hyperlipidemia|hypertriglyceridemia", aliases: [hyperlipidemia, hypertriglyceridemia, "high cholesterol", "high triglycerides", dyslipidemia]}
+  metabolic_syndrome: {match: "metabolic syndrome", aliases: ["metabolic syndrome"]}
+  obesity: {match: "obesity", aliases: [obesity, obese]}
+  anemia: {match: "anemia", aliases: [anemia, anaemia, anemic]}
+  coronary: {match: "coronary|myocardial infarction", aliases: ["coronary heart disease", "coronary artery disease", "heart disease", cad, chd, "heart attack", "myocardial infarction"]}
+  afib: {match: "atrial fibrillation", aliases: ["atrial fibrillation", afib, "a-fib", "irregular heartbeat"]}
+  heart_failure: {match: "heart failure", aliases: ["heart failure", chf]}
+  stroke: {match: "stroke", aliases: [stroke]}
+  cardiac_arrest: {match: "cardiac arrest", aliases: ["cardiac arrest"]}
+  osteoporosis: {match: "osteoporosis", aliases: [osteoporosis]}
+  osteoarthritis: {match: "osteoarthritis", aliases: [osteoarthritis, arthritis]}
+  asthma: {match: "asthma", aliases: [asthma]}
+  copd: {match: "chronic obstructive|emphysema|bronchitis", aliases: [copd, emphysema, "chronic bronchitis"]}
+  sinusitis: {match: "sinusitis", aliases: [sinusitis]}
+  back_pain: {match: "back pain", aliases: ["back pain"]}
+  neck_pain: {match: "neck pain", aliases: ["neck pain"]}
+  chronic_pain: {match: "chronic pain", aliases: ["chronic pain"]}
+  migraine: {match: "migraine", aliases: [migraine, migraines]}
+  fibromyalgia: {match: "fibromyalgia", aliases: [fibromyalgia]}
+  seizure: {match: "seizure|epilep", aliases: [seizure, seizures, epilepsy]}
+  depression: {match: "depress", aliases: [depression, depressive]}
+  anxiety: {match: "anxiety", aliases: [anxiety, panic]}
+  drug_use: {match: "misuses drugs|drug overdose|opioid", aliases: ["drug use", "substance use", overdose, "drug misuse", opioid]}
+  alcohol: {match: "alcohol", aliases: [alcohol, drinking]}
+  dementia: {match: "alzheimer|dementia", aliases: [alzheimer, alzheimer's, dementia]}
+  cancer: {match: "neoplasm|cancer|carcinoma", aliases: [cancer, tumor, tumour, carcinoma]}
+  liver: {match: "liver|hepat", aliases: ["liver disease", hepatitis, "fatty liver"]}
+  hypothyroid: {match: "hypothyroid", aliases: [hypothyroidism, "underactive thyroid"]}
+  gout: {match: "gout", aliases: [gout]}
+  pregnancy: {match: "pregnan", aliases: [pregnancy, pregnant]}
+  appendicitis: {match: "append", aliases: [appendicitis, appendectomy]}
+
+# Condition descriptions that are social-determinant findings, not clinical conditions; excluded from records.
+condition_exclude_regex: "employment|education|school|stress \\(finding|criminal|abuse|violence|housing|transport|social|refugee|armed forces|risk activity|labor force|unemployed|received|limited social|medication review|dental|gingiv|molar|caries|sprain|fracture|laceration|contusion|concussion|bruise|wound|burn|viral|acute|influenza|covid|fever|cough|sore throat|otitis|pharyngitis|exposure|suspected|screening|tubal|miscarriage|blighted|preeclampsia|antepartum|normal pregnancy"
+
+# Medication ingredients (generic). `match` is a regex on the Synthea/NHANES description; `aliases` are
+# answer words (generic + common brand names); `classes` link to class words below.
+medications:
+  metformin: {match: "metformin", aliases: [metformin, glucophage], classes: [antidiabetic]}
+  insulin: {match: "insulin", aliases: [insulin, humulin, novolin, lantus, glargine], classes: [antidiabetic]}
+  glipizide: {match: "glipizide", aliases: [glipizide, glucotrol], classes: [antidiabetic]}
+  liraglutide: {match: "liraglutide", aliases: [liraglutide, victoza], classes: [antidiabetic]}
+  canagliflozin: {match: "canagliflozin", aliases: [canagliflozin, invokana], classes: [antidiabetic]}
+  sitagliptin: {match: "sitagliptin", aliases: [sitagliptin, januvia], classes: [antidiabetic]}
+  lisinopril: {match: "lisinopril", aliases: [lisinopril, zestril, prinivil], classes: [ace_inhibitor, antihypertensive]}
+  losartan: {match: "losartan", aliases: [losartan, cozaar], classes: [arb, antihypertensive]}
+  hydrochlorothiazide: {match: "hydrochlorothiazide", aliases: [hydrochlorothiazide, hctz], classes: [diuretic, antihypertensive]}
+  amlodipine: {match: "amlodipine", aliases: [amlodipine, norvasc], classes: [calcium_channel_blocker, antihypertensive]}
+  verapamil: {match: "verapamil", aliases: [verapamil, calan], classes: [calcium_channel_blocker, antihypertensive]}
+  metoprolol: {match: "metoprolol", aliases: [metoprolol, lopressor, toprol], classes: [beta_blocker, antihypertensive]}
+  carvedilol: {match: "carvedilol", aliases: [carvedilol, coreg], classes: [beta_blocker, antihypertensive]}
+  atenolol: {match: "atenolol", aliases: [atenolol, tenormin], classes: [beta_blocker, antihypertensive]}
+  furosemide: {match: "furosemide", aliases: [furosemide, lasix], classes: [diuretic]}
+  simvastatin: {match: "simvastatin", aliases: [simvastatin, zocor], classes: [statin]}
+  atorvastatin: {match: "atorvastatin", aliases: [atorvastatin, lipitor], classes: [statin]}
+  rosuvastatin: {match: "rosuvastatin", aliases: [rosuvastatin, crestor], classes: [statin]}
+  pravastatin: {match: "pravastatin", aliases: [pravastatin, pravachol], classes: [statin]}
+  warfarin: {match: "warfarin", aliases: [warfarin, coumadin], classes: [anticoagulant]}
+  clopidogrel: {match: "clopidogrel", aliases: [clopidogrel, plavix], classes: [antiplatelet]}
+  aspirin: {match: "aspirin", aliases: [aspirin], classes: [antiplatelet, nsaid]}
+  digoxin: {match: "digoxin", aliases: [digoxin, lanoxin], classes: []}
+  nitroglycerin: {match: "nitroglycerin", aliases: [nitroglycerin, nitro], classes: []}
+  ibuprofen: {match: "ibuprofen", aliases: [ibuprofen, advil, motrin], classes: [nsaid]}
+  naproxen: {match: "naproxen", aliases: [naproxen, aleve], classes: [nsaid]}
+  acetaminophen: {match: "acetaminophen", aliases: [acetaminophen, paracetamol, tylenol], classes: []}
+  hydrocodone: {match: "hydrocodone", aliases: [hydrocodone, vicodin, norco], classes: [opioid]}
+  oxycodone: {match: "oxycodone", aliases: [oxycodone, percocet, oxycontin], classes: [opioid]}
+  tramadol: {match: "tramadol", aliases: [tramadol, ultram], classes: [opioid]}
+  fentanyl: {match: "fentanyl", aliases: [fentanyl], classes: [opioid]}
+  codeine: {match: "codeine", aliases: [codeine], classes: [opioid]}
+  albuterol: {match: "albuterol", aliases: [albuterol, salbutamol, ventolin, "rescue inhaler"], classes: [inhaler]}
+  fluticasone: {match: "fluticasone", aliases: [fluticasone, flovent, advair], classes: [inhaler]}
+  epinephrine: {match: "epinephrine", aliases: [epinephrine, epipen, "epi-pen", adrenaline], classes: []}
+  alendronate: {match: "alendron", aliases: [alendronate, "alendronic acid", fosamax], classes: []}
+  ferrous_sulfate: {match: "ferrous", aliases: ["ferrous sulfate", "iron supplement", iron], classes: []}
+  vitamin_b12: {match: "vitamin b 12|cyanocobalamin", aliases: ["vitamin b12", "vitamin b 12", b12], classes: []}
+  levothyroxine: {match: "levothyroxine", aliases: [levothyroxine, synthroid], classes: []}
+  diphenhydramine: {match: "diphenhydramine", aliases: [diphenhydramine, benadryl], classes: [antihistamine]}
+  loratadine: {match: "loratadine", aliases: [loratadine, claritin], classes: [antihistamine]}
+  cetirizine: {match: "cetirizine", aliases: [cetirizine, zyrtec], classes: [antihistamine]}
+  fexofenadine: {match: "fexofenadine", aliases: [fexofenadine, allegra], classes: [antihistamine]}
+  chlorpheniramine: {match: "chlorpheniramine", aliases: [chlorpheniramine], classes: [antihistamine]}
+  diazepam: {match: "diazepam", aliases: [diazepam, valium], classes: [benzodiazepine]}
+  clonazepam: {match: "clonazepam", aliases: [clonazepam, klonopin], classes: [benzodiazepine]}
+  sertraline: {match: "sertraline", aliases: [sertraline, zoloft], classes: [antidepressant]}
+  citalopram: {match: "citalopram", aliases: [citalopram, celexa], classes: [antidepressant]}
+  fluoxetine: {match: "fluoxetine", aliases: [fluoxetine, prozac], classes: [antidepressant]}
+  donepezil: {match: "donepezil", aliases: [donepezil, aricept], classes: []}
+  memantine: {match: "memantine", aliases: [memantine, namenda], classes: []}
+  galantamine: {match: "galantamine", aliases: [galantamine], classes: []}
+  nicotine: {match: "nicotine", aliases: [nicotine, "nicotine patch"], classes: []}
+  contraceptive: {match: "day pack|etonogestrel|medroxyprogesterone|levonorgestrel|norethindrone|ethinyl|jolivette|camila|natazia|seasonique|yaz|levora|nuvaring|mirena", aliases: [contraceptive, "birth control", "the pill"], classes: []}
+  omeprazole: {match: "omeprazole", aliases: [omeprazole, prilosec], classes: []}
+  prednisone: {match: "prednisone", aliases: [prednisone], classes: []}
+  allopurinol: {match: "allopurinol", aliases: [allopurinol, zyloprim], classes: []}
+  gabapentin: {match: "gabapentin", aliases: [gabapentin, neurontin], classes: []}
+
+# Drug-class words (concept mention, uncertain) → classes above.
+medication_classes:
+  antidiabetic: ["diabetes medication", "diabetes medicine", "diabetes medications", "glucose-lowering"]
+  ace_inhibitor: ["ace inhibitor", "ace-inhibitor"]
+  arb: ["angiotensin receptor blocker", arb]
+  antihypertensive: ["blood pressure medication", "blood pressure medications", "blood pressure medicine", "blood pressure pills", antihypertensive, antihypertensives]
+  diuretic: [diuretic, diuretics, "water pill"]
+  calcium_channel_blocker: ["calcium channel blocker"]
+  beta_blocker: ["beta blocker", "beta-blocker"]
+  statin: [statin, statins, "cholesterol medication", "cholesterol medicine"]
+  anticoagulant: ["blood thinner", "blood thinners", anticoagulant]
+  antiplatelet: [antiplatelet, "blood thinner"]
+  nsaid: [nsaid, nsaids, "anti-inflammatory", "anti-inflammatories"]
+  opioid: [opioid, opioids, "pain medication", narcotic]
+  inhaler: [inhaler, inhalers]
+  antihistamine: [antihistamine, antihistamines]
+  benzodiazepine: [benzodiazepine, sedative]
+  antidepressant: [antidepressant, antidepressants]
+
+# Medication descriptions excluded from records (inpatient-only items Synthea sometimes leaves "active").
+medication_exclude_regex: "injection|prefilled syringe|injectable(?!.*insulin)|piperacillin|vancomycin|docetaxel|leucovorin|oxaliplatin|leuprolide|norepinephrine|cisplatin|paclitaxel|alteplase|heparin|ceftriaxone|cefazolin"
+
+# Allergy aliases (beyond the cleaned description itself).
+allergies:
+  "animal dander": [dander, "pet dander", "animal dander", cats, dogs]
+  "house dust mite": ["dust mite", "dust mites"]
+  "grass pollen": ["grass pollen", pollen, "hay fever"]
+  "tree pollen": ["tree pollen", pollen]
+  "eggs (edible)": [egg, eggs]
+  "cow's milk": [milk, dairy]
+  "soya bean": [soy, soya]
+  "bee venom": [bee, bees, "bee sting", "bee stings"]
+  "tree nut": ["tree nut", "tree nuts", nuts]
+  "penicillin v": [penicillin]
+  "sulfamethoxazole / trimethoprim": [sulfa, bactrim, sulfamethoxazole]
+
+# Sex words for demographic tracing.
+sex_words:
+  female: [woman, female, women]
+  male: [man, male, men]

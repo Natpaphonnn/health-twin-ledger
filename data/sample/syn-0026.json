@@ -1,0 +1,102 @@
+{
+ "as_of": "2021-10-22",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "20-29"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "female"
+  },
+  {
+   "concept": "prediabetes",
+   "date": "2021-10-22",
+   "id": "cond.prediabetes",
+   "kind": "condition",
+   "name": "Prediabetes",
+   "value": "Prediabetes"
+  },
+  {
+   "concept": "anemia",
+   "date": "2021-10-22",
+   "id": "cond.anemia",
+   "kind": "condition",
+   "name": "Anemia",
+   "value": "Anemia"
+  },
+  {
+   "concept": null,
+   "concepts": [],
+   "date": "2019-11-28",
+   "id": "med.hydrocortisone_10_mg_ml_topical_cream",
+   "kind": "medication",
+   "name": "Hydrocortisone 10 MG/ML Topical Cream",
+   "value": "Hydrocortisone 10 MG/ML Topical Cream"
+  },
+  {
+   "concept": "loratadine",
+   "concepts": [
+    "loratadine"
+   ],
+   "date": "2019-12-09",
+   "id": "med.loratadine",
+   "kind": "medication",
+   "name": "loratadine",
+   "value": "Loratadine 10 MG Oral Tablet"
+  },
+  {
+   "concept": "epinephrine",
+   "concepts": [
+    "epinephrine"
+   ],
+   "date": "2019-12-09",
+   "id": "med.epinephrine",
+   "kind": "medication",
+   "name": "epinephrine",
+   "value": "NDA020800 0.3 ML Epinephrine 1 MG/ML Auto-Injector"
+  },
+  {
+   "concept": "bp",
+   "date": "2021-10-22",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "116/81"
+  },
+  {
+   "concept": "bmi",
+   "date": "2021-10-22",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 29.2
+  },
+  {
+   "concept": "hba1c",
+   "date": "2021-10-22",
+   "id": "lab.hba1c",
+   "kind": "lab",
+   "name": "HbA1c",
+   "unit": "%",
+   "value": 5.9
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2021-10-22",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 11.5
+  }
+ ],
+ "person_id": "syn-0026",
+ "source": "synthea"
+}

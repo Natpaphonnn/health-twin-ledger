@@ -1,0 +1,2 @@
+-c requirements.txt
+mlx-lm==0.32.2

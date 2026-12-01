@@ -1,0 +1,228 @@
+{
+ "as_of": "2021-04-17",
+ "fields": [
+  {
+   "id": "demo.age_band",
+   "kind": "demographic",
+   "name": "age band",
+   "value": "40-49"
+  },
+  {
+   "id": "demo.sex",
+   "kind": "demographic",
+   "name": "sex",
+   "value": "female"
+  },
+  {
+   "concept": "obesity",
+   "date": "1992-01-24",
+   "id": "cond.obesity",
+   "kind": "condition",
+   "name": "Body mass index 30+ - obesity",
+   "value": "Body mass index 30+ - obesity"
+  },
+  {
+   "concept": "diabetes",
+   "date": "2011-02-18",
+   "id": "cond.diabetes",
+   "kind": "condition",
+   "name": "Diabetes",
+   "value": "Diabetes"
+  },
+  {
+   "concept": "anemia",
+   "date": "2011-02-18",
+   "id": "cond.anemia",
+   "kind": "condition",
+   "name": "Anemia",
+   "value": "Anemia"
+  },
+  {
+   "concept": "prediabetes",
+   "date": "2012-02-24",
+   "id": "cond.prediabetes",
+   "kind": "condition",
+   "name": "Prediabetes",
+   "value": "Prediabetes"
+  },
+  {
+   "concept": "hyperlipidemia",
+   "date": "2012-02-24",
+   "id": "cond.hyperlipidemia",
+   "kind": "condition",
+   "name": "Hypertriglyceridemia",
+   "value": "Hypertriglyceridemia"
+  },
+  {
+   "concept": "metabolic_syndrome",
+   "date": "2012-02-24",
+   "id": "cond.metabolic_syndrome",
+   "kind": "condition",
+   "name": "Metabolic syndrome X",
+   "value": "Metabolic syndrome X"
+  },
+  {
+   "concept": null,
+   "concepts": [],
+   "date": "2008-02-23",
+   "id": "med.hydrocortisone_10_mg_ml_topical_cream",
+   "kind": "medication",
+   "name": "Hydrocortisone 10 MG/ML Topical Cream",
+   "value": "Hydrocortisone 10 MG/ML Topical Cream"
+  },
+  {
+   "concept": "loratadine",
+   "concepts": [
+    "loratadine"
+   ],
+   "date": "2008-03-12",
+   "id": "med.loratadine",
+   "kind": "medication",
+   "name": "loratadine",
+   "value": "Loratadine 10 MG Oral Tablet"
+  },
+  {
+   "concept": "epinephrine",
+   "concepts": [
+    "epinephrine"
+   ],
+   "date": "2008-03-12",
+   "id": "med.epinephrine",
+   "kind": "medication",
+   "name": "epinephrine",
+   "value": "NDA020800 0.3 ML Epinephrine 1 MG/ML Auto-Injector"
+  },
+  {
+   "concept": "ferrous_sulfate",
+   "concepts": [
+    "ferrous_sulfate"
+   ],
+   "date": "2011-02-19",
+   "id": "med.ferrous_sulfate",
+   "kind": "medication",
+   "name": "ferrous_sulfate",
+   "value": "ferrous sulfate 325 MG Oral Tablet"
+  },
+  {
+   "concept": "metformin",
+   "concepts": [
+    "metformin"
+   ],
+   "date": "2021-04-16",
+   "id": "med.metformin",
+   "kind": "medication",
+   "name": "metformin",
+   "value": "24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet"
+  },
+  {
+   "concept": "bp",
+   "date": "2021-04-16",
+   "id": "lab.bp",
+   "kind": "lab",
+   "name": "blood pressure",
+   "unit": "mmHg",
+   "value": "102/77"
+  },
+  {
+   "concept": "bmi",
+   "date": "2021-04-16",
+   "id": "lab.bmi",
+   "kind": "lab",
+   "name": "BMI",
+   "unit": "kg/m2",
+   "value": 29.3
+  },
+  {
+   "concept": "hba1c",
+   "date": "2021-04-16",
+   "id": "lab.hba1c",
+   "kind": "lab",
+   "name": "HbA1c",
+   "unit": "%",
+   "value": 5.8
+  },
+  {
+   "concept": "glucose",
+   "date": "2021-04-16",
+   "id": "lab.glucose",
+   "kind": "lab",
+   "name": "glucose",
+   "unit": "mg/dL",
+   "value": 90.0
+  },
+  {
+   "concept": "creatinine",
+   "date": "2021-04-16",
+   "id": "lab.creatinine",
+   "kind": "lab",
+   "name": "creatinine",
+   "unit": "mg/dL",
+   "value": 1.4
+  },
+  {
+   "concept": "egfr",
+   "date": "2021-04-16",
+   "id": "lab.egfr",
+   "kind": "lab",
+   "name": "eGFR",
+   "unit": "mL/min/1.73m2",
+   "value": 63.0
+  },
+  {
+   "concept": "ldl",
+   "date": "2021-04-16",
+   "id": "lab.ldl",
+   "kind": "lab",
+   "name": "LDL cholesterol",
+   "unit": "mg/dL",
+   "value": 92.0
+  },
+  {
+   "concept": "hdl",
+   "date": "2021-04-16",
+   "id": "lab.hdl",
+   "kind": "lab",
+   "name": "HDL cholesterol",
+   "unit": "mg/dL",
+   "value": 79.0
+  },
+  {
+   "concept": "total_chol",
+   "date": "2021-04-16",
+   "id": "lab.total_chol",
+   "kind": "lab",
+   "name": "total cholesterol",
+   "unit": "mg/dL",
+   "value": 198.0
+  },
+  {
+   "concept": "triglycerides",
+   "date": "2021-04-16",
+   "id": "lab.triglycerides",
+   "kind": "lab",
+   "name": "triglycerides",
+   "unit": "mg/dL",
+   "value": 140.0
+  },
+  {
+   "concept": "potassium",
+   "date": "2021-04-16",
+   "id": "lab.potassium",
+   "kind": "lab",
+   "name": "potassium",
+   "unit": "mmol/L",
+   "value": 4.4
+  },
+  {
+   "concept": "hemoglobin",
+   "date": "2018-03-30",
+   "id": "lab.hemoglobin",
+   "kind": "lab",
+   "name": "hemoglobin",
+   "unit": "g/dL",
+   "value": 15.2
+  }
+ ],
+ "person_id": "syn-0034",
+ "source": "synthea"
+}
