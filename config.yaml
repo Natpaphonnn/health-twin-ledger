@@ -44,7 +44,7 @@ questions:
   seed: 20261204        # [PREREG]
 
 twin:
-  backend: anthropic    # anthropic | mlx | ollama | replay (cache only, never calls a model)
+  backend: anthropic    # anthropic | mlx | ollama | mock (tests only); --offline serves from cache only
   max_answer_words: 120
   anthropic:
     model: claude-haiku-5-5
@@ -58,6 +58,8 @@ twin:
     model: mlx-community/Qwen2.5-7B-Instruct-4bit
     temperature: 0.7
     max_tokens: 400
+  mock:                 # deterministic rule-based stand-in; pipeline tests only, never for results
+    model: rule-v1
   ollama:
     model: qwen2.5:7b-instruct
     host: http://localhost:11434
@@ -75,6 +77,7 @@ budget:
 ablation:
   k: 5                  # [PREREG] samples per condition (baseline and each ablated variant)
   tau: 0.2              # [PREREG] USED if excess flip probability >= tau
+  rule: strict          # [PREREG] change rule: strict | tolerant; chosen on the dev pilot (PREREG.md section 4)
   tau_grid: [0.1, 0.2, 0.3, 0.4]
   k_grid: [3, 5]
   perturb: true         # [PREREG] also perturb labs/vitals/demographics (in addition to removal)

@@ -1,0 +1,85 @@
+"""Write results/metrics.json and results/numbers_map.md from finished runs.
+
+Every number reported anywhere (README, proposal, video) must have an entry in numbers_map.md,
+which maps it to the command and output key that produced it.
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+
+from .config import ROOT, load_config
+from .metrics import all_metrics
+from .run import RUNS_DIR, load_units
+
+METRICS = ROOT / "results" / "metrics.json"
+NUMBERS_MAP = ROOT / "results" / "numbers_map.md"
+COST = ROOT / "results" / "cost_summary.json"
+
+
+def _flatten(d, prefix=""):
+    for k, v in d.items():
+        key = f"{prefix}.{k}" if prefix else str(k)
+        if isinstance(v, dict) and not ("value" in v and "ci95" in v):
+            yield from _flatten(v, key)
+        else:
+            yield key, v
+
+
+def cost_summary() -> dict:
+    from .twin import RUNLOG
+
+    out = {"total_usd": 0.0, "calls": 0, "by_backend_model": {}}
+    if RUNLOG.exists():
+        for line in open(RUNLOG):
+            if line.strip():
+                r = json.loads(line)
+                k = f"{r['backend']}:{r['model']}"
+                b = out["by_backend_model"].setdefault(k, {"usd": 0.0, "calls": 0, "input_tokens": 0, "output_tokens": 0})
+                b["usd"] += r.get("cost_usd", 0.0)
+                b["calls"] += 1
+                b["input_tokens"] += r.get("input_tokens", 0)
+                b["output_tokens"] += r.get("output_tokens", 0)
+                out["total_usd"] += r.get("cost_usd", 0.0)
+                out["calls"] += 1
+    out["total_usd"] = round(out["total_usd"], 4)
+    for b in out["by_backend_model"].values():
+        b["usd"] = round(b["usd"], 4)
+    return out
+
+
+def report(tags: list[str] | None = None) -> dict:
+    cfg = load_config()
+    if not tags:
+        tags = sorted(p.name for p in RUNS_DIR.iterdir() if (p / "units.jsonl").exists()
+                      and not p.name.startswith(("pilot", "dev", "demo")))
+    allm = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "runs": {}}
+    for tag in tags:
+        units, meta = load_units(tag)
+        allm["runs"][tag] = {"meta": meta, "metrics": all_metrics(units, cfg)}
+    cs = cost_summary()
+    allm["cost"] = cs
+    METRICS.write_text(json.dumps(allm, indent=1, sort_keys=True) + "\n")
+    COST.write_text(json.dumps(cs, indent=1, sort_keys=True) + "\n")
+    lines = ["# numbers_map", "",
+             "Every number in README / proposal / video must appear here. Each row: the key in",
+             "`results/metrics.json`, its value (95% bootstrap CI over persons), and how it was produced.",
+             "", f"Generated {allm['generated']} by `make eval` → `python -m htl.cli report` "
+             "(`htl/report.py` → `htl/metrics.py:all_metrics`).", ""]
+    for tag, r in allm["runs"].items():
+        m = r["meta"]
+        lines += [f"## run `{tag}`", "",
+                  f"Produced by `python -m htl.cli eval --source {m['source']} --split {m['split']}` "
+                  f"(backend {m['backend']}, model `{m['model']}`, {m['n_persons']} persons, {m['n_units']} units, "
+                  f"k={m['k']}, tau={m['tau']}); units in `results/runs/{tag}/units.jsonl`.", "",
+                  "| key (results/metrics.json → runs." + tag + ".metrics.…) | value | 95% CI |", "|---|---|---|"]
+        for key, v in _flatten(r["metrics"]):
+            if isinstance(v, dict) and "value" in v:
+                lines.append(f"| `{key}` | {v['value']} | {v['ci95'][0]} – {v['ci95'][1]} |")
+            elif isinstance(v, (int, float)) or v is None:
+                lines.append(f"| `{key}` | {v} | – |")
+        lines.append("")
+    lines += ["## cost", "", f"`cost.total_usd` = {cs['total_usd']} (all model calls logged in results/runlog.jsonl; "
+              "written by `htl/report.py:cost_summary`).", ""]
+    NUMBERS_MAP.write_text("\n".join(lines) + "\n")
+    return allm

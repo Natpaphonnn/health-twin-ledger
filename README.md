@@ -1,2 +1,118 @@
 # health-twin-ledger
-A per-answer disclosure ledger for LLM health twins: for every answer, list which of a person's own health-record values it used or revealed, and test the ledger by ablation on synthetic (Synthea) and public (NHANES) data.
+
+A **per-answer disclosure ledger** for LLM health twins. For every answer it lists which of a person's
+own health-record values the answer **used** or **revealed**, each with a confidence label. The ledger
+is tested against an **ablation ground truth** on synthetic (Synthea) and public (NHANES) data, and the
+sampling noise of that ground truth is reported alongside it.
+
+> Status (2026-12-01): pipeline and pre-registration done; evaluation runs pending.
+> Every number in this README comes from `results/metrics.json` and has an entry in
+> `results/numbers_map.md`. Until the main run is committed, no results are shown.
+
+## The question
+
+When an LLM "health twin" answers a question about one person, which of that person's own record values
+did the answer use or reveal, and can the person check this independently?
+
+## Why per-answer ledgers matter
+
+A health twin answers questions from a person's whole record. Two privacy questions follow:
+
+- **Revealed:** did a value end up in the text? For example, a note to an employer that mentions a
+  diagnosis.
+- **Used:** did a value change the answer without being printed? For example, kidney function silently
+  driving "don't take ibuprofen".
+
+Existing audits measure what leaks across many queries. A person needs something narrower: *for this
+answer, which of my data did it depend on?* A ledger that misses a used field is worse than no ledger,
+because it falsely reassures. Our headline safety metric is therefore the **false-reassurance rate**:
+the share of truly used fields missing from the ledger.
+
+## How it works
+
+```
+person record (JSON, ~19 fields)  ──►  twin (LLM)  ──►  answer + VERDICT + SOURCES
+                                                         │
+                     ledger (offline, from answer + own record only)
+                     ├─ trace:    values / names found in the answer   → REVEALED (certain / uncertain)
+                     ├─ mention:  "your kidney function", "statin"     → USED? (uncertain)
+                     └─ selfcite: the twin's own SOURCES line           → USED? (uncertain)
+                                                         │
+ground truth (expensive, re-runnable): re-ask k=5 times with each field removed / perturbed;
+USED if the answer's key facts or verdict change more often than the twin's own baseline noise.
+```
+
+Definitions, thresholds and predictions are fixed in [`PREREG.md`](PREREG.md) before any evaluation.
+
+## How to run
+
+```bash
+make setup     # Python >= 3.10 venv with pinned dependencies (requirements.txt)
+make demo      # offline, < 10 min: 20 synthetic persons + cached answers, no API key needed
+make eval      # full evaluation; reuses results/cache/, calls the model only for missing answers
+```
+
+`make eval` first needs `make data` (downloads the SHA-256-pinned Synthea sample and NHANES files). Without
+the full response cache it also needs an `ANTHROPIC_API_KEY` in `.env` (see `.env.example`). Spending is
+capped by `config.yaml` (default US$ 20 for the whole project). `make test` runs the unit tests.
+
+Other useful commands:
+
+```bash
+python -m htl.cli show --tag synthea_eval_anthropic --person syn-0021   # one answer's ledger + ground truth
+python -m htl.cli budget                                               # spend so far vs the cap
+```
+
+## Results
+
+*Pending the pre-registered evaluation run (Synthea: 100 persons × 4 question types; NHANES: 50 persons).*
+
+## Data sources and licences
+
+| Source | What we use | Licence / terms |
+|---|---|---|
+| [Synthea](https://github.com/synthetichealth/synthea) synthetic patients, official CSV sample (Nov 2021, 1,163 patients) | 200 adult records built by `make data`. Only 20 derived records are committed (`data/sample/`) | Synthea software: Apache-2.0. The sample-data repository has no separate licence file; the data are synthetic (no real persons). |
+| [NHANES 2017–2018](https://wwwn.cdc.gov/nchs/nhanes/) (CDC / NCHS) public-use files | 300 records built by `scripts/fetch_nhanes.py`. Raw files and records are never committed | Public domain. NCHS data-use restrictions apply: statistical use only, no attempt to identify respondents, no linkage. |
+| Code, configuration, vocabulary, question set | this repository | MIT |
+
+No real identifiable health data are used anywhere in this project.
+
+## Reproducibility
+
+- Inputs are pinned by SHA-256 (`config.yaml`), and every random choice is seeded.
+- Every model response is cached under `results/cache/` and keyed by (backend, model, prompt hash,
+  sample index). Every call is logged to `results/runlog.jsonl`.
+- The ledger and the change rule are deterministic. Given the cache, `make eval` reproduces
+  `results/metrics.json` exactly.
+- The twin: `claude-haiku-5-5` via the Message Batches API. A local open-weight backend (MLX on Apple
+  silicon, or ollama) uses the same interface for offline experiments.
+
+## Limitations
+
+- **Synthetic data.** Synthea records are simpler and more regular than real records, and NHANES
+  lacks dates and allergies. Results may not transfer to real clinical text.
+- **Ablation as ground truth.** Removing or perturbing one field misses uses that are redundant
+  (e.g. glucose standing in for a removed HbA1c), so USED is a lower bound. Revealing a value counts
+  as a change by construction, so REVEALED fields tend to be USED.
+- **Judge reliability.** The change rule is a deterministic key-fact comparison. Its agreement with
+  blind human labels (Cohen's κ on 50 pairs) is reported, not assumed.
+- **Small k.** USED labels come from k = 5 samples per condition. We report how often labels flip
+  under resampling, rather than treating them as exact.
+- **One twin.** Results are for one model, one prompt, English, and short answers (≤ 120 words).
+- **Matcher heuristics.** The matcher ignores negation and can miss unusual paraphrases. Synonyms are
+  a fixed vocabulary.
+
+## AI-use statement
+
+*[Placeholder: to be written by Nat.]*
+
+## Repository layout
+
+```
+htl/            package: records, synthea/nhanes converters, twin, trace, ablate, ledger, metrics, cli
+data/           vocab.yaml, questions.yaml, sample/ (20 synthetic records), labels/ (judge validation)
+scripts/        fetch_synthea.py, fetch_nhanes.py, prepush_check.sh
+results/        metrics.json, numbers_map.md, cost_summary.json, cache/demo_responses.jsonl
+docs/           video_storyboard.md
+PREREG.md       pre-registration (definitions, metrics, thresholds, predictions)
+```
