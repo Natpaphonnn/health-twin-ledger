@@ -35,9 +35,11 @@ def test_pipeline_mock_deterministic(tmp_path, monkeypatch):
     assert len(units) == 8 and {u["qtype"] for u in units} == {"Q1", "Q2", "Q3", "Q4"}
     for u in units:
         assert len(u["answers"]) == cfg["ablation"]["k"]
-        assert all("excess_max" in s and "excess_max_alt" in s and "instability" in s for s in u["fields"].values())
+        assert all("excess_max" in s and "excess_max_alt" in s and "instability_by_tau" in s for s in u["fields"].values())
+        assert set(u["placebo"]) >= {"excess_primary", "excess_alt"}
     m = all_metrics(units, cfg)
     assert set(m["ledger"]) >= {"trace", "selfcite", "hybrid"}
     assert "alt_rule" in m["sensitivity"] and "Q4" in m["disclosure"]
+    assert set(m["tau_primary"]) == {"Q1", "Q2", "Q3", "Q4"} and all(v >= 0.2 for v in m["tau_primary"].values())
     log = (tmp_path / "runlog.jsonl").read_text().splitlines()
     assert len(log) == len({json.loads(x)["key"] for x in log})  # each response generated once

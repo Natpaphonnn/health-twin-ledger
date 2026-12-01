@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from .ablate import field_stats, label_instability, signature, variants
+from .ablate import TAU_GRID, field_stats, label_instability, signature, variants
 from .config import ROOT
 from .ledger import build_ledger
 from .questions import TYPES, assign_questions, load_questions
@@ -53,10 +53,13 @@ def plan(persons: list[dict], cfg: dict, twin: Twin, demo: bool = False):
         for q in qs:
             meta = {"person": rec["person_id"], "qid": q["id"]}
             base = [twin.request(rec, q["text"], i, **meta, variant="base", field=None) for i in range(k)]
+            # placebo: the unchanged record asked k more times (sample indices k..2k-1) -> null distribution
+            placebo = [twin.request(rec, q["text"], i, **meta, variant="placebo", field=None) for i in range(k, 2 * k)]
             var = {(kind, fid): [twin.request(vrec, q["text"], i, **meta, variant=kind, field=fid) for i in range(k)]
                    for kind, fid, vrec in vlist}
-            units.append({"rec": rec, "q": q, "base": base, "var": var})
+            units.append({"rec": rec, "q": q, "base": base, "var": var, "placebo": placebo})
             reqs.extend(base)
+            reqs.extend(placebo)
             for rs in var.values():
                 reqs.extend(rs)
     return units, reqs
@@ -80,11 +83,21 @@ def evaluate_unit(u: dict, texts: dict[str, str], cfg: dict) -> dict:
     for fid, s in sa.items():
         stats[fid]["excess_max_alt"] = s["excess_max"]
         stats[fid]["d0_alt"] = s["d0"]
-    inst = label_instability(base_sigs, var_sigs, a["tau"], rule=rule,
+    pl_sigs = [signature(texts[r.key], rec, q["text"]) for r in u["placebo"]]
+    placebo = {}
+    for name, rl in (("primary", rule), ("alt", alt)):
+        ps = field_stats(base_sigs, {("remove", "__placebo__"): pl_sigs}, a["tau"], rule=rl)["__placebo__"]
+        placebo[f"excess_{name}"] = ps["excess_max"]
+    for kk in a["k_grid"]:
+        if kk < a["k"]:
+            ps = field_stats(base_sigs, {("remove", "__placebo__"): pl_sigs}, a["tau"], k=kk, rule=rule)
+            placebo[f"excess_k{kk}"] = ps["__placebo__"]["excess_max"]
+    inst = label_instability(base_sigs, var_sigs, a["tau"], rule=rule, taus=TAU_GRID,
                              seed=int(hashlib.sha256((rec["person_id"] + q["id"]).encode()).hexdigest()[:8], 16))
     kinds = {f["id"]: f["kind"] for f in rec["fields"]}
     for fid in stats:
-        stats[fid]["instability"] = inst[fid]
+        stats[fid]["instability"] = inst[fid][a["tau"]]
+        stats[fid]["instability_by_tau"] = {f"{t:.1f}": v for t, v in inst[fid].items()}
         stats[fid]["kind"] = kinds[fid]
     answers = []
     for i, t in enumerate(base_txt):
@@ -96,7 +109,7 @@ def evaluate_unit(u: dict, texts: dict[str, str], cfg: dict) -> dict:
     return {"person_id": rec["person_id"], "source": rec["source"], "qid": q["id"], "qtype": q["type"],
             "question": q["text"], "minimal_disclosure": q.get("minimal_disclosure"),
             "n_fields": len(rec["fields"]), "d0": next(iter(stats.values()))["d0"] if stats else 0.0,
-            "fields": stats, "answers": answers}
+            "fields": stats, "placebo": placebo, "answers": answers}
 
 
 def run(source: str, split: str, cfg: dict, tag: str | None = None, backend: str | None = None,

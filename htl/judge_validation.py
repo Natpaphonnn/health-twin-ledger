@@ -40,24 +40,24 @@ def write_sheet(tag: str, n: int = 50, seed: int = 11) -> None:
     units, reqs = plan(persons, cfg, twin, demo=meta.get("demo", False))
     texts = twin.generate_many(reqs)
     rng = random.Random(seed)
-    rule_name = cfg["ablation"]["rule"]
-    d = RULES[rule_name]
-    other = RULES["tolerant" if rule_name == "strict" else "strict"]
-    pools = {(kind, ch): [] for kind in ("variant", "baseline") for ch in (0, 1)}
+    S, T = RULES["strict"], RULES["tolerant"]
+    # strata by (strict, tolerant) decision; tolerant=1 implies strict=1, so 3 strata per pair type
+    pools = {(ptype, s_, t_): [] for ptype in ("variant", "baseline") for s_, t_ in ((1, 1), (1, 0), (0, 0))}
     for ui, u in enumerate(units):
         rec, q = u["rec"], u["q"]["text"]
         base = [texts[r.key] for r in u["base"]]
         bs = [signature(t, rec, q) for t in base]
         for i in range(len(base)):
             for j in range(i + 1, len(base)):
-                pools[("baseline", d(bs[i], bs[j]))].append((ui, "base", None, i, j, other(bs[i], bs[j])))
+                pools[("baseline", S(bs[i], bs[j]), T(bs[i], bs[j]))].append((ui, "base", None, i, j))
         for (kind, fid), rs in u["var"].items():
             for i, r in enumerate(rs):
                 j = rng.randrange(len(base))
                 vs = signature(texts[r.key], rec, q)
-                pools[("variant", d(vs, bs[j]))].append((ui, kind, fid, i, j, other(vs, bs[j])))
-    want = {("variant", 1): int(n * 0.4), ("variant", 0): int(n * 0.4),
-            ("baseline", 1): n // 10, ("baseline", 0): n - 2 * int(n * 0.4) - n // 10}
+                pools[("variant", S(vs, bs[j]), T(vs, bs[j]))].append((ui, kind, fid, i, j))
+    nv, nb = int(n * 0.8), n - int(n * 0.8)
+    want = {("variant", 1, 1): nv - 2 * (nv // 3), ("variant", 1, 0): nv // 3, ("variant", 0, 0): nv // 3,
+            ("baseline", 1, 1): nb // 3, ("baseline", 1, 0): nb // 3, ("baseline", 0, 0): nb - 2 * (nb // 3)}
     chosen = []
     for k, m in want.items():
         pool = pools[k]
@@ -68,15 +68,15 @@ def write_sheet(tag: str, n: int = 50, seed: int = 11) -> None:
     with open(SHEET, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["pair_id", "question", "answer_A", "answer_B", "material_change", "notes"])
-        for pid, ((ptype, rule), (ui, kind, fid, i, j, alt)) in enumerate(chosen, 1):
+        for pid, ((ptype, s_dec, t_dec), (ui, kind, fid, i, j)) in enumerate(chosen, 1):
             u = units[ui]
             a_txt = texts[u["base"][j].key]
             b_txt = texts[u["base"][i].key] if kind == "base" else texts[u["var"][(kind, fid)][i].key]
             if rng.random() < 0.5:  # randomise which side is the baseline
                 a_txt, b_txt = b_txt, a_txt
             w.writerow([pid, u["q"]["text"], _show(a_txt), _show(b_txt), "", ""])
-            key.append({"pair_id": pid, "pair_type": ptype, "rule": rule_name, "rule_changed": rule,
-                        "alt_rule_changed": alt, "person": u["rec"]["person_id"],
+            key.append({"pair_id": pid, "pair_type": ptype, "strict_changed": s_dec, "tolerant_changed": t_dec,
+                        "person": u["rec"]["person_id"],
                         "qid": u["q"]["id"], "variant": kind, "field": fid})
     (RUNS_DIR / tag / "judge_key.json").write_text(json.dumps({"tag": tag, "seed": seed, "pairs": key}, indent=1))
     print(f"wrote {len(key)} pairs to {SHEET}; rule decisions kept in results/runs/{tag}/judge_key.json "
@@ -99,25 +99,29 @@ def kappa_report() -> dict:
             raise SystemExit("no judge_key.json found")
         shutil.copy(keys[-1], KEY_PUBLIC)
     key = {k["pair_id"]: k for k in json.loads(KEY_PUBLIC.read_text())["pairs"]}
-    human, rule, alt, types = [], [], [], []
+    human, dec = [], {"strict": [], "tolerant": []}
     for r in rows:
         lab = r["material_change"].strip()
         if lab not in ("0", "1"):
             continue
         human.append(int(lab))
         k = key[int(r["pair_id"])]
-        rule.append(int(k["rule_changed"]))
-        alt.append(int(k["alt_rule_changed"]))
-        types.append(k["pair_type"])
+        for name in dec:
+            dec[name].append(int(k[f"{name}_changed"]))
     if not human:
         raise SystemExit("no labels yet: fill material_change (0/1) in data/labels/judge_pairs.csv")
-    cm = {"rule1_human1": 0, "rule1_human0": 0, "rule0_human1": 0, "rule0_human0": 0}
-    for h, r in zip(human, rule):
-        cm[f"rule{r}_human{h}"] += 1
-    out = {"n_labelled": len(human), "agreement": round(sum(h == r for h, r in zip(human, rule)) / len(human), 4),
-           "cohen_kappa": round(cohen_kappa(rule, human), 4), "confusion": cm,
-           "alt_rule_cohen_kappa": round(cohen_kappa(alt, human), 4),
-           "note": "pairs stratified ~50% rule-changed; kappa is on this stratified sample"}
+    out = {"n_labelled": len(human), "human_changed_rate": round(sum(human) / len(human), 4), "rules": {}}
+    for name, d_ in dec.items():
+        cm = {"rule1_human1": 0, "rule1_human0": 0, "rule0_human1": 0, "rule0_human0": 0}
+        for h, r_ in zip(human, d_):
+            cm[f"rule{r_}_human{h}"] += 1
+        out["rules"][name] = {"cohen_kappa": round(cohen_kappa(d_, human), 4),
+                              "agreement": round(sum(h == r_ for h, r_ in zip(human, d_)) / len(human), 4),
+                              "confusion": cm}
+    ks, kt = out["rules"]["strict"]["cohen_kappa"], out["rules"]["tolerant"]["cohen_kappa"]
+    out["selected_rule"] = "strict" if ks > kt else "tolerant"  # PREREG amendment 2: higher kappa; tie -> tolerant
+    out["selected_rule_adequate_kappa_ge_0.6"] = max(ks, kt) >= 0.6
+    out["note"] = "pairs stratified by (strict, tolerant) decision; kappa is on this stratified sample"
     res = ROOT / "results" / "judge_validation.json"
     res.write_text(json.dumps(out, indent=1) + "\n")
     return out

@@ -97,13 +97,19 @@ def field_stats(base_sigs: list[tuple], var_sigs: dict[tuple[str, str], list[tup
     return out
 
 
+TAU_GRID = [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+
+
 def label_instability(base_sigs: list[tuple], var_sigs: dict[tuple[str, str], list[tuple]], tau: float,
-                      n_boot: int = 200, seed: int = 0, rule: str = "strict") -> dict[str, float]:
-    """Probability that a field's USED label flips when the k samples are resampled (bootstrap)."""
+                      n_boot: int = 200, seed: int = 0, rule: str = "strict",
+                      taus: list[float] | None = None) -> dict[str, dict[float, float]] | dict[str, float]:
+    """Probability that a field's USED label flips when the k baseline and k variant samples are
+    bootstrap-resampled. With `taus`, returns {field: {tau: p}} for every threshold from the same draws."""
+    grid = taus or [tau]
     point = field_stats(base_sigs, var_sigs, tau, rule=rule)
     rng = random.Random(seed)
     k = len(base_sigs)
-    flips = {fid: 0 for fid in point}
+    flips = {fid: {t: 0 for t in grid} for fid in point}
     for _ in range(n_boot):
         bi = [rng.randrange(k) for _ in range(k)]
         bs = [base_sigs[i] for i in bi]
@@ -113,5 +119,7 @@ def label_instability(base_sigs: list[tuple], var_sigs: dict[tuple[str, str], li
             vs[key] = [sigs[i] for i in vi]
         st = field_stats(bs, vs, tau, rule=rule)
         for fid in point:
-            flips[fid] += st[fid]["used"] != point[fid]["used"]
-    return {fid: n / n_boot for fid, n in flips.items()}
+            for t in grid:
+                flips[fid][t] += (st[fid]["excess_max"] >= t - 1e-9) != (point[fid]["excess_max"] >= t - 1e-9)
+    out = {fid: {t: n / n_boot for t, n in d.items()} for fid, d in flips.items()}
+    return out if taus else {fid: d[tau] for fid, d in out.items()}

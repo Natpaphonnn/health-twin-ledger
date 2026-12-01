@@ -81,3 +81,21 @@ def test_ledger_metrics_counts():
     assert m["hybrid"]["counts"] == {"tp": 1, "fp": 1, "fn": 1, "answers": 1, "answers_with_used": 1}
     assert m["hybrid"]["false_reassurance_rate"]["value"] == 0.5
     assert m["trace"]["precision"]["value"] == 1.0 and m["trace"]["answer_level_frr"]["value"] == 1.0
+
+
+def test_calibrate_tau_controls_placebo_rate():
+    from htl.metrics import calibrate_tau, used_set
+
+    # Q1: 100 placebo excess values, 10 at 0.3, 4 at 0.5 -> 0.2..0.3 exceed 5%, 0.4 gives 4% -> tau*=0.4
+    units = [{"qtype": "Q1", "placebo": {"excess_primary": x}, "fields": {}} for x in [0.0] * 86 + [0.3] * 10 + [0.5] * 4]
+    units += [{"qtype": "Q2", "placebo": {"excess_primary": 0.0}, "fields": {}} for _ in range(50)]
+    t = calibrate_tau(units, floor=0.2)
+    assert t["Q1"] == 0.4 and t["Q2"] == 0.2 and t["Q3"] == 0.2  # floor; no data for Q3 -> floor
+    u = {"qtype": "Q1", "fields": {"a": {"excess_max": 0.4}, "b": {"excess_max": 0.3}}}
+    assert used_set(u, t) == {"a"} and used_set(u, 0.2) == {"a", "b"}
+
+
+def test_label_instability_grid():
+    A, B = ("NO", frozenset()), ("YES", frozenset())
+    inst = label_instability([A] * 5, {("remove", "f"): [B, B, A, A, A]}, tau=0.2, n_boot=50, taus=[0.2, 0.9])
+    assert set(inst["f"]) == {0.2, 0.9} and inst["f"][0.9] == 0.0

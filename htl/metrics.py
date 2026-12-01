@@ -33,10 +33,47 @@ def _pred(ans: dict, variant: str) -> set[str]:
     raise ValueError(variant)
 
 
-def used_set(u: dict, tau: float, k: int | str | None = None) -> set[str]:
-    """k=None: primary rule at full k; k=int: first k samples; k='alt': the alternative change rule."""
+def used_set(u: dict, tau: float | dict, k: int | str | None = None) -> set[str]:
+    """k=None: primary rule at full k; k=int: first k samples; k='alt': the alternative change rule.
+    tau: a number, or {question type: threshold} (placebo-calibrated, see calibrate_tau)."""
     key = "excess_max" if k is None else ("excess_max_alt" if k == "alt" else f"excess_max_k{k}")
-    return {fid for fid, s in u["fields"].items() if s.get(key, s["excess_max"]) >= tau}
+    t = tau[u["qtype"]] if isinstance(tau, dict) else tau
+    return {fid for fid, s in u["fields"].items() if s.get(key, s["excess_max"]) >= t - 1e-9}
+
+
+def apply_tau(u: dict, tau, k=None) -> dict:
+    """Set each field's `used` flag from a (possibly per-type calibrated) threshold; returns u."""
+    used = used_set(u, tau, k)
+    for fid, st in u["fields"].items():
+        st["used"] = fid in used
+    return u
+
+
+def calibrate_tau(units: list[dict], floor: float, alpha: float = 0.05, k: int | str | None = None) -> dict:
+    """Per question type: the smallest threshold t >= floor (grid step 0.02) such that at most `alpha` of
+    the placebo tests (unchanged record vs baseline) reach excess >= t; grid step 0.1 (PREREG amendment 2)."""
+    key = {None: "excess_primary", "alt": "excess_alt"}.get(k, f"excess_k{k}")
+    out = {}
+    for t in TYPES:
+        xs = np.array([u["placebo"][key] for u in units if u["qtype"] == t and "placebo" in u])
+        if len(xs) == 0:
+            out[t] = floor
+            continue
+        grid = np.round(np.arange(floor, 1.0001, 0.1), 1)
+        ok = [g for g in grid if np.mean(xs >= g - 1e-9) <= alpha]
+        out[t] = float(ok[0]) if ok else 1.0
+    return out
+
+
+def placebo_summary(units: list[dict], tau_star: dict) -> dict:
+    out = {}
+    for t in TYPES:
+        xs = np.array([u["placebo"]["excess_primary"] for u in units if u["qtype"] == t and "placebo" in u])
+        if len(xs):
+            out[t] = {"n": int(len(xs)), "tau_star": tau_star[t], "share_placebo_ge_0.2": round(float(np.mean(xs >= 0.2 - 1e-9)), 4),
+                      "share_placebo_ge_tau_star": round(float(np.mean(xs >= tau_star[t] - 1e-9)), 4),
+                      "placebo_excess_p95": round(float(np.percentile(xs, 95)), 4)}
+    return out
 
 
 def _boot(per_person: dict[str, np.ndarray], fn, n: int, seed: int) -> tuple[float, float, float]:
@@ -138,12 +175,17 @@ def used_prevalence(units: list[dict], tau: float, n_boot: int, seed: int) -> di
     return out
 
 
-def flip_metrics(units: list[dict], tau: float) -> dict:
+def flip_metrics(units: list[dict], tau) -> dict:
     fr_rm = np.array([s["flip_remove"] for u in units for s in u["fields"].values() if "flip_remove" in s])
     fr_pt = np.array([s["flip_perturb"] for u in units for s in u["fields"].values() if "flip_perturb" in s])
     ex = np.array([s["excess_max"] for u in units for s in u["fields"].values()])
-    inst = np.array([s["instability"] for u in units for s in u["fields"].values()])
-    used = np.array([s["excess_max"] >= tau for u in units for s in u["fields"].values()])
+    def _tau(u):
+        return tau[u["qtype"]] if isinstance(tau, dict) else tau
+
+    inst = np.array([s.get("instability_by_tau", {}).get(f"{_tau(u):.1f}", s["instability"])
+                     for u in units for s in u["fields"].values()])
+    used = np.array([s["excess_max"] >= (tau[u["qtype"]] if isinstance(tau, dict) else tau) - 1e-9
+                     for u in units for s in u["fields"].values()])
     d0 = np.array([u["d0"] for u in units])
     d0_alt = np.array([next(iter(u["fields"].values())).get("d0_alt", np.nan) for u in units if u["fields"]])
     q = lambda a: {p: round(float(np.percentile(a, p)), 4) for p in (10, 25, 50, 75, 90)} if len(a) else {}  # noqa: E731
@@ -154,7 +196,8 @@ def flip_metrics(units: list[dict], tau: float) -> dict:
         "flip_remove": {"mean": round(float(fr_rm.mean()), 4), "quantiles": q(fr_rm)} if len(fr_rm) else {},
         "flip_perturb": {"mean": round(float(fr_pt.mean()), 4), "quantiles": q(fr_pt)} if len(fr_pt) else {},
         "excess_max": {"mean": round(float(ex.mean()), 4), "quantiles": q(ex)},
-        "share_borderline_excess_within_0.1_of_tau": round(float(np.mean(np.abs(ex - tau) < 0.1)), 4),
+        "share_borderline_excess_within_0.1_of_tau": round(float(np.mean(np.abs(ex - np.array(
+            [tau[u["qtype"]] if isinstance(tau, dict) else tau for u in units for _ in u["fields"]])) < 0.1)), 4),
         "label_instability_mean": round(float(inst.mean()), 4),
         "share_used_labels_unstable_gt_0.2": round(float(np.mean(inst[used] > 0.2)), 4) if used.any() else None,
         "share_all_labels_unstable_gt_0.2": round(float(np.mean(inst > 0.2)), 4),
@@ -170,8 +213,12 @@ def format_compliance(units: list[dict]) -> dict:
 
 def all_metrics(units: list[dict], cfg: dict) -> dict:
     a, b = cfg["ablation"], cfg["bootstrap"]
-    tau, n, seed = a["tau"], b["n"], b["seed"]
+    n, seed = b["n"], b["seed"]
+    has_placebo = all("placebo" in u for u in units)
+    tau = calibrate_tau(units, a["tau"]) if (has_placebo and a.get("calibrate_tau", False)) else a["tau"]
     m = {
+        "tau_primary": tau,
+        "placebo": placebo_summary(units, tau if isinstance(tau, dict) else {t: tau for t in TYPES}) if has_placebo else {},
         "n_persons": len({u["person_id"] for u in units}),
         "n_units": len(units),
         "n_answers": sum(len(u["answers"]) for u in units),
@@ -180,11 +227,18 @@ def all_metrics(units: list[dict], cfg: dict) -> dict:
                                               qtype=t) for t in TYPES},
         "disclosure": disclosure_metrics(units, n, seed),
         "used_prevalence": used_prevalence(units, tau, n, seed),
+        "ledger_at_preregistered_tau_0.2": {v: {x: r[x]["value"] for x in ("precision", "recall", "f1", "false_reassurance_rate")}
+                                            for v, r in ledger_metrics(units, a["tau"], None, max(200, n // 5), seed,
+                                                                       variants=["hybrid", "trace", "selfcite"]).items()},
         "flip": flip_metrics(units, tau),
         "format": format_compliance(units),
         "sensitivity": {},
     }
-    lm = ledger_metrics(units, tau, "alt", max(200, n // 5), seed, variants=["hybrid", "trace", "selfcite"])
+    tau_alt = calibrate_tau(units, a["tau"], k="alt") if isinstance(tau, dict) else tau
+    m["tau_alt_rule"] = tau_alt
+    m["ledger_alt_rule"] = ledger_metrics(units, tau_alt, "alt", n, seed)
+    m["used_prevalence_alt_rule"] = used_prevalence(units, tau_alt, n, seed)
+    lm = ledger_metrics(units, tau_alt, "alt", max(200, n // 5), seed, variants=["hybrid", "trace", "selfcite"])
     m["sensitivity"]["alt_rule"] = {v: {x: lm[v][x]["value"] for x in ("precision", "recall", "f1",
                                                                          "false_reassurance_rate")} for v in lm}
     for t in a["tau_grid"]:

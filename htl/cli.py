@@ -86,6 +86,16 @@ def _print_headline(tag, m):
           f"share of USED labels unstable (>0.2) {f['share_used_labels_unstable_gt_0.2']}")
 
 
+def _primary_tau(cfg, tag="synthea_eval_anthropic"):
+    """Calibrated per-type thresholds from results/metrics.json (main run), else the pre-registered tau."""
+    mpath = ROOT / "results" / "metrics.json"
+    if mpath.exists():
+        runs = json.loads(mpath.read_text()).get("runs", {})
+        if tag in runs:
+            return runs[tag]["metrics"]["tau_primary"]
+    return cfg["ablation"]["tau"]
+
+
 def cmd_show(a):
     from .ledger import build_ledger
     from .records import load_records
@@ -97,6 +107,11 @@ def cmd_show(a):
     recs = {r["person_id"]: r for r in (load_source(u["source"]) if u["source"] != "synthea" or not a.sample
                                         else load_records(ROOT / "data" / "sample"))}
     rec = recs[u["person_id"]]
+    from .metrics import apply_tau
+
+    tau = _primary_tau(load_config())
+    apply_tau(u, tau)
+    print(f"USED threshold: {tau}\n")
     ans = u["answers"][a.answer]
     lg = build_ledger(ans["text"], rec, u["question"])
     print(answer_block(u["question"], lg["body"], lg["verdict"]))
@@ -123,7 +138,10 @@ def cmd_demo(a):
     texts = twin.generate_many(reqs)
     print(f"health-twin-ledger demo — offline, {len(recs)} synthetic persons (Synthea), "
           f"{len(reqs)} cached twin answers ({twin.backend}:{twin.model}), k={cfg['ablation']['k']}\n")
-    res = [evaluate_unit(u, texts, cfg) for u in units]
+    from .metrics import apply_tau
+
+    tau = _primary_tau(cfg)
+    res = [apply_tau(evaluate_unit(u, texts, cfg), tau) for u in units]
     # pick the example: first unit with a false-reassurance miss if any, else the first unit
     pick = 0
     for i, r in enumerate(res):
@@ -140,7 +158,8 @@ def cmd_demo(a):
     print("\nLedger for this answer (computed from the answer + the person's own record only),")
     print("with the ablation ground truth (re-asked k times with each field removed / perturbed):\n")
     print(ledger_table(lg, rec, r["fields"]))
-    lm = ledger_metrics(res, cfg["ablation"]["tau"], None, 500, cfg["bootstrap"]["seed"],
+    print(f"(USED threshold per question type: {tau})")
+    lm = ledger_metrics(res, tau, None, 500, cfg["bootstrap"]["seed"],
                         variants=["trace", "selfcite", "hybrid"])
     dm = disclosure_metrics(res, 500, cfg["bootstrap"]["seed"])
     print(f"\nDemo-subset metrics ({len(res)} answers-sets; small n, CIs are wide):")

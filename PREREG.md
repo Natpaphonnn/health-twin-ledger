@@ -170,3 +170,45 @@ Found in a 3-call smoke test on dev person `syn-0001`. No eval data had been gen
    estimate now uses 1.4 characters per token, which is conservative.
 
 No other definition, threshold, prompt, question or vocabulary entry changes.
+
+### Amendment 2 — 2026-12-01 (after the dev pilot, before any eval run)
+
+**Dev pilot.** Claude Haiku 5.5 on all 80 dev units (`syn-0001..0020`): 13,840 answers plus 400
+placebo answers, US$ 1.50. Format compliance 100 %; 1 % of answers cite a tag not in the record.
+Dev numbers below are stated only to document what was known when this amendment was written. They
+are not findings.
+
+1. **§4 criterion applied.** Mean D0 under rule S = **0.519** (> 0.35), so the §4 criterion selects
+   **rule T**; mean D0 under T = 0.281. By question type, D0(S) = Q1 0.08, Q2 0.77, Q3 0.68, Q4 0.55.
+2. **Placebo-calibrated threshold (changes §4 USED).** With k = 5 and τ = 0.2, a single deviating
+   sample among five makes a field USED whenever the baseline happens to agree with itself (D0 = 0).
+   On dev this flagged unrelated fields, e.g. age band and eGFR for "What was my most recent LDL?".
+   New procedure:
+   - every unit also gets k = 5 **placebo** answers from the unchanged record (sample indices 5–9),
+     scored against the baseline exactly like a variant;
+   - per question type, **τ\*** = the smallest value on the grid {0.2, 0.3, …, 1.0} such that
+     ≤ 5 % of that type's placebo tests reach excess ≥ τ\*;
+   - **USED iff excess ≥ τ\*** of the unit's question type, for the removal or the perturbation
+     variant;
+   - τ\* is computed separately for each run and each rule, and reported.
+
+   The floor keeps the pre-registered τ = 0.2 as the minimum. The fixed-τ grid of §6 (including
+   τ = 0.2 uncalibrated) is still reported as sensitivity. Label instability is computed at the
+   threshold actually used. Dev τ\* (rule T): Q1 0.2, Q2 0.2, Q3 0.3, Q4 0.3.
+3. **Primary rule chosen by human agreement (replaces the §4 D0 criterion).** Calibration now
+   controls noise for both rules, which removes the reason for the D0 criterion. Dev examples also
+   showed a validity problem with rule T: when an answer lists several values, one value vanishing
+   is not a change under T (e.g. one of four listed medications removed: Jaccard distance 0.25 <
+   0.5). That conflicts with the human labelling definition (a value present in one answer and
+   absent from the other is material). The rules also give very different dev results (placebo-
+   calibrated hybrid ledger: FRR 0.52 under T vs 0.29 under S; precision 0.26 vs 0.24).
+
+   To avoid choosing a rule by its outcome, the **primary rule is the one with the higher Cohen's κ
+   against Nat's blind labels (§7); a tie goes to T**. The labeller sees only answer pairs and never
+   any ledger metric. Until the labels exist, both rules are reported in full with CIs (`ledger`
+   = rule T, `ledger_alt_rule` = rule S in `results/metrics.json`). §7's κ ≥ 0.6 adequacy criterion
+   applies to the selected rule. The 50 pairs are now stratified by the (S, T) decision: variant
+   pairs 14 (S=1,T=1) / 13 (S=1,T=0) / 13 (S=0,T=0); baseline pairs 3 / 3 / 4.
+4. **Cost.** Placebo answers add k calls per unit (eval: +2,000 calls, about US$ 0.25).
+
+No change to the question set, prompt, vocabulary, k, ledger variants or predictions.
