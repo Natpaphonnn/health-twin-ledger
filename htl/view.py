@@ -31,7 +31,7 @@ def ledger_table(ledger: dict, rec: dict, truth: dict | None = None, show_unlist
         if missed:
             rows.append("-" * len(hdr))
             rows.append("NOT in ledger but USED by ablation (false reassurance):")
-            vals = {f["id"]: f["value"] for f in rec["fields"]}
+            vals = {f["id"]: f"{f['value']} {f.get('unit') or ''}".strip() for f in rec["fields"]}
             for fid in missed:
                 rows.append(f"{_cut(fid, 24):<24} {_cut(vals.get(fid, ''), 30):<30} {'-':<10} {'-':<10} {'-':<6} "
                             + _truth_cols(truth[fid]))
