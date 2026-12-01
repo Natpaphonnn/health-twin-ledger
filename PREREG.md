@@ -212,3 +212,36 @@ are not findings.
 4. **Cost.** Placebo answers add k calls per unit (eval: +2,000 calls, about US$ 0.25).
 
 No change to the question set, prompt, vocabulary, k, ledger variants or predictions.
+
+### Amendment 3 — 2026-12-01 (cross-model replication; after both Haiku eval runs, before any Sonnet run)
+
+Requested by Nat. Exploratory: no new predictions. The Haiku results (Synthea eval, NHANES eval)
+were computed before this amendment and are not changed by it.
+
+- **Design.** Same pipeline and analysis with the twin replaced by **Claude Sonnet 5.5**
+  (`claude-sonnet-5-5`, Message Batches API, `max_tokens` 400, effort `low`, thinking
+  `between_tools`, since this model rejects `disabled`; API-default sampling). Same prompt,
+  question assignment (all 4 types, one per type per person), k = 5, every field removed, labs /
+  vitals / demographics also perturbed, placebo answers, both change rules, per-type
+  placebo-calibrated τ\* computed on this run. With only 15 units per type, "≤ 5 % of placebo tests"
+  means none of the 15 reaches τ\*. As a sensitivity check we also report the Sonnet run scored with
+  the Haiku eval τ\*.
+- **Persons.** `syn-0021..0035` (15 persons; split `replication` in `config.yaml`, a subset of eval
+  and of the demo sample), 60 units, 9,060 calls.
+- **Comparison.** Every metric of §6 for the Sonnet run (`synthea_replication_sonnet`) and for the
+  Haiku eval run restricted to the same 60 units (`synthea_eval_anthropic__replication_subset`),
+  each with bootstrap CIs over the 15 persons. Reported descriptively.
+- **Refusals.** Batch requests cannot use server-side refusal fallbacks, and a fallback would mix
+  models anyway. Any refused answer is kept as an empty answer (verdict MISSING), and the refusal
+  count is reported.
+- **Budget gate (Nat's pre-approved rule, 2026-12-01).** Estimates use actual logged token counts
+  from the Haiku runs (mean 874.9 input / 229.6 output tokens per call) at Sonnet batch prices
+  (US$ 1 / 5 per MTok). High case = input × 1.1, output × 1.5. Spend before this run: US$ 11.39.
+  - 20 persons (11,980 calls): high case US$ 32.16, total 43.55 > 40, so reduced to 15 persons.
+  - **15 persons (9,060 calls): high case US$ 24.32, total 35.71 ≤ 40, so proceed.** The worst
+    case (every answer hits `max_tokens`) is US$ 26.84, total 38.23.
+  - Check with Sonnet's own token count (count_tokens on 30 planned prompts): Sonnet and Haiku
+    counts are identical (918 vs 918); Sonnet-based high case US$ 24.75.
+- **Cap change.** Hard cap raised US$ 20 → 35 (Nat, 2026-12-01) → **40** (by Nat's pre-approved
+  rule, because the 15-person high case keeps total spend ≤ 40). The runner still stops before
+  any batch whose estimate would exceed the cap.

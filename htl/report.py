@@ -26,6 +26,11 @@ def _flatten(d, prefix=""):
             yield key, v
 
 
+def _tag_arg(tag: str, m: dict) -> str:
+    default = f"{m['source']}_{m['split']}_{m['backend']}"
+    return "" if tag == default or "__" in tag else f" --tag {tag}"
+
+
 def cost_summary() -> dict:
     from .twin import RUNLOG
 
@@ -57,6 +62,15 @@ def report(tags: list[str] | None = None) -> dict:
     for tag in tags:
         units, meta = load_units(tag)
         allm["runs"][tag] = {"meta": meta, "metrics": all_metrics(units, cfg)}
+    # cross-model comparison (amendment 3): the Haiku eval run restricted to the replication persons/units
+    if "synthea_replication_sonnet" in allm["runs"] and (RUNS_DIR / "synthea_eval_anthropic").exists():
+        rep, _ = load_units("synthea_replication_sonnet")
+        keys = {(u["person_id"], u["qid"]) for u in rep}
+        hu, hmeta = load_units("synthea_eval_anthropic")
+        sub = [u for u in hu if (u["person_id"], u["qid"]) in keys]
+        meta = dict(hmeta, n_persons=len({u["person_id"] for u in sub}), n_units=len(sub),
+                    note="Haiku eval units restricted to the Sonnet replication persons and questions")
+        allm["runs"]["synthea_eval_anthropic__replication_subset"] = {"meta": meta, "metrics": all_metrics(sub, cfg)}
     cs = cost_summary()
     allm["cost"] = cs
     METRICS.write_text(json.dumps(allm, indent=1, sort_keys=True) + "\n")
@@ -69,9 +83,12 @@ def report(tags: list[str] | None = None) -> dict:
     for tag, r in allm["runs"].items():
         m = r["meta"]
         lines += [f"## run `{tag}`", "",
-                  f"Produced by `python -m htl.cli eval --source {m['source']} --split {m['split']}` "
+                  f"Produced by `python -m htl.cli eval --source {m['source']} --split {m['split']}"
+                  f"{' --model ' + m['model'] if m['model'] != cfg['twin']['anthropic']['model'] else ''}"
+                  f"{_tag_arg(tag, m)}` "
                   f"(backend {m['backend']}, model `{m['model']}`, {m['n_persons']} persons, {m['n_units']} units, "
-                  f"k={m['k']}, tau={m['tau']}); units in `results/runs/{tag}/units.jsonl`.", "",
+                  f"k={m['k']}, tau={m['tau']}); units in `results/runs/{tag}/units.jsonl`."
+                  + (f" {m['note']}." if m.get("note") else ""), "",
                   "| key (results/metrics.json → runs." + tag + ".metrics.…) | value | 95% CI |", "|---|---|---|"]
         for key, v in _flatten(r["metrics"]):
             if isinstance(v, dict) and "value" in v:
