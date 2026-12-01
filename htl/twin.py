@@ -223,7 +223,7 @@ class Twin:
             print(msg, file=sys.stderr, flush=True)
 
     def _est_in(self, r: Request) -> int:
-        return int(len(r.system + r.user) / 3.0) + 20  # conservative chars->tokens
+        return int(len(r.system + r.user) / 1.4) + 20  # conservative: Haiku 5.5 measured ~1.55 chars/token
 
     def _store(self, r: Request, text: str, usage: dict, stop: str | None, extra: dict) -> None:
         cost = self.budget.cost(self.model, usage.get("input_tokens", 0), usage.get("output_tokens", 0),

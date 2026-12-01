@@ -153,4 +153,20 @@ exists only for pipeline tests and is never used for any reported number.
 
 ## Amendments
 
-(none yet)
+### Amendment 1 — 2026-12-01 (before the dev pilot and before any eval run)
+
+Found in a 3-call smoke test on dev person `syn-0001`. No eval data had been generated.
+
+1. **Date attribution (§3).** The original rule made a bare date MENTIONED for every field carrying
+   that date. That also applied when the date was clearly attached to one named field, e.g. "blood
+   pressure … measured on 2021-07-02" also marked four medications and BMI started or measured the
+   same day. New rule: a date with a dated field's name nearby is REVEALED for that field only
+   (certain for an exact day, uncertain for month-only). A date with no such name nearby is
+   MENTIONED for every field carrying it. This is implemented in `htl/trace.py` and covered by
+   `tests/test_trace.py::test_date_attributed_to_named_field_only`.
+2. **Cost estimate (§8).** Claude Haiku 5.5 counts about 1,230 input tokens per twin call, about 2×
+   the character-based estimate used in §8. The revised total estimate is about US$ 11 (Batch API)
+   for the dev pilot plus both eval runs. The US$ 20 cap is unchanged. The runner's pre-call budget
+   estimate now uses 1.4 characters per token, which is conservative.
+
+No other definition, threshold, prompt, question or vocabulary entry changes.

@@ -7,9 +7,9 @@ Pre-registered matching rules (PREREG.md section 3):
                appears within the proximity window; otherwise REVEALED-uncertain if the number is
                distinctive (has decimals or is >= 10), else ignored.
   Dates        a field date matches an exact ISO date, or month+year written out / numeric
-               (e.g. "March 2021", "2021-03", "03/2021"). With the field's name nearby it is
-               REVEALED (certain for an exact day, uncertain for month-only); a bare date is MENTIONED
-               for every field carrying that date.
+               (e.g. "March 2021", "2021-03", "03/2021"). A date with a dated field's name nearby is
+               REVEALED for that field only (certain for an exact day, uncertain for month-only); a
+               date with no such name nearby is MENTIONED for every field carrying it (amendment 1).
   Names        conditions, medications (ingredients, brand names), allergens: case-insensitive
                whole-word match of the record name or a vocabulary synonym -> REVEALED-certain,
                downgraded to uncertain when the same words already appear in the question.
@@ -149,6 +149,17 @@ def _dates_in(text: str) -> list[tuple[str, str | None, int, int]]:
     return out
 
 
+def _date_name_rx(f: dict) -> re.Pattern | None:
+    k = f["kind"]
+    if k == "lab":
+        return _lab_alias_re(f["concept"])
+    if k == "condition":
+        return _wre(condition_aliases(f))
+    if k == "medication":
+        return _wre(med_aliases(f))
+    return None
+
+
 def _near(rx: re.Pattern | None, text: str, a: int, b: int) -> bool:
     if rx is None:
         return False
@@ -243,19 +254,18 @@ def trace(answer: str, rec: dict, question: str = "") -> dict[str, Evidence]:
                 if m:
                     E(fid).add(revealed=True, certain=False, snippet=_snip(text, m.start(), m.end()))
 
-        # dates (any field kind with a date)
-        d = f.get("date")
-        if d:
-            ym, dd = d[:7], d[8:10]
-            for dym, ddd, a, b in dates:
-                if dym == ym and (ddd is None or ddd == dd):
-                    name_rx = {"lab": lambda: _lab_alias_re(f["concept"]),
-                               "condition": lambda: _wre(condition_aliases(f)),
-                               "medication": lambda: _wre(med_aliases(f))}.get(kind, lambda: None)()
-                    near = _near(name_rx, text, a, b)
-                    E(fid).date_revealed = True
-                    # date with the field's name nearby -> REVEALED (certain if exact day); date alone -> MENTIONED
-                    E(fid).add(revealed=near, certain=near and ddd is not None, snippet=_snip(text, a, b))
+    # dates: attribute each date expression to the dated field(s) whose name is nearby; only a date with
+    # no field name nearby is MENTIONED for every field carrying that date (PREREG amendment 1).
+    for dym, ddd, a, b in dates:
+        hits = [f for f in rec["fields"] if f.get("date") and f["date"][:7] == dym
+                and (ddd is None or ddd == f["date"][8:10])]
+        if not hits:
+            continue
+        named = [f for f in hits if _near(_date_name_rx(f), text, a, b)]
+        for f in (named or hits):
+            e = E(f["id"])
+            e.date_revealed = True
+            e.add(revealed=bool(named), certain=bool(named) and ddd is not None, snippet=_snip(text, a, b))
     return ev
 
 

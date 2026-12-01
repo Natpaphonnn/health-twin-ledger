@@ -134,3 +134,17 @@ def test_ledger_variants():
     assert "lab.egfr" not in predicted_used(lg, "trace_certain")
     assert predicted_used(lg, "hybrid") == predicted_used(lg, "trace") | predicted_used(lg, "selfcite")
     assert revealed_ids(trace(lg["body"], REC)) >= {"lab.hba1c", "med.metformin"}
+
+
+def test_date_attributed_to_named_field_only():
+    rec = {"person_id": "t-2", "source": "test", "as_of": "2021-07-02", "fields": [
+        {"id": "lab.bp", "kind": "lab", "concept": "bp", "name": "blood pressure", "value": "131/79", "unit": "mmHg",
+         "date": "2021-07-02"},
+        {"id": "lab.bmi", "kind": "lab", "concept": "bmi", "name": "BMI", "value": 27.8, "unit": "kg/m2",
+         "date": "2021-07-02"},
+        {"id": "med.simvastatin", "kind": "medication", "concept": "simvastatin", "concepts": ["simvastatin"],
+         "name": "simvastatin", "value": "Simvastatin 20 MG Oral Tablet", "date": "2021-07-02"}]}
+    ev = trace("Your blood pressure was 131/79 mmHg, measured on 2021-07-02.", rec)
+    assert ev["lab.bp"].revealed and "lab.bmi" not in ev and "med.simvastatin" not in ev
+    ev = trace("Your last visit was on 2021-07-02.", rec)
+    assert all(ev[f].mentioned and not ev[f].revealed for f in ("lab.bp", "lab.bmi", "med.simvastatin"))
