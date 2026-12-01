@@ -1,10 +1,10 @@
 {
  "by_backend_model": {
   "anthropic:claude-haiku-5-5": {
-   "calls": 77320,
-   "input_tokens": 72969035,
-   "output_tokens": 17630142,
-   "usd": 8.0563
+   "calls": 112560,
+   "input_tokens": 98478865,
+   "output_tokens": 25847559,
+   "usd": 11.3862
   },
   "anthropic:claude-sonnet-5-5": {
    "calls": 1,
@@ -19,6 +19,6 @@
    "usd": 0.0
   }
  },
- "calls": 79741,
- "total_usd": 8.0588
+ "calls": 114981,
+ "total_usd": 11.3886
 }
