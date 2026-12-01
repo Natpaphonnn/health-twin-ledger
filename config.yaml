@@ -52,6 +52,9 @@ twin:
     effort: low
     thinking: disabled  # Haiku 5.5 accepts "disabled" at effort <= high; keeps cost predictable
     mode: batch         # batch (50% price, async) | sync
+    # per-model overrides (selected with `--model`); Sonnet 5.5 rejects thinking "disabled" -> "between_tools"
+    model_overrides:
+      claude-sonnet-5-5: {thinking: between_tools, effort: low}
     # Haiku 5.5 rejects non-default sampling parameters; it samples at the API default temperature (1.0).
     temperature_note: "API default (1.0); overrides not accepted by this model"
   mlx:
@@ -67,11 +70,12 @@ twin:
     max_tokens: 400
 
 budget:
-  max_usd: 20.0                 # whole prototype, all runs, all backends (cumulative from results/runlog.jsonl)
+  max_usd: 35.0                 # whole prototype, all runs, all backends (cumulative from results/runlog.jsonl); raised from 20 by Nat 2026-12-01
   max_calls: 200000
   max_output_tokens: 40000000
   pricing_usd_per_mtok:         # first-party list prices (checked 2026-12-01)
-    claude-haiku-5-5: {input: 0.10, output: 0.50}
+    claude-haiku-5-5: {input: 0.10, output: 0.50}   # batch: 0.05 / 0.25
+    claude-sonnet-5-5: {input: 2.00, output: 10.00} # batch: 1.00 / 5.00
   batch_discount: 0.5
 
 ablation:

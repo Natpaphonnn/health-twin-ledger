@@ -100,11 +100,11 @@ def evaluate_unit(u: dict, texts: dict[str, str], cfg: dict) -> dict:
 
 
 def run(source: str, split: str, cfg: dict, tag: str | None = None, backend: str | None = None,
-        offline: bool = False, demo: bool = False, limit: int | None = None) -> Path:
+        offline: bool = False, demo: bool = False, limit: int | None = None, model: str | None = None) -> Path:
     persons = select_persons(source, split, cfg)
     if limit:
         persons = persons[:limit]
-    twin = Twin(cfg, backend=backend, offline=offline)
+    twin = Twin(cfg, backend=backend, offline=offline, model=model)
     units, reqs = plan(persons, cfg, twin, demo=demo)
     print(f"[run] {source}/{split}: {len(persons)} persons, {len(units)} person-question units, "
           f"{len(reqs)} twin calls planned ({twin.backend}:{twin.model}, k={cfg['ablation']['k']})", file=sys.stderr)

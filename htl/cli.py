@@ -8,6 +8,7 @@
   label-pairs  write the blind judge-validation sheet (50 answer pairs) for human labelling
   kappa        Cohen's kappa of the change rule vs the human labels
   budget       show spend so far vs the configured budget
+  estimate     projected cost of a planned run from actual logged token counts
 """
 from __future__ import annotations
 
@@ -22,7 +23,36 @@ from .config import ROOT, load_config
 def cmd_eval(a):
     from .run import run
 
-    run(a.source, a.split, load_config(), tag=a.tag, backend=a.backend, offline=a.offline, limit=a.limit)
+    run(a.source, a.split, load_config(), tag=a.tag, backend=a.backend, offline=a.offline, limit=a.limit,
+        model=a.model)
+
+
+def cmd_estimate(a):
+    """Projected cost of a planned run from ACTUAL logged token counts (no model calls)."""
+    from .run import plan, select_persons
+    from .twin import Twin
+
+    cfg = load_config()
+    twin = Twin(cfg, backend="anthropic", offline=True, verbose=False, model=a.model)
+    persons = select_persons(a.source, a.split, cfg)[: a.limit or None]
+    _, reqs = plan(persons, cfg, twin)
+    todo = [r for r in {r.key: r for r in reqs}.values() if twin.cache.get(r.key) is None]
+    obs = twin.budget.observed_per_call()
+    if obs is None:
+        sys.exit("not enough logged Anthropic calls to estimate from actual token counts")
+    mi, mo = obs
+    p = cfg["budget"]["pricing_usd_per_mtok"][twin.model]
+    disc = cfg["budget"]["batch_discount"]
+    exp = len(todo) * (mi * p["input"] + mo * p["output"]) / 1e6 * disc
+    hi = len(todo) * (mi * 1.1 * p["input"] + min(1.5 * mo, twin.bcfg["max_tokens"]) * p["output"]) / 1e6 * disc
+    worst = len(todo) * (mi * 1.1 * p["input"] + twin.bcfg["max_tokens"] * p["output"]) / 1e6 * disc
+    spent, cap = twin.budget.spent, cfg["budget"]["max_usd"]
+    print(json.dumps({"model": twin.model, "persons": len(persons), "calls_to_make": len(todo),
+                      "observed_mean_input_tokens": round(mi, 1), "observed_mean_output_tokens": round(mo, 1),
+                      "batch_usd_expected": round(exp, 2), "batch_usd_high (in x1.1, out x1.5)": round(hi, 2),
+                      "batch_usd_worst_case (out = max_tokens)": round(worst, 2),
+                      "spent_so_far": round(spent, 2), "cap": cap,
+                      "fits_cap_expected": spent + exp <= cap, "fits_cap_high": spent + hi <= cap}, indent=1))
 
 
 def cmd_report(a):
@@ -181,7 +211,14 @@ def main(argv=None):
     e.add_argument("--backend", choices=["anthropic", "mlx", "ollama", "mock"])
     e.add_argument("--offline", action="store_true", help="serve only from cache; never call a model")
     e.add_argument("--limit", type=int, help="first N persons only (debugging)")
+    e.add_argument("--model", help="override the backend model (e.g. claude-sonnet-5-5)")
     e.set_defaults(fn=cmd_eval)
+    es = sp.add_parser("estimate")
+    es.add_argument("--source", default="synthea", choices=["synthea", "nhanes"])
+    es.add_argument("--split", default="sample")
+    es.add_argument("--model", default="claude-sonnet-5-5")
+    es.add_argument("--limit", type=int)
+    es.set_defaults(fn=cmd_estimate)
     r = sp.add_parser("report")
     r.add_argument("tags", nargs="*")
     r.set_defaults(fn=cmd_report)

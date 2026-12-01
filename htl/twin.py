@@ -146,6 +146,20 @@ class Budget:
         if self.out_tokens + est_out > self.max_out:
             raise BudgetExceeded(f"output-token budget: {self.out_tokens}+{est_out} > {self.max_out}")
 
+    def observed_per_call(self, min_calls: int = 1000) -> tuple[float, float] | None:
+        """Mean (input, output) tokens per Anthropic call in the run log, if enough calls exist."""
+        n = ti = to = 0
+        if RUNLOG.exists():
+            with open(RUNLOG) as f:
+                for line in f:
+                    if line.strip():
+                        r = json.loads(line)
+                        if r.get("backend") == "anthropic":
+                            n += 1
+                            ti += r.get("input_tokens", 0)
+                            to += r.get("output_tokens", 0)
+        return (ti / n, to / n) if n >= min_calls else None
+
     def record(self, cost: float, out_tokens: int) -> None:
         self.spent += cost
         self.calls += 1
@@ -165,10 +179,14 @@ def _now() -> str:
 # ------------------------------------------------------------------ twin
 
 class Twin:
-    def __init__(self, cfg: dict, backend: str | None = None, offline: bool = False, verbose: bool = True):
+    def __init__(self, cfg: dict, backend: str | None = None, offline: bool = False, verbose: bool = True,
+                 model: str | None = None):
         self.cfg = cfg
         self.backend = backend or cfg["twin"]["backend"]
-        self.bcfg = cfg["twin"][self.backend]
+        self.bcfg = dict(cfg["twin"][self.backend])
+        if model:
+            self.bcfg["model"] = model
+            self.bcfg.update(self.bcfg.get("model_overrides", {}).get(model, {}))
         self.model = self.bcfg["model"]
         self.max_words = cfg["twin"]["max_answer_words"]
         self.offline = offline
@@ -222,6 +240,13 @@ class Twin:
         if self.verbose:
             print(msg, file=sys.stderr, flush=True)
 
+    def _est_out_per_call(self) -> float:
+        """Expected output tokens per call: 1.5 x the observed mean of logged Anthropic calls (>= 1000),
+        capped at max_tokens; max_tokens (worst case) when there is not enough history."""
+        obs = self.budget.observed_per_call()
+        mt = self.bcfg["max_tokens"]
+        return mt if obs is None else min(mt, 1.5 * obs[1])
+
     def _est_in(self, r: Request) -> int:
         return int(len(r.system + r.user) / 1.4) + 20  # conservative: Haiku 5.5 measured ~1.55 chars/token
 
@@ -248,8 +273,8 @@ class Twin:
     def _anthropic_params(self, r: Request) -> dict:
         p = {"model": self.model, "max_tokens": self.bcfg["max_tokens"], "system": r.system,
              "messages": [{"role": "user", "content": r.user}]}
-        if self.bcfg.get("thinking") == "disabled":
-            p["thinking"] = {"type": "disabled"}
+        if self.bcfg.get("thinking") in ("disabled", "between_tools"):
+            p["thinking"] = {"type": self.bcfg["thinking"]}
         if self.bcfg.get("effort"):
             p["output_config"] = {"effort": self.bcfg["effort"]}
         return p
@@ -293,7 +318,7 @@ class Twin:
         if not todo:
             return
         self.budget.check(self.model, len(todo), sum(self._est_in(r) for r in todo),
-                          len(todo) * self.bcfg["max_tokens"], batch=True)
+                          len(todo) * self._est_out_per_call(), batch=True)
         CH = 5000
         paths = []
         for i in range(0, len(todo), CH):
