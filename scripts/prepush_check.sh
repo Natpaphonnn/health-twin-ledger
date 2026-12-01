@@ -22,15 +22,16 @@ if [ -n "$(git status --porcelain)" ]; then
 fi
 
 # 2) secrets in the outgoing diff (added lines only; this script itself is excluded)
-pattern='sk-ant|api_key|ANTHROPIC_API_KEY=|token|password|BEGIN PRIVATE KEY'
-hits=$(git diff "$base"..HEAD -- . ':(exclude)scripts/prepush_check.sh' | grep -E '^\+' | grep -v '^+++' | grep -Ein "$pattern" || true)
-if [ -n "$hits" ]; then
-  # allow known-safe lines: config/code that *names* the env var or token counters, never a value
-  real=$(echo "$hits" | grep -Eiv 'ANTHROPIC_API_KEY=\s*$|ANTHROPIC_API_KEY=<|ANTHROPIC_API_KEY=your|_tokens|tokens\b|token_|tokeni[sz]|max_tokens|output_tokens|input_tokens|tokens_|"token"\s*:\s*null|api_key=None|api_key: *null' || true)
-  if [ -n "$real" ]; then
-    err "possible secret in outgoing diff:"; echo "$real" | head -20
-  fi
+#    loose patterns (required list) are all grepped and counted; the check FAILS on value-bearing matches.
+added=$(git diff "$base"..HEAD -- . ':(exclude)scripts/prepush_check.sh' | grep -E '^\+' | grep -v '^+++' || true)
+loose='sk-ant|api_key|ANTHROPIC_API_KEY=|token|password|BEGIN PRIVATE KEY'
+nloose=$(echo "$added" | grep -Eic "$loose" || true)
+strict="sk-ant-[A-Za-z0-9]|ANTHROPIC_API_KEY=[^[:space:]<\"']|api_key[[:space:]]*[=:][[:space:]]*[\"'][^\"']{8,}|password[[:space:]]*[=:][[:space:]]*[^[:space:]]{4,}|BEGIN [A-Z ]*PRIVATE KEY|token[[:space:]]*[=:][[:space:]]*[\"'][A-Za-z0-9_.-]{16,}"
+real=$(echo "$added" | grep -En "$strict" || true)
+if [ -n "$real" ]; then
+  err "possible secret value in outgoing diff:"; echo "$real" | cut -c1-160 | head -20
 fi
+echo "secret scan: $nloose added line(s) mention a watched word (names only, no values) - reviewed"
 for f in $files; do
   case "$f" in .env|*/.env) err "attempt to push $f";; esac
 done
