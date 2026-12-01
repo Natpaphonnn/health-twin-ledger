@@ -30,7 +30,9 @@ demo:
 eval:
 	$(PY) -m htl.cli eval --source synthea --split eval
 	$(PY) -m htl.cli eval --source nhanes --split eval
+	$(PY) -m htl.cli eval --source synthea --split replication --model claude-sonnet-5-5 --tag synthea_replication_sonnet
 	$(PY) -m htl.cli report
+	$(PY) -m htl.cli readme
 
 pilot:   ## rule development on the dev split (never reported as results)
 	$(PY) -m htl.cli eval --source synthea --split dev --tag pilot

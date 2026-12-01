@@ -325,7 +325,7 @@ class Twin:
             part = todo[i:i + CH]
             reqs = [BReq(custom_id=r.key[:48], params=MessageCreateParamsNonStreaming(**self._anthropic_params(r)))
                     for r in part]
-            b = client.messages.batches.create(requests=reqs)
+            b = self._create_batch_safely(client, reqs)
             p = BATCH_DIR / f"{b.id}.json"
             p.write_text(json.dumps({"id": b.id, "n": len(part), "created": _now(), "done": False,
                                      "requests": {r.key[:48]: {"key": r.key, "sample": r.sample, "meta": r.meta}
@@ -334,6 +334,32 @@ class Twin:
             self._say(f"[twin] submitted batch {b.id} with {len(part)} requests")
         for p in paths:
             self._collect_batch(client, p)
+
+    def _create_batch_safely(self, client, reqs: list, attempts: int = 6):
+        """Create a batch without ever paying twice: after a timeout / connection error the request may
+        still have reached the server, so adopt an unrecorded batch of the same size created since the
+        first attempt before retrying."""
+        import anthropic
+        from datetime import datetime, timezone
+
+        known = {json.loads(p.read_text())["id"] for p in BATCH_DIR.glob("*.json")}
+        t0 = datetime.now(timezone.utc)
+        for i in range(attempts):
+            try:
+                return client.messages.batches.create(requests=reqs)
+            except (anthropic.APITimeoutError, anthropic.APIConnectionError) as e:
+                self._say(f"[twin] batch create failed ({type(e).__name__}); checking for a server-side batch")
+                time.sleep(min(60, 10 * 2 ** i))
+                try:
+                    for b in client.messages.batches.list(limit=20):
+                        c = b.request_counts
+                        total = c.processing + c.succeeded + c.errored + c.canceled + c.expired
+                        if b.id not in known and b.created_at >= t0 and total == len(reqs):
+                            self._say(f"[twin] adopting batch {b.id} created by the failed attempt")
+                            return b
+                except (anthropic.APITimeoutError, anthropic.APIConnectionError):
+                    pass
+        raise RuntimeError("could not create batch after retries (network?); nothing was double-submitted")
 
     def _collect_batch(self, client, path: Path) -> None:
         info = json.loads(path.read_text())

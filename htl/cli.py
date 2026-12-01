@@ -9,6 +9,7 @@
   kappa        Cohen's kappa of the change rule vs the human labels
   budget       show spend so far vs the configured budget
   estimate     projected cost of a planned run from actual logged token counts
+  readme       regenerate the README results section from results/metrics.json
 """
 from __future__ import annotations
 
@@ -211,6 +212,12 @@ def cmd_kappa(a):
     print(json.dumps(kappa_report(), indent=1))
 
 
+def cmd_readme(a):
+    from .readme_results import update_readme
+
+    update_readme()
+
+
 def cmd_budget(a):
     from .report import cost_summary
 
@@ -257,6 +264,7 @@ def main(argv=None):
     lp.set_defaults(fn=cmd_label_pairs)
     sp.add_parser("kappa").set_defaults(fn=cmd_kappa)
     sp.add_parser("budget").set_defaults(fn=cmd_budget)
+    sp.add_parser("readme").set_defaults(fn=cmd_readme)
     a = ap.parse_args(argv)
     a.fn(a)
 
