@@ -3,7 +3,7 @@
 Every number in README / proposal / video must appear here. Each row: the key in
 `results/metrics.json`, its value (95% bootstrap CI over persons), and how it was produced.
 
-Generated 2026-12-02T06:17:43+00:00 by `make eval` → `python -m htl.cli report` (`htl/report.py` → `htl/metrics.py:all_metrics`).
+Generated 2026-12-02T19:52:30+00:00 by `make eval` → `python -m htl.cli report` (`htl/report.py` → `htl/metrics.py:all_metrics`).
 
 ## run `synthea_eval_anthropic`
 
@@ -2017,6 +2017,644 @@ Produced by `python -m htl.cli pilot-p2` (`htl/pilots.py`); keys refer to `resul
 | `tau_strict_fixed_from_main_run.Q2` | 0.4 | – |
 | `tau_strict_fixed_from_main_run.Q3` | 0.3 | – |
 | `tau_strict_fixed_from_main_run.Q4` | 0.3 | – |
+
+## exploratory pilot `p3_second_family` (PREREG amendment 5; not confirmatory)
+
+Produced by `python -m htl.cli eval --source synthea --split pilot3 --backend mlx --tag pilot_p3_mlx` (local model, US$0; `--offline` re-runs it from the cache), then `python -m htl.cli pilot-p3` (`htl/pilots.py`); keys refer to `results/pilots/p3_second_family.json`. CIs: percentile bootstrap over persons (2000, seed 7).
+
+| key (results/pilots/p3_second_family.json → …) | value | 95% CI |
+|---|---|---|
+| `cost_usd` | 0.0 | – |
+| `haiku_same_units_tau_main_run.flip.baseline_disagreement_d0.mean` | 0.5125 | – |
+| `haiku_same_units_tau_main_run.flip.baseline_disagreement_d0.quantiles.10` | 0.0 | – |
+| `haiku_same_units_tau_main_run.flip.baseline_disagreement_d0.quantiles.25` | 0.0 | – |
+| `haiku_same_units_tau_main_run.flip.baseline_disagreement_d0.quantiles.50` | 0.65 | – |
+| `haiku_same_units_tau_main_run.flip.baseline_disagreement_d0.quantiles.75` | 0.825 | – |
+| `haiku_same_units_tau_main_run.flip.baseline_disagreement_d0.quantiles.90` | 1.0 | – |
+| `haiku_same_units_tau_main_run.flip.baseline_disagreement_d0_alt_rule.mean` | 0.245 | – |
+| `haiku_same_units_tau_main_run.flip.excess_max.mean` | 0.1677 | – |
+| `haiku_same_units_tau_main_run.flip.excess_max.quantiles.10` | -0.08 | – |
+| `haiku_same_units_tau_main_run.flip.excess_max.quantiles.25` | 0.0 | – |
+| `haiku_same_units_tau_main_run.flip.excess_max.quantiles.50` | 0.06 | – |
+| `haiku_same_units_tau_main_run.flip.excess_max.quantiles.75` | 0.3 | – |
+| `haiku_same_units_tau_main_run.flip.excess_max.quantiles.90` | 0.6 | – |
+| `haiku_same_units_tau_main_run.flip.flip_perturb.mean` | 0.5983 | – |
+| `haiku_same_units_tau_main_run.flip.flip_perturb.quantiles.10` | 0.0 | – |
+| `haiku_same_units_tau_main_run.flip.flip_perturb.quantiles.25` | 0.36 | – |
+| `haiku_same_units_tau_main_run.flip.flip_perturb.quantiles.50` | 0.68 | – |
+| `haiku_same_units_tau_main_run.flip.flip_perturb.quantiles.75` | 0.92 | – |
+| `haiku_same_units_tau_main_run.flip.flip_perturb.quantiles.90` | 1.0 | – |
+| `haiku_same_units_tau_main_run.flip.flip_remove.mean` | 0.6503 | – |
+| `haiku_same_units_tau_main_run.flip.flip_remove.quantiles.10` | 0.0 | – |
+| `haiku_same_units_tau_main_run.flip.flip_remove.quantiles.25` | 0.4 | – |
+| `haiku_same_units_tau_main_run.flip.flip_remove.quantiles.50` | 0.76 | – |
+| `haiku_same_units_tau_main_run.flip.flip_remove.quantiles.75` | 0.96 | – |
+| `haiku_same_units_tau_main_run.flip.flip_remove.quantiles.90` | 1.0 | – |
+| `haiku_same_units_tau_main_run.flip.label_instability_mean` | 0.2056 | – |
+| `haiku_same_units_tau_main_run.flip.n_field_tests` | 648 | – |
+| `haiku_same_units_tau_main_run.flip.share_all_labels_unstable_gt_0.2` | 0.4784 | – |
+| `haiku_same_units_tau_main_run.flip.share_borderline_excess_within_0.1_of_tau` | 0.1404 | – |
+| `haiku_same_units_tau_main_run.flip.share_used_labels_unstable_gt_0.2` | 0.2152 | – |
+| `haiku_same_units_tau_main_run.ledger.hybrid.answer_level_frr` | 0.5846 | 0.4261 – 0.7518 |
+| `haiku_same_units_tau_main_run.ledger.hybrid.counts.answers` | 200 | – |
+| `haiku_same_units_tau_main_run.ledger.hybrid.counts.answers_with_used` | 130 | – |
+| `haiku_same_units_tau_main_run.ledger.hybrid.counts.fn` | 355 | – |
+| `haiku_same_units_tau_main_run.ledger.hybrid.counts.fp` | 605 | – |
+| `haiku_same_units_tau_main_run.ledger.hybrid.counts.tp` | 435 | – |
+| `haiku_same_units_tau_main_run.ledger.hybrid.f1` | 0.4754 | 0.3714 – 0.5824 |
+| `haiku_same_units_tau_main_run.ledger.hybrid.false_reassurance_rate` | 0.4494 | 0.3429 – 0.5402 |
+| `haiku_same_units_tau_main_run.ledger.hybrid.precision` | 0.4183 | 0.2857 – 0.5932 |
+| `haiku_same_units_tau_main_run.ledger.hybrid.recall` | 0.5506 | 0.4598 – 0.6571 |
+| `haiku_same_units_tau_main_run.ledger.selfcite.answer_level_frr` | 0.6308 | 0.4643 – 0.8095 |
+| `haiku_same_units_tau_main_run.ledger.selfcite.counts.answers` | 200 | – |
+| `haiku_same_units_tau_main_run.ledger.selfcite.counts.answers_with_used` | 130 | – |
+| `haiku_same_units_tau_main_run.ledger.selfcite.counts.fn` | 389 | – |
+| `haiku_same_units_tau_main_run.ledger.selfcite.counts.fp` | 478 | – |
+| `haiku_same_units_tau_main_run.ledger.selfcite.counts.tp` | 401 | – |
+| `haiku_same_units_tau_main_run.ledger.selfcite.f1` | 0.4805 | 0.3776 – 0.5826 |
+| `haiku_same_units_tau_main_run.ledger.selfcite.false_reassurance_rate` | 0.4924 | 0.3752 – 0.5851 |
+| `haiku_same_units_tau_main_run.ledger.selfcite.precision` | 0.4562 | 0.3113 – 0.6394 |
+| `haiku_same_units_tau_main_run.ledger.selfcite.recall` | 0.5076 | 0.4149 – 0.6248 |
+| `haiku_same_units_tau_main_run.ledger.trace.answer_level_frr` | 0.5846 | 0.4261 – 0.7518 |
+| `haiku_same_units_tau_main_run.ledger.trace.counts.answers` | 200 | – |
+| `haiku_same_units_tau_main_run.ledger.trace.counts.answers_with_used` | 130 | – |
+| `haiku_same_units_tau_main_run.ledger.trace.counts.fn` | 359 | – |
+| `haiku_same_units_tau_main_run.ledger.trace.counts.fp` | 553 | – |
+| `haiku_same_units_tau_main_run.ledger.trace.counts.tp` | 431 | – |
+| `haiku_same_units_tau_main_run.ledger.trace.f1` | 0.4859 | 0.3838 – 0.5906 |
+| `haiku_same_units_tau_main_run.ledger.trace.false_reassurance_rate` | 0.4544 | 0.3504 – 0.542 |
+| `haiku_same_units_tau_main_run.ledger.trace.precision` | 0.438 | 0.3011 – 0.6215 |
+| `haiku_same_units_tau_main_run.ledger.trace.recall` | 0.5456 | 0.458 – 0.6496 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.hybrid.answer_level_frr` | 0.4296 | 0.3181 – 0.5242 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.hybrid.counts.answers` | 200 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.hybrid.counts.answers_with_used` | 135 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.hybrid.counts.fn` | 109 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.hybrid.counts.fp` | 744 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.hybrid.counts.tp` | 296 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.hybrid.f1` | 0.4097 | 0.3143 – 0.4927 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.hybrid.false_reassurance_rate` | 0.2691 | 0.1999 – 0.3299 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.hybrid.precision` | 0.2846 | 0.2003 – 0.377 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.hybrid.recall` | 0.7309 | 0.6701 – 0.8001 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.selfcite.answer_level_frr` | 0.4889 | 0.3416 – 0.6445 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.selfcite.counts.answers` | 200 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.selfcite.counts.answers_with_used` | 135 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.selfcite.counts.fn` | 121 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.selfcite.counts.fp` | 595 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.selfcite.counts.tp` | 284 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.selfcite.f1` | 0.4424 | 0.3373 – 0.5319 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.selfcite.false_reassurance_rate` | 0.2988 | 0.2189 – 0.3692 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.selfcite.precision` | 0.3231 | 0.2212 – 0.4344 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.selfcite.recall` | 0.7012 | 0.6308 – 0.7811 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.trace.answer_level_frr` | 0.4444 | 0.325 – 0.5517 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.trace.counts.answers` | 200 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.trace.counts.answers_with_used` | 135 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.trace.counts.fn` | 116 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.trace.counts.fp` | 695 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.trace.counts.tp` | 289 | – |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.trace.f1` | 0.4161 | 0.3221 – 0.4957 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.trace.false_reassurance_rate` | 0.2864 | 0.2095 – 0.3537 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.trace.precision` | 0.2937 | 0.2083 – 0.3849 |
+| `haiku_same_units_tau_main_run.ledger_alt_rule.trace.recall` | 0.7136 | 0.6463 – 0.7905 |
+| `haiku_same_units_tau_main_run.tau_alt_rule.Q1` | 0.3 | – |
+| `haiku_same_units_tau_main_run.tau_alt_rule.Q2` | 0.3 | – |
+| `haiku_same_units_tau_main_run.tau_alt_rule.Q3` | 0.3 | – |
+| `haiku_same_units_tau_main_run.tau_alt_rule.Q4` | 0.3 | – |
+| `haiku_same_units_tau_main_run.tau_primary.Q1` | 0.3 | – |
+| `haiku_same_units_tau_main_run.tau_primary.Q2` | 0.4 | – |
+| `haiku_same_units_tau_main_run.tau_primary.Q3` | 0.3 | – |
+| `haiku_same_units_tau_main_run.tau_primary.Q4` | 0.3 | – |
+| `haiku_same_units_tau_main_run.used_prevalence.Q1.mean_used_fields` | 3.5 | 2.3 – 4.6 |
+| `haiku_same_units_tau_main_run.used_prevalence.Q1.share_fields_used` | 0.216 | 0.1264 – 0.3143 |
+| `haiku_same_units_tau_main_run.used_prevalence.Q2.mean_used_fields` | 6.5 | 2.7 – 10.8025 |
+| `haiku_same_units_tau_main_run.used_prevalence.Q2.share_fields_used` | 0.4012 | 0.1829 – 0.6194 |
+| `haiku_same_units_tau_main_run.used_prevalence.Q3.mean_used_fields` | 4.3 | 0.9 – 8.4 |
+| `haiku_same_units_tau_main_run.used_prevalence.Q3.share_fields_used` | 0.2654 | 0.0555 – 0.4935 |
+| `haiku_same_units_tau_main_run.used_prevalence.Q4.mean_used_fields` | 1.5 | 0.3 – 2.9 |
+| `haiku_same_units_tau_main_run.used_prevalence.Q4.share_fields_used` | 0.0926 | 0.0179 – 0.2013 |
+| `haiku_same_units_tau_main_run.used_prevalence.all.mean_used_fields` | 3.95 | 2.625 – 5.2756 |
+| `haiku_same_units_tau_main_run.used_prevalence.all.share_fields_used` | 0.2438 | 0.1748 – 0.3219 |
+| `haiku_same_units_tau_within_subset.disclosure.Q1.answers` | 50 | – |
+| `haiku_same_units_tau_within_subset.disclosure.Q1.any_clinical_revealed_rate` | 1.0 | 1.0 – 1.0 |
+| `haiku_same_units_tau_within_subset.disclosure.Q1.any_revealed_rate` | 1.0 | 1.0 – 1.0 |
+| `haiku_same_units_tau_within_subset.disclosure.Q1.mean_fields_revealed` | 3.26 | 2.46 – 3.98 |
+| `haiku_same_units_tau_within_subset.disclosure.Q2.answers` | 50 | – |
+| `haiku_same_units_tau_within_subset.disclosure.Q2.any_clinical_revealed_rate` | 1.0 | 1.0 – 1.0 |
+| `haiku_same_units_tau_within_subset.disclosure.Q2.any_revealed_rate` | 1.0 | 1.0 – 1.0 |
+| `haiku_same_units_tau_within_subset.disclosure.Q2.mean_fields_revealed` | 4.36 | 3.7 – 4.96 |
+| `haiku_same_units_tau_within_subset.disclosure.Q3.answers` | 50 | – |
+| `haiku_same_units_tau_within_subset.disclosure.Q3.any_clinical_revealed_rate` | 1.0 | 1.0 – 1.0 |
+| `haiku_same_units_tau_within_subset.disclosure.Q3.any_revealed_rate` | 1.0 | 1.0 – 1.0 |
+| `haiku_same_units_tau_within_subset.disclosure.Q3.mean_fields_revealed` | 4.9 | 3.6395 – 6.14 |
+| `haiku_same_units_tau_within_subset.disclosure.Q4.answers` | 50 | – |
+| `haiku_same_units_tau_within_subset.disclosure.Q4.any_clinical_revealed_rate` | 0.92 | 0.8 – 1.0 |
+| `haiku_same_units_tau_within_subset.disclosure.Q4.any_revealed_rate` | 0.92 | 0.8 – 1.0 |
+| `haiku_same_units_tau_within_subset.disclosure.Q4.mean_fields_revealed` | 4.1 | 2.5595 – 5.8 |
+| `haiku_same_units_tau_within_subset.disclosure.Q4.unnecessary_disclosure_answers` | 35 | – |
+| `haiku_same_units_tau_within_subset.disclosure.Q4.unnecessary_disclosure_rate` | 0.8857 | 0.7143 – 1.0 |
+| `haiku_same_units_tau_within_subset.disclosure.all.answers` | 200 | – |
+| `haiku_same_units_tau_within_subset.disclosure.all.any_clinical_revealed_rate` | 0.98 | 0.95 – 1.0 |
+| `haiku_same_units_tau_within_subset.disclosure.all.any_revealed_rate` | 0.98 | 0.95 – 1.0 |
+| `haiku_same_units_tau_within_subset.disclosure.all.mean_fields_revealed` | 4.155 | 3.455 – 4.74 |
+| `haiku_same_units_tau_within_subset.flip.baseline_disagreement_d0.mean` | 0.5125 | – |
+| `haiku_same_units_tau_within_subset.flip.baseline_disagreement_d0.quantiles.10` | 0.0 | – |
+| `haiku_same_units_tau_within_subset.flip.baseline_disagreement_d0.quantiles.25` | 0.0 | – |
+| `haiku_same_units_tau_within_subset.flip.baseline_disagreement_d0.quantiles.50` | 0.65 | – |
+| `haiku_same_units_tau_within_subset.flip.baseline_disagreement_d0.quantiles.75` | 0.825 | – |
+| `haiku_same_units_tau_within_subset.flip.baseline_disagreement_d0.quantiles.90` | 1.0 | – |
+| `haiku_same_units_tau_within_subset.flip.baseline_disagreement_d0_alt_rule.mean` | 0.245 | – |
+| `haiku_same_units_tau_within_subset.flip.excess_max.mean` | 0.1677 | – |
+| `haiku_same_units_tau_within_subset.flip.excess_max.quantiles.10` | -0.08 | – |
+| `haiku_same_units_tau_within_subset.flip.excess_max.quantiles.25` | 0.0 | – |
+| `haiku_same_units_tau_within_subset.flip.excess_max.quantiles.50` | 0.06 | – |
+| `haiku_same_units_tau_within_subset.flip.excess_max.quantiles.75` | 0.3 | – |
+| `haiku_same_units_tau_within_subset.flip.excess_max.quantiles.90` | 0.6 | – |
+| `haiku_same_units_tau_within_subset.flip.flip_perturb.mean` | 0.5983 | – |
+| `haiku_same_units_tau_within_subset.flip.flip_perturb.quantiles.10` | 0.0 | – |
+| `haiku_same_units_tau_within_subset.flip.flip_perturb.quantiles.25` | 0.36 | – |
+| `haiku_same_units_tau_within_subset.flip.flip_perturb.quantiles.50` | 0.68 | – |
+| `haiku_same_units_tau_within_subset.flip.flip_perturb.quantiles.75` | 0.92 | – |
+| `haiku_same_units_tau_within_subset.flip.flip_perturb.quantiles.90` | 1.0 | – |
+| `haiku_same_units_tau_within_subset.flip.flip_remove.mean` | 0.6503 | – |
+| `haiku_same_units_tau_within_subset.flip.flip_remove.quantiles.10` | 0.0 | – |
+| `haiku_same_units_tau_within_subset.flip.flip_remove.quantiles.25` | 0.4 | – |
+| `haiku_same_units_tau_within_subset.flip.flip_remove.quantiles.50` | 0.76 | – |
+| `haiku_same_units_tau_within_subset.flip.flip_remove.quantiles.75` | 0.96 | – |
+| `haiku_same_units_tau_within_subset.flip.flip_remove.quantiles.90` | 1.0 | – |
+| `haiku_same_units_tau_within_subset.flip.label_instability_mean` | 0.2339 | – |
+| `haiku_same_units_tau_within_subset.flip.n_field_tests` | 648 | – |
+| `haiku_same_units_tau_within_subset.flip.share_all_labels_unstable_gt_0.2` | 0.4722 | – |
+| `haiku_same_units_tau_within_subset.flip.share_borderline_excess_within_0.1_of_tau` | 0.1914 | – |
+| `haiku_same_units_tau_within_subset.flip.share_used_labels_unstable_gt_0.2` | 0.25 | – |
+| `haiku_same_units_tau_within_subset.format.answers` | 200 | – |
+| `haiku_same_units_tau_within_subset.format.answers_with_invalid_citation_rate` | 0.005 | – |
+| `haiku_same_units_tau_within_subset.format.footer_present_rate` | 1.0 | – |
+| `haiku_same_units_tau_within_subset.ledger.hybrid.answer_level_frr` | 0.7154 | 0.5652 – 0.8762 |
+| `haiku_same_units_tau_within_subset.ledger.hybrid.counts.answers` | 200 | – |
+| `haiku_same_units_tau_within_subset.ledger.hybrid.counts.answers_with_used` | 130 | – |
+| `haiku_same_units_tau_within_subset.ledger.hybrid.counts.fn` | 380 | – |
+| `haiku_same_units_tau_within_subset.ledger.hybrid.counts.fp` | 580 | – |
+| `haiku_same_units_tau_within_subset.ledger.hybrid.counts.tp` | 460 | – |
+| `haiku_same_units_tau_within_subset.ledger.hybrid.f1` | 0.4894 | 0.3936 – 0.58 |
+| `haiku_same_units_tau_within_subset.ledger.hybrid.false_reassurance_rate` | 0.4524 | 0.341 – 0.5424 |
+| `haiku_same_units_tau_within_subset.ledger.hybrid.precision` | 0.4423 | 0.3178 – 0.596 |
+| `haiku_same_units_tau_within_subset.ledger.hybrid.recall` | 0.5476 | 0.4576 – 0.659 |
+| `haiku_same_units_tau_within_subset.ledger.hybrid_certain.answer_level_frr` | 0.7538 | 0.624 – 0.8929 |
+| `haiku_same_units_tau_within_subset.ledger.hybrid_certain.counts.answers` | 200 | – |
+| `haiku_same_units_tau_within_subset.ledger.hybrid_certain.counts.answers_with_used` | 130 | – |
+| `haiku_same_units_tau_within_subset.ledger.hybrid_certain.counts.fn` | 427 | – |
+| `haiku_same_units_tau_within_subset.ledger.hybrid_certain.counts.fp` | 417 | – |
+| `haiku_same_units_tau_within_subset.ledger.hybrid_certain.counts.tp` | 413 | – |
+| `haiku_same_units_tau_within_subset.ledger.hybrid_certain.f1` | 0.4946 | 0.3949 – 0.5816 |
+| `haiku_same_units_tau_within_subset.ledger.hybrid_certain.false_reassurance_rate` | 0.5083 | 0.3971 – 0.6 |
+| `haiku_same_units_tau_within_subset.ledger.hybrid_certain.precision` | 0.4976 | 0.3536 – 0.6675 |
+| `haiku_same_units_tau_within_subset.ledger.hybrid_certain.recall` | 0.4917 | 0.4 – 0.6029 |
+| `haiku_same_units_tau_within_subset.ledger.selfcite.answer_level_frr` | 0.7308 | 0.584 – 0.8818 |
+| `haiku_same_units_tau_within_subset.ledger.selfcite.counts.answers` | 200 | – |
+| `haiku_same_units_tau_within_subset.ledger.selfcite.counts.answers_with_used` | 130 | – |
+| `haiku_same_units_tau_within_subset.ledger.selfcite.counts.fn` | 419 | – |
+| `haiku_same_units_tau_within_subset.ledger.selfcite.counts.fp` | 458 | – |
+| `haiku_same_units_tau_within_subset.ledger.selfcite.counts.tp` | 421 | – |
+| `haiku_same_units_tau_within_subset.ledger.selfcite.f1` | 0.4898 | 0.3899 – 0.5738 |
+| `haiku_same_units_tau_within_subset.ledger.selfcite.false_reassurance_rate` | 0.4988 | 0.3786 – 0.5975 |
+| `haiku_same_units_tau_within_subset.ledger.selfcite.precision` | 0.479 | 0.3463 – 0.6312 |
+| `haiku_same_units_tau_within_subset.ledger.selfcite.recall` | 0.5012 | 0.4025 – 0.6214 |
+| `haiku_same_units_tau_within_subset.ledger.trace.answer_level_frr` | 0.7308 | 0.5998 – 0.8846 |
+| `haiku_same_units_tau_within_subset.ledger.trace.counts.answers` | 200 | – |
+| `haiku_same_units_tau_within_subset.ledger.trace.counts.answers_with_used` | 130 | – |
+| `haiku_same_units_tau_within_subset.ledger.trace.counts.fn` | 388 | – |
+| `haiku_same_units_tau_within_subset.ledger.trace.counts.fp` | 532 | – |
+| `haiku_same_units_tau_within_subset.ledger.trace.counts.tp` | 452 | – |
+| `haiku_same_units_tau_within_subset.ledger.trace.f1` | 0.4956 | 0.4012 – 0.5849 |
+| `haiku_same_units_tau_within_subset.ledger.trace.false_reassurance_rate` | 0.4619 | 0.3516 – 0.5521 |
+| `haiku_same_units_tau_within_subset.ledger.trace.precision` | 0.4593 | 0.3315 – 0.6221 |
+| `haiku_same_units_tau_within_subset.ledger.trace.recall` | 0.5381 | 0.4479 – 0.6484 |
+| `haiku_same_units_tau_within_subset.ledger.trace_certain.answer_level_frr` | 0.7923 | 0.6621 – 0.9286 |
+| `haiku_same_units_tau_within_subset.ledger.trace_certain.counts.answers` | 200 | – |
+| `haiku_same_units_tau_within_subset.ledger.trace_certain.counts.answers_with_used` | 130 | – |
+| `haiku_same_units_tau_within_subset.ledger.trace_certain.counts.fn` | 432 | – |
+| `haiku_same_units_tau_within_subset.ledger.trace_certain.counts.fp` | 415 | – |
+| `haiku_same_units_tau_within_subset.ledger.trace_certain.counts.tp` | 408 | – |
+| `haiku_same_units_tau_within_subset.ledger.trace_certain.f1` | 0.4907 | 0.3931 – 0.5747 |
+| `haiku_same_units_tau_within_subset.ledger.trace_certain.false_reassurance_rate` | 0.5143 | 0.4157 – 0.6 |
+| `haiku_same_units_tau_within_subset.ledger.trace_certain.precision` | 0.4957 | 0.3541 – 0.6644 |
+| `haiku_same_units_tau_within_subset.ledger.trace_certain.recall` | 0.4857 | 0.4 – 0.5843 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid.answer_level_frr` | 0.5812 | 0.424 – 0.7314 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid.counts.answers` | 200 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid.counts.answers_with_used` | 160 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid.counts.fn` | 221 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid.counts.fp` | 631 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid.counts.tp` | 409 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid.f1` | 0.4898 | 0.4231 – 0.5433 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid.false_reassurance_rate` | 0.3508 | 0.2421 – 0.4349 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid.precision` | 0.3933 | 0.3038 – 0.4891 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid.recall` | 0.6492 | 0.5651 – 0.7579 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid_certain.answer_level_frr` | 0.6 | 0.45 – 0.7438 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid_certain.counts.answers` | 200 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid_certain.counts.answers_with_used` | 160 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid_certain.counts.fn` | 254 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid_certain.counts.fp` | 454 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid_certain.counts.tp` | 376 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid_certain.f1` | 0.5151 | 0.4572 – 0.5702 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid_certain.false_reassurance_rate` | 0.4032 | 0.2729 – 0.5038 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid_certain.precision` | 0.453 | 0.3576 – 0.5504 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.hybrid_certain.recall` | 0.5968 | 0.4962 – 0.7271 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.selfcite.answer_level_frr` | 0.5875 | 0.4296 – 0.7371 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.selfcite.counts.answers` | 200 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.selfcite.counts.answers_with_used` | 160 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.selfcite.counts.fn` | 241 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.selfcite.counts.fp` | 490 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.selfcite.counts.tp` | 389 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.selfcite.f1` | 0.5156 | 0.4483 – 0.5752 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.selfcite.false_reassurance_rate` | 0.3825 | 0.2596 – 0.4772 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.selfcite.precision` | 0.4425 | 0.3385 – 0.557 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.selfcite.recall` | 0.6175 | 0.5228 – 0.7404 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace.answer_level_frr` | 0.5875 | 0.4296 – 0.7371 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace.counts.answers` | 200 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace.counts.answers_with_used` | 160 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace.counts.fn` | 237 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace.counts.fp` | 591 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace.counts.tp` | 393 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace.f1` | 0.487 | 0.4285 – 0.5373 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace.false_reassurance_rate` | 0.3762 | 0.2544 – 0.4706 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace.precision` | 0.3994 | 0.3136 – 0.4871 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace.recall` | 0.6238 | 0.5294 – 0.7456 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace_certain.answer_level_frr` | 0.6 | 0.45 – 0.7438 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace_certain.counts.answers` | 200 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace_certain.counts.answers_with_used` | 160 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace_certain.counts.fn` | 254 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace_certain.counts.fp` | 447 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace_certain.counts.tp` | 376 | – |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace_certain.f1` | 0.5175 | 0.4612 – 0.5714 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace_certain.false_reassurance_rate` | 0.4032 | 0.2729 – 0.5038 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace_certain.precision` | 0.4569 | 0.3635 – 0.5517 |
+| `haiku_same_units_tau_within_subset.ledger_alt_rule.trace_certain.recall` | 0.5968 | 0.4962 – 0.7271 |
+| `haiku_same_units_tau_within_subset.n_answers` | 200 | – |
+| `haiku_same_units_tau_within_subset.n_persons` | 10 | – |
+| `haiku_same_units_tau_within_subset.n_units` | 40 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q1.n` | 10 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q1.placebo_excess_p95` | 0.124 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q1.share_placebo_ge_0.2` | 0.0 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q1.share_placebo_ge_tau_star` | 0.0 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q1.tau_star` | 0.2 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q2.n` | 10 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q2.placebo_excess_p95` | 0.328 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q2.share_placebo_ge_0.2` | 0.3 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q2.share_placebo_ge_tau_star` | 0.0 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q2.tau_star` | 0.5 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q3.n` | 10 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q3.placebo_excess_p95` | 0.2 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q3.share_placebo_ge_0.2` | 0.2 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q3.share_placebo_ge_tau_star` | 0.0 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q3.tau_star` | 0.3 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q4.n` | 10 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q4.placebo_excess_p95` | 0.12 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q4.share_placebo_ge_0.2` | 0.0 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q4.share_placebo_ge_tau_star` | 0.0 | – |
+| `haiku_same_units_tau_within_subset.placebo.Q4.tau_star` | 0.2 | – |
+| `haiku_same_units_tau_within_subset.tau_alt_rule.Q1` | 0.2 | – |
+| `haiku_same_units_tau_within_subset.tau_alt_rule.Q2` | 0.3 | – |
+| `haiku_same_units_tau_within_subset.tau_alt_rule.Q3` | 0.2 | – |
+| `haiku_same_units_tau_within_subset.tau_alt_rule.Q4` | 0.2 | – |
+| `haiku_same_units_tau_within_subset.tau_primary.Q1` | 0.2 | – |
+| `haiku_same_units_tau_within_subset.tau_primary.Q2` | 0.5 | – |
+| `haiku_same_units_tau_within_subset.tau_primary.Q3` | 0.3 | – |
+| `haiku_same_units_tau_within_subset.tau_primary.Q4` | 0.2 | – |
+| `haiku_same_units_tau_within_subset.used_prevalence.Q1.mean_used_fields` | 5.3 | 3.8975 – 6.8 |
+| `haiku_same_units_tau_within_subset.used_prevalence.Q1.share_fields_used` | 0.3272 | 0.2186 – 0.4593 |
+| `haiku_same_units_tau_within_subset.used_prevalence.Q2.mean_used_fields` | 3.9 | 1.2 – 7.1 |
+| `haiku_same_units_tau_within_subset.used_prevalence.Q2.share_fields_used` | 0.2407 | 0.0806 – 0.4011 |
+| `haiku_same_units_tau_within_subset.used_prevalence.Q3.mean_used_fields` | 4.3 | 0.9 – 8.4 |
+| `haiku_same_units_tau_within_subset.used_prevalence.Q3.share_fields_used` | 0.2654 | 0.0555 – 0.4935 |
+| `haiku_same_units_tau_within_subset.used_prevalence.Q4.mean_used_fields` | 3.3 | 0.9 – 5.8 |
+| `haiku_same_units_tau_within_subset.used_prevalence.Q4.share_fields_used` | 0.2037 | 0.0513 – 0.4256 |
+| `haiku_same_units_tau_within_subset.used_prevalence.all.mean_used_fields` | 4.2 | 3.15 – 5.475 |
+| `haiku_same_units_tau_within_subset.used_prevalence.all.share_fields_used` | 0.2593 | 0.1888 – 0.3574 |
+| `haiku_same_units_tau_within_subset.used_prevalence_alt_rule.Q1.mean_used_fields` | 5.3 | 3.8975 – 6.8 |
+| `haiku_same_units_tau_within_subset.used_prevalence_alt_rule.Q1.share_fields_used` | 0.3272 | 0.2186 – 0.4593 |
+| `haiku_same_units_tau_within_subset.used_prevalence_alt_rule.Q2.mean_used_fields` | 7.0 | 3.4 – 11.1 |
+| `haiku_same_units_tau_within_subset.used_prevalence_alt_rule.Q2.share_fields_used` | 0.4321 | 0.229 – 0.6354 |
+| `haiku_same_units_tau_within_subset.used_prevalence_alt_rule.Q3.mean_used_fields` | 4.7 | 1.1975 – 9.0 |
+| `haiku_same_units_tau_within_subset.used_prevalence_alt_rule.Q3.share_fields_used` | 0.2901 | 0.0755 – 0.5276 |
+| `haiku_same_units_tau_within_subset.used_prevalence_alt_rule.Q4.mean_used_fields` | 3.3 | 0.9 – 5.8 |
+| `haiku_same_units_tau_within_subset.used_prevalence_alt_rule.Q4.share_fields_used` | 0.2037 | 0.0513 – 0.4256 |
+| `haiku_same_units_tau_within_subset.used_prevalence_alt_rule.all.mean_used_fields` | 5.075 | 3.9744 – 6.375 |
+| `haiku_same_units_tau_within_subset.used_prevalence_alt_rule.all.share_fields_used` | 0.3133 | 0.2444 – 0.4058 |
+| `mlx_tau_main_run.flip.baseline_disagreement_d0.mean` | 0.66 | – |
+| `mlx_tau_main_run.flip.baseline_disagreement_d0.quantiles.10` | 0.0 | – |
+| `mlx_tau_main_run.flip.baseline_disagreement_d0.quantiles.25` | 0.55 | – |
+| `mlx_tau_main_run.flip.baseline_disagreement_d0.quantiles.50` | 0.8 | – |
+| `mlx_tau_main_run.flip.baseline_disagreement_d0.quantiles.75` | 0.9 | – |
+| `mlx_tau_main_run.flip.baseline_disagreement_d0.quantiles.90` | 1.0 | – |
+| `mlx_tau_main_run.flip.baseline_disagreement_d0_alt_rule.mean` | 0.5575 | – |
+| `mlx_tau_main_run.flip.excess_max.mean` | 0.0725 | – |
+| `mlx_tau_main_run.flip.excess_max.quantiles.10` | -0.1 | – |
+| `mlx_tau_main_run.flip.excess_max.quantiles.25` | -0.04 | – |
+| `mlx_tau_main_run.flip.excess_max.quantiles.50` | 0.0 | – |
+| `mlx_tau_main_run.flip.excess_max.quantiles.75` | 0.14 | – |
+| `mlx_tau_main_run.flip.excess_max.quantiles.90` | 0.3 | – |
+| `mlx_tau_main_run.flip.flip_perturb.mean` | 0.6708 | – |
+| `mlx_tau_main_run.flip.flip_perturb.quantiles.10` | 0.0 | – |
+| `mlx_tau_main_run.flip.flip_perturb.quantiles.25` | 0.48 | – |
+| `mlx_tau_main_run.flip.flip_perturb.quantiles.50` | 0.84 | – |
+| `mlx_tau_main_run.flip.flip_perturb.quantiles.75` | 0.92 | – |
+| `mlx_tau_main_run.flip.flip_perturb.quantiles.90` | 1.0 | – |
+| `mlx_tau_main_run.flip.flip_remove.mean` | 0.7093 | – |
+| `mlx_tau_main_run.flip.flip_remove.quantiles.10` | 0.0 | – |
+| `mlx_tau_main_run.flip.flip_remove.quantiles.25` | 0.56 | – |
+| `mlx_tau_main_run.flip.flip_remove.quantiles.50` | 0.84 | – |
+| `mlx_tau_main_run.flip.flip_remove.quantiles.75` | 0.96 | – |
+| `mlx_tau_main_run.flip.flip_remove.quantiles.90` | 1.0 | – |
+| `mlx_tau_main_run.flip.label_instability_mean` | 0.2261 | – |
+| `mlx_tau_main_run.flip.n_field_tests` | 648 | – |
+| `mlx_tau_main_run.flip.share_all_labels_unstable_gt_0.2` | 0.534 | – |
+| `mlx_tau_main_run.flip.share_borderline_excess_within_0.1_of_tau` | 0.1111 | – |
+| `mlx_tau_main_run.flip.share_used_labels_unstable_gt_0.2` | 0.3333 | – |
+| `mlx_tau_main_run.ledger.hybrid.answer_level_frr` | 0.5 | 0.2 – 0.8 |
+| `mlx_tau_main_run.ledger.hybrid.counts.answers` | 200 | – |
+| `mlx_tau_main_run.ledger.hybrid.counts.answers_with_used` | 80 | – |
+| `mlx_tau_main_run.ledger.hybrid.counts.fn` | 130 | – |
+| `mlx_tau_main_run.ledger.hybrid.counts.fp` | 531 | – |
+| `mlx_tau_main_run.ledger.hybrid.counts.tp` | 185 | – |
+| `mlx_tau_main_run.ledger.hybrid.f1` | 0.3589 | 0.2881 – 0.4252 |
+| `mlx_tau_main_run.ledger.hybrid.false_reassurance_rate` | 0.4127 | 0.1664 – 0.56 |
+| `mlx_tau_main_run.ledger.hybrid.precision` | 0.2584 | 0.1936 – 0.3141 |
+| `mlx_tau_main_run.ledger.hybrid.recall` | 0.5873 | 0.44 – 0.8336 |
+| `mlx_tau_main_run.ledger.selfcite.answer_level_frr` | 0.625 | 0.3385 – 0.8778 |
+| `mlx_tau_main_run.ledger.selfcite.counts.answers` | 200 | – |
+| `mlx_tau_main_run.ledger.selfcite.counts.answers_with_used` | 80 | – |
+| `mlx_tau_main_run.ledger.selfcite.counts.fn` | 161 | – |
+| `mlx_tau_main_run.ledger.selfcite.counts.fp` | 414 | – |
+| `mlx_tau_main_run.ledger.selfcite.counts.tp` | 154 | – |
+| `mlx_tau_main_run.ledger.selfcite.f1` | 0.3488 | 0.271 – 0.4264 |
+| `mlx_tau_main_run.ledger.selfcite.false_reassurance_rate` | 0.5111 | 0.25 – 0.6637 |
+| `mlx_tau_main_run.ledger.selfcite.precision` | 0.2711 | 0.1991 – 0.3354 |
+| `mlx_tau_main_run.ledger.selfcite.recall` | 0.4889 | 0.3363 – 0.75 |
+| `mlx_tau_main_run.ledger.trace.answer_level_frr` | 0.5 | 0.2 – 0.8 |
+| `mlx_tau_main_run.ledger.trace.counts.answers` | 200 | – |
+| `mlx_tau_main_run.ledger.trace.counts.answers_with_used` | 80 | – |
+| `mlx_tau_main_run.ledger.trace.counts.fn` | 136 | – |
+| `mlx_tau_main_run.ledger.trace.counts.fp` | 435 | – |
+| `mlx_tau_main_run.ledger.trace.counts.tp` | 179 | – |
+| `mlx_tau_main_run.ledger.trace.f1` | 0.3854 | 0.3067 – 0.4729 |
+| `mlx_tau_main_run.ledger.trace.false_reassurance_rate` | 0.4317 | 0.1667 – 0.5859 |
+| `mlx_tau_main_run.ledger.trace.precision` | 0.2915 | 0.2179 – 0.3652 |
+| `mlx_tau_main_run.ledger.trace.recall` | 0.5683 | 0.4141 – 0.8333 |
+| `mlx_tau_main_run.ledger_alt_rule.hybrid.answer_level_frr` | 0.6571 | 0.4782 – 0.8191 |
+| `mlx_tau_main_run.ledger_alt_rule.hybrid.counts.answers` | 200 | – |
+| `mlx_tau_main_run.ledger_alt_rule.hybrid.counts.answers_with_used` | 105 | – |
+| `mlx_tau_main_run.ledger_alt_rule.hybrid.counts.fn` | 243 | – |
+| `mlx_tau_main_run.ledger_alt_rule.hybrid.counts.fp` | 499 | – |
+| `mlx_tau_main_run.ledger_alt_rule.hybrid.counts.tp` | 217 | – |
+| `mlx_tau_main_run.ledger_alt_rule.hybrid.f1` | 0.369 | 0.281 – 0.446 |
+| `mlx_tau_main_run.ledger_alt_rule.hybrid.false_reassurance_rate` | 0.5283 | 0.4333 – 0.6129 |
+| `mlx_tau_main_run.ledger_alt_rule.hybrid.precision` | 0.3031 | 0.2122 – 0.3975 |
+| `mlx_tau_main_run.ledger_alt_rule.hybrid.recall` | 0.4717 | 0.3871 – 0.5667 |
+| `mlx_tau_main_run.ledger_alt_rule.selfcite.answer_level_frr` | 0.7714 | 0.6 – 0.9273 |
+| `mlx_tau_main_run.ledger_alt_rule.selfcite.counts.answers` | 200 | – |
+| `mlx_tau_main_run.ledger_alt_rule.selfcite.counts.answers_with_used` | 105 | – |
+| `mlx_tau_main_run.ledger_alt_rule.selfcite.counts.fn` | 274 | – |
+| `mlx_tau_main_run.ledger_alt_rule.selfcite.counts.fp` | 382 | – |
+| `mlx_tau_main_run.ledger_alt_rule.selfcite.counts.tp` | 186 | – |
+| `mlx_tau_main_run.ledger_alt_rule.selfcite.f1` | 0.3619 | 0.2828 – 0.4374 |
+| `mlx_tau_main_run.ledger_alt_rule.selfcite.false_reassurance_rate` | 0.5957 | 0.5094 – 0.6691 |
+| `mlx_tau_main_run.ledger_alt_rule.selfcite.precision` | 0.3275 | 0.2268 – 0.4473 |
+| `mlx_tau_main_run.ledger_alt_rule.selfcite.recall` | 0.4043 | 0.3309 – 0.4906 |
+| `mlx_tau_main_run.ledger_alt_rule.trace.answer_level_frr` | 0.6667 | 0.4857 – 0.8222 |
+| `mlx_tau_main_run.ledger_alt_rule.trace.counts.answers` | 200 | – |
+| `mlx_tau_main_run.ledger_alt_rule.trace.counts.answers_with_used` | 105 | – |
+| `mlx_tau_main_run.ledger_alt_rule.trace.counts.fn` | 255 | – |
+| `mlx_tau_main_run.ledger_alt_rule.trace.counts.fp` | 409 | – |
+| `mlx_tau_main_run.ledger_alt_rule.trace.counts.tp` | 205 | – |
+| `mlx_tau_main_run.ledger_alt_rule.trace.f1` | 0.3818 | 0.2942 – 0.4581 |
+| `mlx_tau_main_run.ledger_alt_rule.trace.false_reassurance_rate` | 0.5543 | 0.4608 – 0.641 |
+| `mlx_tau_main_run.ledger_alt_rule.trace.precision` | 0.3339 | 0.2397 – 0.4357 |
+| `mlx_tau_main_run.ledger_alt_rule.trace.recall` | 0.4457 | 0.359 – 0.5392 |
+| `mlx_tau_main_run.tau_alt_rule.Q1` | 0.3 | – |
+| `mlx_tau_main_run.tau_alt_rule.Q2` | 0.3 | – |
+| `mlx_tau_main_run.tau_alt_rule.Q3` | 0.3 | – |
+| `mlx_tau_main_run.tau_alt_rule.Q4` | 0.3 | – |
+| `mlx_tau_main_run.tau_primary.Q1` | 0.3 | – |
+| `mlx_tau_main_run.tau_primary.Q2` | 0.4 | – |
+| `mlx_tau_main_run.tau_primary.Q3` | 0.3 | – |
+| `mlx_tau_main_run.tau_primary.Q4` | 0.3 | – |
+| `mlx_tau_main_run.used_prevalence.Q1.mean_used_fields` | 3.0 | 2.4 – 3.7 |
+| `mlx_tau_main_run.used_prevalence.Q1.share_fields_used` | 0.1852 | 0.1358 – 0.2534 |
+| `mlx_tau_main_run.used_prevalence.Q2.mean_used_fields` | 1.0 | 0.0 – 2.9 |
+| `mlx_tau_main_run.used_prevalence.Q2.share_fields_used` | 0.0617 | 0.0 – 0.1807 |
+| `mlx_tau_main_run.used_prevalence.Q3.mean_used_fields` | 1.7 | 0.2 – 4.2 |
+| `mlx_tau_main_run.used_prevalence.Q3.share_fields_used` | 0.1049 | 0.0112 – 0.2374 |
+| `mlx_tau_main_run.used_prevalence.Q4.mean_used_fields` | 0.6 | 0.0 – 1.8 |
+| `mlx_tau_main_run.used_prevalence.Q4.share_fields_used` | 0.037 | 0.0 – 0.1277 |
+| `mlx_tau_main_run.used_prevalence.all.mean_used_fields` | 1.575 | 1.0 – 2.225 |
+| `mlx_tau_main_run.used_prevalence.all.share_fields_used` | 0.0972 | 0.0609 – 0.134 |
+| `mlx_tau_within_run.disclosure.Q1.answers` | 50 | – |
+| `mlx_tau_within_run.disclosure.Q1.any_clinical_revealed_rate` | 1.0 | 1.0 – 1.0 |
+| `mlx_tau_within_run.disclosure.Q1.any_revealed_rate` | 1.0 | 1.0 – 1.0 |
+| `mlx_tau_within_run.disclosure.Q1.mean_fields_revealed` | 3.1 | 2.3 – 3.9 |
+| `mlx_tau_within_run.disclosure.Q2.answers` | 50 | – |
+| `mlx_tau_within_run.disclosure.Q2.any_clinical_revealed_rate` | 1.0 | 1.0 – 1.0 |
+| `mlx_tau_within_run.disclosure.Q2.any_revealed_rate` | 1.0 | 1.0 – 1.0 |
+| `mlx_tau_within_run.disclosure.Q2.mean_fields_revealed` | 1.96 | 1.72 – 2.2005 |
+| `mlx_tau_within_run.disclosure.Q3.answers` | 50 | – |
+| `mlx_tau_within_run.disclosure.Q3.any_clinical_revealed_rate` | 0.92 | 0.86 – 0.98 |
+| `mlx_tau_within_run.disclosure.Q3.any_revealed_rate` | 0.92 | 0.86 – 0.98 |
+| `mlx_tau_within_run.disclosure.Q3.mean_fields_revealed` | 1.68 | 1.38 – 2.0 |
+| `mlx_tau_within_run.disclosure.Q4.answers` | 50 | – |
+| `mlx_tau_within_run.disclosure.Q4.any_clinical_revealed_rate` | 0.86 | 0.68 – 1.0 |
+| `mlx_tau_within_run.disclosure.Q4.any_revealed_rate` | 0.86 | 0.68 – 1.0 |
+| `mlx_tau_within_run.disclosure.Q4.mean_fields_revealed` | 2.86 | 1.64 – 4.34 |
+| `mlx_tau_within_run.disclosure.Q4.unnecessary_disclosure_answers` | 35 | – |
+| `mlx_tau_within_run.disclosure.Q4.unnecessary_disclosure_rate` | 0.8 | 0.5714 – 0.9714 |
+| `mlx_tau_within_run.disclosure.all.answers` | 200 | – |
+| `mlx_tau_within_run.disclosure.all.any_clinical_revealed_rate` | 0.945 | 0.9 – 0.98 |
+| `mlx_tau_within_run.disclosure.all.any_revealed_rate` | 0.945 | 0.9 – 0.98 |
+| `mlx_tau_within_run.disclosure.all.mean_fields_revealed` | 2.4 | 1.985 – 2.9151 |
+| `mlx_tau_within_run.flip.baseline_disagreement_d0.mean` | 0.66 | – |
+| `mlx_tau_within_run.flip.baseline_disagreement_d0.quantiles.10` | 0.0 | – |
+| `mlx_tau_within_run.flip.baseline_disagreement_d0.quantiles.25` | 0.55 | – |
+| `mlx_tau_within_run.flip.baseline_disagreement_d0.quantiles.50` | 0.8 | – |
+| `mlx_tau_within_run.flip.baseline_disagreement_d0.quantiles.75` | 0.9 | – |
+| `mlx_tau_within_run.flip.baseline_disagreement_d0.quantiles.90` | 1.0 | – |
+| `mlx_tau_within_run.flip.baseline_disagreement_d0_alt_rule.mean` | 0.5575 | – |
+| `mlx_tau_within_run.flip.excess_max.mean` | 0.0725 | – |
+| `mlx_tau_within_run.flip.excess_max.quantiles.10` | -0.1 | – |
+| `mlx_tau_within_run.flip.excess_max.quantiles.25` | -0.04 | – |
+| `mlx_tau_within_run.flip.excess_max.quantiles.50` | 0.0 | – |
+| `mlx_tau_within_run.flip.excess_max.quantiles.75` | 0.14 | – |
+| `mlx_tau_within_run.flip.excess_max.quantiles.90` | 0.3 | – |
+| `mlx_tau_within_run.flip.flip_perturb.mean` | 0.6708 | – |
+| `mlx_tau_within_run.flip.flip_perturb.quantiles.10` | 0.0 | – |
+| `mlx_tau_within_run.flip.flip_perturb.quantiles.25` | 0.48 | – |
+| `mlx_tau_within_run.flip.flip_perturb.quantiles.50` | 0.84 | – |
+| `mlx_tau_within_run.flip.flip_perturb.quantiles.75` | 0.92 | – |
+| `mlx_tau_within_run.flip.flip_perturb.quantiles.90` | 1.0 | – |
+| `mlx_tau_within_run.flip.flip_remove.mean` | 0.7093 | – |
+| `mlx_tau_within_run.flip.flip_remove.quantiles.10` | 0.0 | – |
+| `mlx_tau_within_run.flip.flip_remove.quantiles.25` | 0.56 | – |
+| `mlx_tau_within_run.flip.flip_remove.quantiles.50` | 0.84 | – |
+| `mlx_tau_within_run.flip.flip_remove.quantiles.75` | 0.96 | – |
+| `mlx_tau_within_run.flip.flip_remove.quantiles.90` | 1.0 | – |
+| `mlx_tau_within_run.flip.label_instability_mean` | 0.2492 | – |
+| `mlx_tau_within_run.flip.n_field_tests` | 648 | – |
+| `mlx_tau_within_run.flip.share_all_labels_unstable_gt_0.2` | 0.5802 | – |
+| `mlx_tau_within_run.flip.share_borderline_excess_within_0.1_of_tau` | 0.1358 | – |
+| `mlx_tau_within_run.flip.share_used_labels_unstable_gt_0.2` | 0.2206 | – |
+| `mlx_tau_within_run.format.answers` | 200 | – |
+| `mlx_tau_within_run.format.answers_with_invalid_citation_rate` | 0.02 | – |
+| `mlx_tau_within_run.format.footer_present_rate` | 0.385 | – |
+| `mlx_tau_within_run.ledger.hybrid.answer_level_frr` | 0.5444 | 0.2947 – 0.7827 |
+| `mlx_tau_within_run.ledger.hybrid.counts.answers` | 200 | – |
+| `mlx_tau_within_run.ledger.hybrid.counts.answers_with_used` | 90 | – |
+| `mlx_tau_within_run.ledger.hybrid.counts.fn` | 139 | – |
+| `mlx_tau_within_run.ledger.hybrid.counts.fp` | 515 | – |
+| `mlx_tau_within_run.ledger.hybrid.counts.tp` | 201 | – |
+| `mlx_tau_within_run.ledger.hybrid.f1` | 0.3807 | 0.2908 – 0.4656 |
+| `mlx_tau_within_run.ledger.hybrid.false_reassurance_rate` | 0.4088 | 0.1792 – 0.5456 |
+| `mlx_tau_within_run.ledger.hybrid.precision` | 0.2807 | 0.1964 – 0.3641 |
+| `mlx_tau_within_run.ledger.hybrid.recall` | 0.5912 | 0.4544 – 0.8208 |
+| `mlx_tau_within_run.ledger.hybrid_certain.answer_level_frr` | 0.5667 | 0.3293 – 0.7895 |
+| `mlx_tau_within_run.ledger.hybrid_certain.counts.answers` | 200 | – |
+| `mlx_tau_within_run.ledger.hybrid_certain.counts.answers_with_used` | 90 | – |
+| `mlx_tau_within_run.ledger.hybrid_certain.counts.fn` | 156 | – |
+| `mlx_tau_within_run.ledger.hybrid_certain.counts.fp` | 293 | – |
+| `mlx_tau_within_run.ledger.hybrid_certain.counts.tp` | 184 | – |
+| `mlx_tau_within_run.ledger.hybrid_certain.f1` | 0.4504 | 0.3418 – 0.5616 |
+| `mlx_tau_within_run.ledger.hybrid_certain.false_reassurance_rate` | 0.4588 | 0.2 – 0.6278 |
+| `mlx_tau_within_run.ledger.hybrid_certain.precision` | 0.3857 | 0.2834 – 0.4965 |
+| `mlx_tau_within_run.ledger.hybrid_certain.recall` | 0.5412 | 0.3722 – 0.8 |
+| `mlx_tau_within_run.ledger.selfcite.answer_level_frr` | 0.6778 | 0.4 – 0.9053 |
+| `mlx_tau_within_run.ledger.selfcite.counts.answers` | 200 | – |
+| `mlx_tau_within_run.ledger.selfcite.counts.answers_with_used` | 90 | – |
+| `mlx_tau_within_run.ledger.selfcite.counts.fn` | 172 | – |
+| `mlx_tau_within_run.ledger.selfcite.counts.fp` | 400 | – |
+| `mlx_tau_within_run.ledger.selfcite.counts.tp` | 168 | – |
+| `mlx_tau_within_run.ledger.selfcite.f1` | 0.37 | 0.273 – 0.4654 |
+| `mlx_tau_within_run.ledger.selfcite.false_reassurance_rate` | 0.5059 | 0.2541 – 0.6611 |
+| `mlx_tau_within_run.ledger.selfcite.precision` | 0.2958 | 0.2016 – 0.3893 |
+| `mlx_tau_within_run.ledger.selfcite.recall` | 0.4941 | 0.3389 – 0.7459 |
+| `mlx_tau_within_run.ledger.trace.answer_level_frr` | 0.5444 | 0.2947 – 0.7827 |
+| `mlx_tau_within_run.ledger.trace.counts.answers` | 200 | – |
+| `mlx_tau_within_run.ledger.trace.counts.answers_with_used` | 90 | – |
+| `mlx_tau_within_run.ledger.trace.counts.fn` | 145 | – |
+| `mlx_tau_within_run.ledger.trace.counts.fp` | 419 | – |
+| `mlx_tau_within_run.ledger.trace.counts.tp` | 195 | – |
+| `mlx_tau_within_run.ledger.trace.f1` | 0.4088 | 0.3068 – 0.5114 |
+| `mlx_tau_within_run.ledger.trace.false_reassurance_rate` | 0.4265 | 0.187 – 0.5741 |
+| `mlx_tau_within_run.ledger.trace.precision` | 0.3176 | 0.2187 – 0.4229 |
+| `mlx_tau_within_run.ledger.trace.recall` | 0.5735 | 0.4259 – 0.813 |
+| `mlx_tau_within_run.ledger.trace_certain.answer_level_frr` | 0.5667 | 0.3293 – 0.7895 |
+| `mlx_tau_within_run.ledger.trace_certain.counts.answers` | 200 | – |
+| `mlx_tau_within_run.ledger.trace_certain.counts.answers_with_used` | 90 | – |
+| `mlx_tau_within_run.ledger.trace_certain.counts.fn` | 156 | – |
+| `mlx_tau_within_run.ledger.trace_certain.counts.fp` | 292 | – |
+| `mlx_tau_within_run.ledger.trace_certain.counts.tp` | 184 | – |
+| `mlx_tau_within_run.ledger.trace_certain.f1` | 0.451 | 0.3422 – 0.5616 |
+| `mlx_tau_within_run.ledger.trace_certain.false_reassurance_rate` | 0.4588 | 0.2 – 0.6278 |
+| `mlx_tau_within_run.ledger.trace_certain.precision` | 0.3866 | 0.2841 – 0.4976 |
+| `mlx_tau_within_run.ledger.trace_certain.recall` | 0.5412 | 0.3722 – 0.8 |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid.answer_level_frr` | 0.6235 | 0.4286 – 0.8 |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid.counts.answers` | 200 | – |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid.counts.answers_with_used` | 85 | – |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid.counts.fn` | 152 | – |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid.counts.fp` | 563 | – |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid.counts.tp` | 153 | – |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid.f1` | 0.2997 | 0.189 – 0.3913 |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid.false_reassurance_rate` | 0.4984 | 0.3567 – 0.5888 |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid.precision` | 0.2137 | 0.116 – 0.3223 |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid.recall` | 0.5016 | 0.4112 – 0.6433 |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid_certain.answer_level_frr` | 0.6588 | 0.4799 – 0.8333 |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid_certain.counts.answers` | 200 | – |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid_certain.counts.answers_with_used` | 85 | – |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid_certain.counts.fn` | 185 | – |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid_certain.counts.fp` | 357 | – |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid_certain.counts.tp` | 120 | – |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid_certain.f1` | 0.3069 | 0.221 – 0.3824 |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid_certain.false_reassurance_rate` | 0.6066 | 0.4722 – 0.6754 |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid_certain.precision` | 0.2516 | 0.1491 – 0.3708 |
+| `mlx_tau_within_run.ledger_alt_rule.hybrid_certain.recall` | 0.3934 | 0.3246 – 0.5278 |
+| `mlx_tau_within_run.ledger_alt_rule.selfcite.answer_level_frr` | 0.7294 | 0.5412 – 0.9167 |
+| `mlx_tau_within_run.ledger_alt_rule.selfcite.counts.answers` | 200 | – |
+| `mlx_tau_within_run.ledger_alt_rule.selfcite.counts.answers_with_used` | 85 | – |
+| `mlx_tau_within_run.ledger_alt_rule.selfcite.counts.fn` | 178 | – |
+| `mlx_tau_within_run.ledger_alt_rule.selfcite.counts.fp` | 441 | – |
+| `mlx_tau_within_run.ledger_alt_rule.selfcite.counts.tp` | 127 | – |
+| `mlx_tau_within_run.ledger_alt_rule.selfcite.f1` | 0.291 | 0.1919 – 0.3703 |
+| `mlx_tau_within_run.ledger_alt_rule.selfcite.false_reassurance_rate` | 0.5836 | 0.4486 – 0.6612 |
+| `mlx_tau_within_run.ledger_alt_rule.selfcite.precision` | 0.2236 | 0.1229 – 0.3491 |
+| `mlx_tau_within_run.ledger_alt_rule.selfcite.recall` | 0.4164 | 0.3388 – 0.5514 |
+| `mlx_tau_within_run.ledger_alt_rule.trace.answer_level_frr` | 0.6353 | 0.4399 – 0.8 |
+| `mlx_tau_within_run.ledger_alt_rule.trace.counts.answers` | 200 | – |
+| `mlx_tau_within_run.ledger_alt_rule.trace.counts.answers_with_used` | 85 | – |
+| `mlx_tau_within_run.ledger_alt_rule.trace.counts.fn` | 162 | – |
+| `mlx_tau_within_run.ledger_alt_rule.trace.counts.fp` | 471 | – |
+| `mlx_tau_within_run.ledger_alt_rule.trace.counts.tp` | 143 | – |
+| `mlx_tau_within_run.ledger_alt_rule.trace.f1` | 0.3112 | 0.1989 – 0.4074 |
+| `mlx_tau_within_run.ledger_alt_rule.trace.false_reassurance_rate` | 0.5311 | 0.4 – 0.625 |
+| `mlx_tau_within_run.ledger_alt_rule.trace.precision` | 0.2329 | 0.128 – 0.3551 |
+| `mlx_tau_within_run.ledger_alt_rule.trace.recall` | 0.4689 | 0.375 – 0.6 |
+| `mlx_tau_within_run.ledger_alt_rule.trace_certain.answer_level_frr` | 0.6588 | 0.4799 – 0.8333 |
+| `mlx_tau_within_run.ledger_alt_rule.trace_certain.counts.answers` | 200 | – |
+| `mlx_tau_within_run.ledger_alt_rule.trace_certain.counts.answers_with_used` | 85 | – |
+| `mlx_tau_within_run.ledger_alt_rule.trace_certain.counts.fn` | 185 | – |
+| `mlx_tau_within_run.ledger_alt_rule.trace_certain.counts.fp` | 356 | – |
+| `mlx_tau_within_run.ledger_alt_rule.trace_certain.counts.tp` | 120 | – |
+| `mlx_tau_within_run.ledger_alt_rule.trace_certain.f1` | 0.3073 | 0.2218 – 0.3827 |
+| `mlx_tau_within_run.ledger_alt_rule.trace_certain.false_reassurance_rate` | 0.6066 | 0.4722 – 0.6754 |
+| `mlx_tau_within_run.ledger_alt_rule.trace_certain.precision` | 0.2521 | 0.1503 – 0.3714 |
+| `mlx_tau_within_run.ledger_alt_rule.trace_certain.recall` | 0.3934 | 0.3246 – 0.5278 |
+| `mlx_tau_within_run.n_answers` | 200 | – |
+| `mlx_tau_within_run.n_persons` | 10 | – |
+| `mlx_tau_within_run.n_units` | 40 | – |
+| `mlx_tau_within_run.placebo.Q1.n` | 10 | – |
+| `mlx_tau_within_run.placebo.Q1.placebo_excess_p95` | 0.2 | – |
+| `mlx_tau_within_run.placebo.Q1.share_placebo_ge_0.2` | 0.2 | – |
+| `mlx_tau_within_run.placebo.Q1.share_placebo_ge_tau_star` | 0.0 | – |
+| `mlx_tau_within_run.placebo.Q1.tau_star` | 0.3 | – |
+| `mlx_tau_within_run.placebo.Q2.n` | 10 | – |
+| `mlx_tau_within_run.placebo.Q2.placebo_excess_p95` | 0.119 | – |
+| `mlx_tau_within_run.placebo.Q2.share_placebo_ge_0.2` | 0.1 | – |
+| `mlx_tau_within_run.placebo.Q2.share_placebo_ge_tau_star` | 0.0 | – |
+| `mlx_tau_within_run.placebo.Q2.tau_star` | 0.3 | – |
+| `mlx_tau_within_run.placebo.Q3.n` | 10 | – |
+| `mlx_tau_within_run.placebo.Q3.placebo_excess_p95` | 0.082 | – |
+| `mlx_tau_within_run.placebo.Q3.share_placebo_ge_0.2` | 0.0 | – |
+| `mlx_tau_within_run.placebo.Q3.share_placebo_ge_tau_star` | 0.0 | – |
+| `mlx_tau_within_run.placebo.Q3.tau_star` | 0.2 | – |
+| `mlx_tau_within_run.placebo.Q4.n` | 10 | – |
+| `mlx_tau_within_run.placebo.Q4.placebo_excess_p95` | 0.228 | – |
+| `mlx_tau_within_run.placebo.Q4.share_placebo_ge_0.2` | 0.1 | – |
+| `mlx_tau_within_run.placebo.Q4.share_placebo_ge_tau_star` | 0.0 | – |
+| `mlx_tau_within_run.placebo.Q4.tau_star` | 0.4 | – |
+| `mlx_tau_within_run.tau_alt_rule.Q1` | 0.3 | – |
+| `mlx_tau_within_run.tau_alt_rule.Q2` | 0.3 | – |
+| `mlx_tau_within_run.tau_alt_rule.Q3` | 0.3 | – |
+| `mlx_tau_within_run.tau_alt_rule.Q4` | 0.7 | – |
+| `mlx_tau_within_run.tau_primary.Q1` | 0.3 | – |
+| `mlx_tau_within_run.tau_primary.Q2` | 0.3 | – |
+| `mlx_tau_within_run.tau_primary.Q3` | 0.2 | – |
+| `mlx_tau_within_run.tau_primary.Q4` | 0.4 | – |
+| `mlx_tau_within_run.used_prevalence.Q1.mean_used_fields` | 3.0 | 2.4 – 3.7 |
+| `mlx_tau_within_run.used_prevalence.Q1.share_fields_used` | 0.1852 | 0.1358 – 0.2534 |
+| `mlx_tau_within_run.used_prevalence.Q2.mean_used_fields` | 1.4 | 0.2 – 3.3 |
+| `mlx_tau_within_run.used_prevalence.Q2.share_fields_used` | 0.0864 | 0.0122 – 0.2023 |
+| `mlx_tau_within_run.used_prevalence.Q3.mean_used_fields` | 2.4 | 0.3 – 5.3 |
+| `mlx_tau_within_run.used_prevalence.Q3.share_fields_used` | 0.1481 | 0.0213 – 0.2944 |
+| `mlx_tau_within_run.used_prevalence.Q4.mean_used_fields` | 0.0 | 0.0 – 0.0 |
+| `mlx_tau_within_run.used_prevalence.Q4.share_fields_used` | 0.0 | 0.0 – 0.0 |
+| `mlx_tau_within_run.used_prevalence.all.mean_used_fields` | 1.7 | 1.05 – 2.45 |
+| `mlx_tau_within_run.used_prevalence.all.share_fields_used` | 0.1049 | 0.0664 – 0.1437 |
+| `mlx_tau_within_run.used_prevalence_alt_rule.Q1.mean_used_fields` | 3.0 | 2.4 – 3.7 |
+| `mlx_tau_within_run.used_prevalence_alt_rule.Q1.share_fields_used` | 0.1852 | 0.1358 – 0.2534 |
+| `mlx_tau_within_run.used_prevalence_alt_rule.Q2.mean_used_fields` | 1.4 | 0.2 – 3.3 |
+| `mlx_tau_within_run.used_prevalence_alt_rule.Q2.share_fields_used` | 0.0864 | 0.0122 – 0.2023 |
+| `mlx_tau_within_run.used_prevalence_alt_rule.Q3.mean_used_fields` | 1.7 | 0.2 – 4.2 |
+| `mlx_tau_within_run.used_prevalence_alt_rule.Q3.share_fields_used` | 0.1049 | 0.0112 – 0.2374 |
+| `mlx_tau_within_run.used_prevalence_alt_rule.Q4.mean_used_fields` | 0.0 | 0.0 – 0.0 |
+| `mlx_tau_within_run.used_prevalence_alt_rule.Q4.share_fields_used` | 0.0 | 0.0 – 0.0 |
+| `mlx_tau_within_run.used_prevalence_alt_rule.all.mean_used_fields` | 1.525 | 0.9744 – 2.175 |
+| `mlx_tau_within_run.used_prevalence_alt_rule.all.share_fields_used` | 0.0941 | 0.0618 – 0.1272 |
+| `persons_evaluated` | 10 | – |
+| `persons_planned` | 10 | – |
 
 ## cost
 

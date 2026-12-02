@@ -13,17 +13,23 @@
     "output_tokens": 2480174,
     "usd": 20.884
    },
+   "mlx:mlx-community/Qwen2.5-7B-Instruct-4bit": {
+    "calls": 5540,
+    "input_tokens": 3816650,
+    "output_tokens": 385069,
+    "usd": 0.0
+   },
    "mock:rule-v1": {
-    "calls": 50200,
+    "calls": 50400,
     "input_tokens": 0,
     "output_tokens": 0,
     "usd": 0.0
    }
   },
-  "calls": 208021,
+  "calls": 213761,
   "total_usd": 36.1102
  },
- "generated": "2026-12-02T06:17:43+00:00",
+ "generated": "2026-12-02T19:52:30+00:00",
  "runs": {
   "nhanes_eval_anthropic": {
    "meta": {

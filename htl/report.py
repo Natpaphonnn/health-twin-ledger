@@ -129,7 +129,11 @@ def report(tags: list[str] | None = None) -> dict:
     for pj in sorted((ROOT / "results" / "pilots").glob("*.json")):
         j = json.loads(pj.read_text())
         lines += [f"## exploratory pilot `{pj.stem}` (PREREG amendment 5; not confirmatory)", "",
-                  f"Produced by `python -m htl.cli pilot-{pj.stem.split('_')[0]}` (`htl/pilots.py`); keys refer to "
+                  "Produced by "
+                  + ("`python -m htl.cli eval --source synthea --split pilot3 --backend mlx --tag pilot_p3_mlx` "
+                     "(local model, US$0; `--offline` re-runs it from the cache), then "
+                     if pj.stem.startswith("p3") else "")
+                  + f"`python -m htl.cli pilot-{pj.stem.split('_')[0]}` (`htl/pilots.py`); keys refer to "
                   f"`results/pilots/{pj.name}`. CIs: percentile bootstrap over persons (2000, seed 7).", "",
                   f"| key (results/pilots/{pj.name} → …) | value | 95% CI |", "|---|---|---|"]
         for key, v in _flatten(j):

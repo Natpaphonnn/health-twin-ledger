@@ -50,7 +50,7 @@ gunzip -c "$B/runlog.jsonl.gz"                             > results/runlog.json
 # exploratory pilots (PREREG amendment 5) -> results/pilots/*.json
 .venv/bin/python -m htl.cli pilot-p2 --offline
 .venv/bin/python -m htl.cli pilot-p1 --offline
-.venv/bin/python -m htl.cli eval --source synthea --split pilot3 --backend mlx --tag pilot_p3_mlx --offline{P3_LIMIT}
+.venv/bin/python -m htl.cli eval --source synthea --split pilot3 --backend mlx --tag pilot_p3_mlx --offline
 .venv/bin/python -m htl.cli pilot-p3
 
 git diff --stat                                 # expected: only results/metrics.json and results/numbers_map.md,
