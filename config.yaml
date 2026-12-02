@@ -36,6 +36,7 @@ splits:
     eval: [21, 120]     # syn-0021..0120: main evaluation (100 persons)
     sample: [21, 40]    # syn-0021..0040: committed demo sample (subset of eval)
     replication: [21, 35]  # syn-0021..0035: Sonnet 5.5 cross-model replication (amendment 3; subset of eval)
+    pilot3: [21, 30]    # syn-0021..0030: exploratory second-model-family pilot P3 (amendment 5; subset of eval)
   nhanes:
     eval: [1, 50]       # nh-0001..0050: robustness run (50 persons)
 
@@ -71,7 +72,7 @@ twin:
     max_tokens: 400
 
 budget:
-  max_usd: 40.0                 # whole prototype, all runs, all backends (cumulative from results/runlog.jsonl); 20 -> 35 -> 40 by Nat 2026-12-01 (amendment 3)
+  max_usd: 42.27                # whole prototype, all runs, all backends (cumulative from results/runlog.jsonl); 20 -> 35 -> 40 by Nat 2026-12-01 (amendment 3); -> 42.27 = spend 32.27 + 10 for the pilots (amendment 5)
   max_calls: 200000
   max_output_tokens: 40000000
   pricing_usd_per_mtok:         # first-party list prices (checked 2026-12-01)

@@ -279,3 +279,79 @@ were computed before this amendment and are not changed by it.
   period before the labels existed). Each run's `meta.rule` records the primary rule.
 - No other change: same answers, question set, k, τ grid, calibration, ledger variants,
   predictions and bootstrap.
+
+### Amendment 4 — 2026-12-02 (second human labeller; committed before any of their labels exist)
+
+- **Purpose.** Inter-rater reliability of the human reference, and validation of both change rules
+  against a second, independent human. These labels are **validation only**: the primary rule stays
+  **S (strict)**, chosen under Amendment 2 with Nat's labels, whatever these labels show. They are
+  never used to choose a rule, threshold or any other analysis setting.
+- **Labeller and procedure.** One second labeller (not Nat; no AI help) labels the same 50 pairs of
+  §7, blind. They receive only the blank sheet `data/labels/judge_pairs_labeller2.csv` (identical
+  to the blank `judge_pairs.csv` committed in `1aefd5e`) and the rubric of `data/labels/README.md`,
+  verbatim. They see no rule decision, key, ledger metric, model name or Nat's labels, and are
+  asked not to open the repository (it is public and holds Nat's labels and the key) until they
+  are done. They fill `material_change` with 1 or 0 and may use `notes`. The labeller's name is
+  not committed; they are "labeller 2" everywhere in the repository.
+- **Metrics** (`python -m htl.cli kappa2` → `results/judge_validation_labeller2.json`):
+  1. Cohen's κ, raw agreement and the confusion matrix of labeller 2 vs rule S and vs rule T;
+  2. Cohen's κ, raw agreement and the confusion matrix of labeller 2 vs Nat (labeller 1);
+  3. for comparison on the same pairs, κ of Nat vs rule S and vs rule T.
+  Each κ gets a 95 % percentile bootstrap CI over pairs (2,000 resamples, seed 7). The human–human κ
+  is reported as the ceiling that any rule can be expected to reach.
+- **Missing labels.** A row whose label is not exactly 0 or 1 is excluded and counted. Each κ uses
+  the pairs labelled by both parties it compares, and its n is reported.
+- **Checks.** Scoring stops if the sheet's pair ids, questions or answers differ from Nat's sheet.
+- **Interpretation.** The §7 criterion is applied to labeller 2 as a reported check: κ(labeller 2,
+  rule S) ≥ 0.6 = adequacy confirmed by a second human; below 0.6 is reported as a limitation. The
+  pairs were stratified by the rules' own decisions (Amendment 2), so all κ values describe this
+  sample, not all answer pairs.
+
+### Amendment 5 — 2026-12-02 (exploratory pilots P1–P3; committed before any pilot answer exists)
+
+All three pilots are **exploratory**. They do not change any registered result, rule, threshold or
+prediction, and are reported separately (`results/pilots/`, `python -m htl.cli pilot-p1|pilot-p2`).
+Claude Haiku 5.5 via the Batch API, as in the main run; strict rule; thresholds τ\* fixed to the main
+run's calibrated values (Q1 0.3, Q2 0.4, Q3 0.3, Q4 0.3) unless stated. New answers use sample
+indices never used before, so they are independent of every earlier answer. CIs: percentile
+bootstrap over persons, 2,000 resamples, seed 7.
+
+- **Budget.** Spend so far US$ 32.27. Nat allowed at most US$ 10 for this work, so the hard cap is
+  raised from 40 to **42.27** (`config.yaml`). Planned: P2 34,740 calls, P1 1,460 calls
+  (≈ US$ 3.8 at the observed US$ 0.104 per 1,000 calls). The runner refuses any batch over the cap.
+- **P2 — label stability.** Persons `syn-0021..0040` (split `sample`, 80 units, all 4 types, all
+  ablation variants as in the main run). Two independent k = 10 reference runs:
+  run A = baseline samples 0–4 (existing) + 10–14, variant samples 0–4 (existing) + 5–9;
+  run B = baseline 15–24, variants 10–19 (all new). Also at k = 5: A5 = baseline 0–4 / variants 0–4,
+  B5 = baseline 15–19 / variants 10–14. Metrics for each k: share of USED labels unstable
+  (instability > 0.2, the repository's bootstrap method), **retest miss rate** = (|U_A∖U_B| +
+  |U_B∖U_A|) / (|U_A| + |U_B|), label agreement and Cohen's κ between the runs, share of units in
+  which use is detectable (1 − D0 ≥ τ\*), USED per unit. Exploratory second reference
+  (**field-level**): for each variant, T = max(total-variation distance of the verdict
+  distributions, max over record fields g of |share of answers revealing g, baseline − variant|);
+  null = T between run A's and run B's baseline answers; τ_FL per type = smallest of
+  {0.2, …, 1.0} reached by ≤ 5 % of that type's null values; USED iff T ≥ τ_FL for removal or
+  perturbation. Same metrics. Also: the main run's hybrid and self-cite ledgers (baseline samples
+  0–4) scored against run B's k = 10 references, which share no answer with them.
+- **P1 — suspect-then-verify ledger.** Units: all 100 eval persons, question types Q2 and Q3 only
+  (the only types with a YES/NO/UNSURE verdict; 200 units). Candidates per unit = (union of the 5
+  baseline answers' hybrid ledgers ∪ fields selected by the clinical dependency map
+  `data/pilot_dependency_map.yaml`) minus fields revealed in any baseline answer. The map was
+  written from clinical knowledge for this amendment and is not fitted to any person's data or
+  labels, so every eval person is held out from it. Each candidate is verified by 2 new re-asks
+  with that field removed (sample indices 30–31). **Verified iff both re-ask verdicts lie outside
+  the plurality verdict set of the 5 baseline answers** (sensitivity: at least one). Ledger for
+  answer i = fields revealed in answer i ∪ verified candidates. Noise check: 2 new re-asks of the
+  unchanged record (indices 30–31) give the placebo false-verification rate. Metrics:
+  false-reassurance rate, precision and fields listed per answer for this ledger, hybrid,
+  self-cite and revealed-only, against the main run's strict labels, on all Q2/Q3 units and on
+  units where use is detectable; paired bootstrap differences (this ledger − hybrid,
+  this ledger − self-cite).
+- **P3 — second model family.** Only if `mlx-community/Qwen2.5-7B-Instruct-4bit` finishes
+  downloading (no new account, key or payment; ollama is not installed). Then the normal pipeline
+  (`eval --backend mlx --split pilot3 --tag pilot_p3_mlx`) on `syn-0021..0030` (split `pilot3`,
+  all 4 types, k = 5, MLX temperature 0.7 from `config.yaml`, US$ 0). Time box: 12 hours of
+  generation. If it is not finished, the persons completed are evaluated offline (`--limit`) and
+  the shortfall is reported. Metrics: all §6 metrics with τ\* calibrated within the run, and with
+  the main run's τ\* as sensitivity, next to Haiku on the same persons. If the download fails, P3 is
+  reported as not run.

@@ -7,6 +7,9 @@
   export-demo  copy the demo subset of cached responses into results/cache/demo_responses.jsonl
   label-pairs  write the blind judge-validation sheet (50 answer pairs) for human labelling
   kappa        Cohen's kappa of the change rule vs the human labels
+  pilot-p2     PREREG amendment 5 pilot: label stability (two k=10 reference runs, 20 persons)
+  pilot-p1     PREREG amendment 5 pilot: suspect-then-verify ledger (Q2/Q3, verdict re-asks)
+  kappa2       second labeller vs both rules and vs labeller 1 (validation only, PREREG amendment 4)
   budget       show spend so far vs the configured budget
   estimate     projected cost of a planned run from actual logged token counts
   readme       regenerate the README results section from results/metrics.json
@@ -206,6 +209,19 @@ def cmd_label_pairs(a):
     write_sheet(a.tag, n=a.n, seed=a.seed)
 
 
+def cmd_pilot(a):
+    from . import pilots
+
+    fn = {"pilot-p1": pilots.p1, "pilot-p2": pilots.p2}[a.cmd]
+    print(json.dumps(fn(offline=a.offline, backend=a.backend), indent=1))
+
+
+def cmd_kappa2(a):
+    from .judge_validation import kappa2_report
+
+    print(json.dumps(kappa2_report(), indent=1))
+
+
 def cmd_kappa(a):
     from .judge_validation import kappa_report
 
@@ -263,6 +279,12 @@ def main(argv=None):
     lp.add_argument("--seed", type=int, default=11)
     lp.set_defaults(fn=cmd_label_pairs)
     sp.add_parser("kappa").set_defaults(fn=cmd_kappa)
+    sp.add_parser("kappa2").set_defaults(fn=cmd_kappa2)
+    for name in ("pilot-p1", "pilot-p2"):
+        pp = sp.add_parser(name)
+        pp.add_argument("--offline", action="store_true")
+        pp.add_argument("--backend", choices=["anthropic", "mock"])
+        pp.set_defaults(fn=cmd_pilot, cmd=name)
     sp.add_parser("budget").set_defaults(fn=cmd_budget)
     sp.add_parser("readme").set_defaults(fn=cmd_readme)
     a = ap.parse_args(argv)

@@ -46,6 +46,16 @@ def build(metrics: dict, judge: dict | None) -> str:
                  f"{judge['rules']['tolerant']['cohen_kappa']:.2f}; `results/judge_validation.json`).")
     else:
         L.append("Primary change rule: **pending the blind human labels** (PREREG amendment 2).")
+    jp2 = ROOT / "results" / "judge_validation_labeller2.json"
+    if jp2.exists():
+        j2 = json.loads(jp2.read_text())
+        kk = lambda c: f"{c['cohen_kappa']['value']:.2f} [{c['cohen_kappa']['ci95'][0]:.2f}, {c['cohen_kappa']['ci95'][1]:.2f}]"  # noqa: E731
+        L.append(f"Second, independent labeller (validation only; the primary rule is not re-selected, PREREG "
+                 f"amendment 4; n = {j2['n_labelled']}): κ vs strict {kk(j2['labeller2_vs_rule']['strict'])} "
+                 "<sub>`labeller2_vs_rule.strict.cohen_kappa`</sub>, vs tolerant "
+                 f"{kk(j2['labeller2_vs_rule']['tolerant'])} <sub>`labeller2_vs_rule.tolerant.cohen_kappa`</sub>; "
+                 f"κ between the two humans {kk(j2['labeller2_vs_labeller1'])} <sub>`labeller2_vs_labeller1.cohen_kappa`</sub> "
+                 "(`results/judge_validation_labeller2.json`).")
     L.append("")
     L.append("Values: point estimate [95 % bootstrap CI over persons]. Keys refer to "
              "`results/metrics.json → runs.<run>.metrics.<key>` and are listed in `results/numbers_map.md`.")

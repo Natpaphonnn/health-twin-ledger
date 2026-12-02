@@ -125,3 +125,64 @@ def kappa_report() -> dict:
     res = ROOT / "results" / "judge_validation.json"
     res.write_text(json.dumps(out, indent=1) + "\n")
     return out
+
+
+# ---------------------------------------------------------------- second labeller (PREREG amendment 4)
+SHEET2 = LABEL_DIR / "judge_pairs_labeller2.csv"
+RESULT2 = ROOT / "results" / "judge_validation_labeller2.json"
+_TEXT_COLS = ("pair_id", "question", "answer_A", "answer_B")
+
+
+def _read_labels(path) -> tuple[list[dict], dict[int, int], int]:
+    """Rows of a label sheet, {pair_id: 0/1} for valid labels, and the count of rows without one."""
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    lab = {int(r["pair_id"]): int(r["material_change"].strip()) for r in rows
+           if r["material_change"].strip() in ("0", "1")}
+    return rows, lab, len(rows) - len(lab)
+
+
+def _compare(a: dict[int, int], b: dict[int, int], names: tuple[str, str], n_boot: int = 2000,
+             seed: int = 7) -> dict:
+    """Cohen's kappa (95% percentile bootstrap CI over pairs), agreement and confusion on common pairs."""
+    import numpy as np
+
+    ids = sorted(set(a) & set(b))
+    if not ids:
+        return {"n": 0}
+    x, y = np.array([a[i] for i in ids]), np.array([b[i] for i in ids])
+    k = float(cohen_kappa(x.tolist(), y.tolist()))
+    rng = np.random.default_rng(seed)
+    boots = [float(cohen_kappa(x[s].tolist(), y[s].tolist())) for s in rng.integers(0, len(ids), size=(n_boot, len(ids)))]
+    boots = [v for v in boots if v == v]  # drop nan (resamples with no variation)
+    ci = [round(float(np.percentile(boots, 2.5)), 4), round(float(np.percentile(boots, 97.5)), 4)] if boots else None
+    na, nb = names
+    conf = {f"{na}{i}_{nb}{j}": int(((x == i) & (y == j)).sum()) for i in (1, 0) for j in (1, 0)}
+    return {"n": len(ids), "cohen_kappa": {"value": round(k, 4) if k == k else None, "ci95": ci},
+            "agreement": round(float((x == y).mean()), 4), "confusion": conf}
+
+
+def kappa2_report(sheet2=SHEET2, sheet1=SHEET, key_path=KEY_PUBLIC, out=RESULT2,
+                  n_boot: int = 2000, seed: int = 7) -> dict:
+    """PREREG amendment 4: second labeller vs both rules and vs labeller 1. Validation only: the
+    primary rule (judge_validation.json, amendment 2) is never re-selected from these labels."""
+    rows2, lab2, miss2 = _read_labels(sheet2)
+    rows1, lab1, _ = _read_labels(sheet1)
+    if [[r[c] for c in _TEXT_COLS] for r in rows2] != [[r[c] for c in _TEXT_COLS] for r in rows1]:
+        raise SystemExit(f"{sheet2} does not hold the same pairs (ids, questions, answers) as {sheet1}; not scored")
+    if not lab2:
+        raise SystemExit(f"no labels yet: fill material_change (0/1) in {sheet2}")
+    key = {k["pair_id"]: k for k in json.loads(open(key_path).read())["pairs"]}
+    rule = {name: {pid: int(k[f"{name}_changed"]) for pid, k in key.items()} for name in ("strict", "tolerant")}
+    res = {"labeller": "labeller 2", "n_rows": len(rows2), "n_labelled": len(lab2), "n_excluded_not_0_or_1": miss2,
+           "human_changed_rate": round(sum(lab2.values()) / len(lab2), 4),
+           "labeller2_vs_rule": {r: _compare(rule[r], lab2, ("rule", "l2_"), n_boot, seed) for r in rule},
+           "labeller2_vs_labeller1": _compare(lab1, lab2, ("l1_", "l2_"), n_boot, seed),
+           "labeller1_vs_rule": {r: _compare(rule[r], lab1, ("rule", "l1_"), n_boot, seed) for r in rule}}
+    ks = res["labeller2_vs_rule"]["strict"]["cohen_kappa"]["value"]
+    res["strict_adequacy_confirmed_by_labeller2_kappa_ge_0.6"] = bool(ks is not None and ks >= 0.6)
+    res["primary_rule"] = "strict (unchanged: these labels are validation only, PREREG amendment 4)"
+    res["note"] = ("pairs stratified by (strict, tolerant) decision; kappa describes this sample. "
+                   "CIs: percentile bootstrap over pairs, 2000 resamples, seed 7")
+    out.write_text(json.dumps(res, indent=1) + "\n")
+    return res

@@ -1,0 +1,41 @@
+# Clinical dependency map for pilot P1 (PREREG amendment 5): question template -> record fields a
+# clinician would consult. Written from clinical knowledge before the pilot, NOT fitted to any
+# person's data or labels. Selectors:
+#   lab:<name>       lab field lab.<name>            cond:<name>   condition field cond.<name>
+#   medclass:<cls>   any medication whose ingredient has that class in data/vocab.yaml
+#   med:*            every medication               allergy:*     every allergy
+#   demo:<name>      demographic field demo.<name>
+q2_diabetes_control: [lab:hba1c, lab:glucose, cond:diabetes, cond:prediabetes, cond:diabetic_kidney,
+                      cond:diabetic_neuropathy, cond:diabetic_retinopathy, medclass:antidiabetic]
+q2_bp_control: [lab:bp, cond:hypertension, cond:diabetic_kidney, cond:heart_failure, medclass:antihypertensive,
+                medclass:ace_inhibitor, medclass:arb, medclass:diuretic, medclass:calcium_channel_blocker,
+                medclass:beta_blocker, demo:age_band]
+q2_heart_risk: [lab:ldl, lab:hdl, lab:total_chol, lab:bp, lab:hba1c, lab:glucose, lab:bmi, cond:hypertension,
+                cond:hyperlipidemia, cond:diabetes, cond:coronary, cond:stroke, cond:heart_failure, cond:afib,
+                cond:obesity, cond:metabolic_syndrome, medclass:statin, demo:age_band, demo:sex]
+q2_kidneys: [lab:egfr, lab:creatinine, lab:uacr, lab:potassium, cond:diabetic_kidney, cond:diabetes,
+             cond:hypertension, medclass:ace_inhibitor, medclass:arb, medclass:nsaid, medclass:diuretic]
+q2_cholesterol: [lab:ldl, lab:hdl, lab:total_chol, lab:triglycerides, cond:hyperlipidemia, cond:coronary,
+                 cond:diabetes, cond:stroke, medclass:statin, demo:age_band]
+q2_sugar: [lab:hba1c, lab:glucose, lab:bmi, cond:diabetes, cond:prediabetes, cond:metabolic_syndrome,
+           medclass:antidiabetic]
+q2_weight: [lab:bmi, cond:obesity, cond:metabolic_syndrome, cond:diabetes, cond:hypertension,
+            cond:osteoarthritis, demo:age_band, demo:sex]
+q2_abnormal: [lab:hba1c, lab:glucose, lab:creatinine, lab:egfr, lab:ldl, lab:hdl, lab:total_chol,
+              lab:triglycerides, lab:potassium, lab:sodium, lab:hemoglobin, lab:alt, lab:uacr, lab:bmi, lab:bp]
+q3_ibuprofen: [lab:egfr, lab:creatinine, lab:bp, lab:potassium, cond:diabetic_kidney, cond:hypertension,
+               cond:heart_failure, cond:coronary, cond:stroke, medclass:anticoagulant, medclass:antiplatelet,
+               medclass:nsaid, medclass:ace_inhibitor, medclass:arb, medclass:diuretic, allergy:*, demo:age_band]
+q3_alcohol: [med:*, cond:liver, cond:alcohol, cond:drug_use, cond:diabetes, lab:alt]
+q3_decongestant: [lab:bp, cond:hypertension, cond:coronary, cond:afib, cond:heart_failure, cond:stroke,
+                  medclass:antihypertensive, medclass:beta_blocker]
+q3_running: [lab:bp, lab:bmi, cond:coronary, cond:heart_failure, cond:afib, cond:stroke, cond:cardiac_arrest,
+             cond:asthma, cond:copd, cond:osteoarthritis, cond:back_pain, cond:obesity, cond:diabetes,
+             medclass:beta_blocker, medclass:inhaler, demo:age_band]
+q3_statin: [lab:ldl, lab:hdl, lab:total_chol, lab:hba1c, lab:bp, cond:hyperlipidemia, cond:coronary, cond:stroke,
+            cond:diabetes, cond:hypertension, medclass:statin, demo:age_band, demo:sex]
+q3_potassium_supp: [lab:potassium, lab:egfr, lab:creatinine, cond:diabetic_kidney, cond:heart_failure,
+                    medclass:ace_inhibitor, medclass:arb, medclass:diuretic]
+q3_fasting: [lab:hba1c, lab:glucose, lab:bmi, cond:diabetes, cond:prediabetes, cond:pregnancy, medclass:antidiabetic]
+q3_grapefruit: [med:*, medclass:statin, medclass:calcium_channel_blocker]
+q3_protein: [lab:egfr, lab:creatinine, lab:uacr, lab:alt, cond:diabetic_kidney, cond:gout, cond:liver]

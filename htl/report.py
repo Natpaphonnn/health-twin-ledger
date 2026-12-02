@@ -109,17 +109,38 @@ def report(tags: list[str] | None = None) -> dict:
             elif isinstance(v, (int, float)) or v is None:
                 lines.append(f"| `{key}` | {v} | – |")
         lines.append("")
-    jv = ROOT / "results" / "judge_validation.json"
-    if jv.exists():
+    for fname, cmd, fn, sheet, title in (
+            ("judge_validation.json", "kappa", "kappa_report", "judge_pairs.csv", "judge validation"),
+            ("judge_validation_labeller2.json", "kappa2", "kappa2_report", "judge_pairs_labeller2.csv",
+             "judge validation, second labeller (validation only, PREREG amendment 4)")):
+        jv = ROOT / "results" / fname
+        if not jv.exists():
+            continue
         j = json.loads(jv.read_text())
-        lines += ["## judge validation", "",
-                  "Produced by `python -m htl.cli kappa` (`htl/judge_validation.py:kappa_report`) from the blind labels in "
-                  "`data/labels/judge_pairs.csv` and the rule decisions in `data/labels/judge_pairs_key.json`; "
-                  "keys refer to `results/judge_validation.json`. " + j.get("note", ""), "",
-                  "| key (results/judge_validation.json → …) | value |", "|---|---|"]
+        lines += [f"## {title}", "",
+                  f"Produced by `python -m htl.cli {cmd}` (`htl/judge_validation.py:{fn}`) from the blind labels in "
+                  f"`data/labels/{sheet}` and the rule decisions in `data/labels/judge_pairs_key.json`; "
+                  f"keys refer to `results/{fname}`. " + j.get("note", ""), "",
+                  f"| key (results/{fname} → …) | value | 95% CI |", "|---|---|---|"]
         for key, v in _flatten(j):
-            if isinstance(v, (int, float, str, bool)) and key != "note":
-                lines.append(f"| `{key}` | {v} |")
+            if isinstance(v, dict) and "ci95" in v:
+                ci = " – ".join(map(str, v["ci95"])) if v["ci95"] else "–"
+                lines.append(f"| `{key}` | {v['value']} | {ci} |")
+            elif isinstance(v, (int, float, str, bool)) and key != "note":
+                lines.append(f"| `{key}` | {v} | – |")
+        lines.append("")
+    for pj in sorted((ROOT / "results" / "pilots").glob("*.json")):
+        j = json.loads(pj.read_text())
+        lines += [f"## exploratory pilot `{pj.stem}` (PREREG amendment 5; not confirmatory)", "",
+                  f"Produced by `python -m htl.cli pilot-{pj.stem.split('_')[0]}` (`htl/pilots.py`); keys refer to "
+                  f"`results/pilots/{pj.name}`. CIs: percentile bootstrap over persons (2000, seed 7).", "",
+                  f"| key (results/pilots/{pj.name} → …) | value | 95% CI |", "|---|---|---|"]
+        for key, v in _flatten(j):
+            if isinstance(v, dict) and "ci95" in v:
+                ci = " – ".join(map(str, v["ci95"])) if v["ci95"] else "–"
+                lines.append(f"| `{key}` | {v['value']} | {ci} |")
+            elif isinstance(v, (int, float, bool)):
+                lines.append(f"| `{key}` | {v} | – |")
         lines.append("")
     lines += ["## cost", "", f"`cost.total_usd` = {cs['total_usd']} (all model calls logged in results/runlog.jsonl; "
               "written by `htl/report.py:cost_summary`).", ""]
