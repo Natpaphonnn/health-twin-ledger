@@ -159,7 +159,7 @@ Reliability (rule *strict*): twin self-disagreement D0 mean 0.55 <sub>`flip.base
 | P3 ≥ 30 % unnecessary Q4 disclosure | both | 0.58 [0.51, 0.65] | confirmed |
 | P4 ≤ 25 % of USED labels unstable at k = 5 | strict (primary) | 0.29 <sub>`flip.share_used_labels_unstable_gt_0.2`</sub> | **failed**: per-field verification needs k > 5 |
 
-Total model spend for all runs: US$ 32.27 <sub>`cost.total_usd`</sub>.
+Total model spend for all runs: US$ 36.11 <sub>`cost.total_usd`</sub>.
 <!-- results:end -->
 
 ## Data sources and licences

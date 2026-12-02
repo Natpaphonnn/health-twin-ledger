@@ -3,7 +3,7 @@
 Every number in README / proposal / video must appear here. Each row: the key in
 `results/metrics.json`, its value (95% bootstrap CI over persons), and how it was produced.
 
-Generated 2026-12-02T03:25:39+00:00 by `make eval` → `python -m htl.cli report` (`htl/report.py` → `htl/metrics.py:all_metrics`).
+Generated 2026-12-02T06:14:11+00:00 by `make eval` → `python -m htl.cli report` (`htl/report.py` → `htl/metrics.py:all_metrics`).
 
 ## run `synthea_eval_anthropic`
 
@@ -1845,26 +1845,131 @@ Produced by `python -m htl.cli eval --source synthea --split eval` (backend anth
 
 Produced by `python -m htl.cli kappa` (`htl/judge_validation.py:kappa_report`) from the blind labels in `data/labels/judge_pairs.csv` and the rule decisions in `data/labels/judge_pairs_key.json`; keys refer to `results/judge_validation.json`. pairs stratified by (strict, tolerant) decision; kappa is on this stratified sample
 
-| key (results/judge_validation.json → …) | value |
-|---|---|
-| `n_labelled` | 50 |
-| `human_changed_rate` | 0.74 |
-| `rules.strict.cohen_kappa` | 0.7164 |
-| `rules.strict.agreement` | 0.88 |
-| `rules.strict.confusion.rule1_human1` | 32 |
-| `rules.strict.confusion.rule1_human0` | 1 |
-| `rules.strict.confusion.rule0_human1` | 5 |
-| `rules.strict.confusion.rule0_human0` | 12 |
-| `rules.tolerant.cohen_kappa` | 0.2372 |
-| `rules.tolerant.agreement` | 0.56 |
-| `rules.tolerant.confusion.rule1_human1` | 16 |
-| `rules.tolerant.confusion.rule1_human0` | 1 |
-| `rules.tolerant.confusion.rule0_human1` | 21 |
-| `rules.tolerant.confusion.rule0_human0` | 12 |
-| `selected_rule` | strict |
-| `selected_rule_adequate_kappa_ge_0.6` | True |
+| key (results/judge_validation.json → …) | value | 95% CI |
+|---|---|---|
+| `n_labelled` | 50 | – |
+| `human_changed_rate` | 0.74 | – |
+| `rules.strict.cohen_kappa` | 0.7164 | – |
+| `rules.strict.agreement` | 0.88 | – |
+| `rules.strict.confusion.rule1_human1` | 32 | – |
+| `rules.strict.confusion.rule1_human0` | 1 | – |
+| `rules.strict.confusion.rule0_human1` | 5 | – |
+| `rules.strict.confusion.rule0_human0` | 12 | – |
+| `rules.tolerant.cohen_kappa` | 0.2372 | – |
+| `rules.tolerant.agreement` | 0.56 | – |
+| `rules.tolerant.confusion.rule1_human1` | 16 | – |
+| `rules.tolerant.confusion.rule1_human0` | 1 | – |
+| `rules.tolerant.confusion.rule0_human1` | 21 | – |
+| `rules.tolerant.confusion.rule0_human0` | 12 | – |
+| `selected_rule` | strict | – |
+| `selected_rule_adequate_kappa_ge_0.6` | True | – |
+
+## exploratory pilot `p1_suspect_verify` (PREREG amendment 5; not confirmatory)
+
+Produced by `python -m htl.cli pilot-p1` (`htl/pilots.py`); keys refer to `results/pilots/p1_suspect_verify.json`. CIs: percentile bootstrap over persons (2000, seed 7).
+
+| key (results/pilots/p1_suspect_verify.json → …) | value | 95% CI |
+|---|---|---|
+| `candidates_per_unit` | 2.65 | – |
+| `n_persons` | 100 | – |
+| `n_units` | 200 | – |
+| `placebo_false_verification_any` | 0.18 | – |
+| `placebo_false_verification_both` | 0.045 | – |
+| `verified_any_per_unit` | 0.49 | – |
+| `verified_both_per_unit` | 0.14 | – |
+| `vs_main_reference_all_units.diff_frr_stv_minus_hybrid` | 0.049 | 0.0242 – 0.0759 |
+| `vs_main_reference_all_units.diff_frr_stv_minus_selfcite` | 0.0079 | -0.0053 – 0.0223 |
+| `vs_main_reference_all_units.diff_precision_stv_minus_hybrid` | 0.026 | 0.0148 – 0.0372 |
+| `vs_main_reference_all_units.diff_precision_stv_minus_selfcite` | -0.0008 | -0.0081 – 0.0067 |
+| `vs_main_reference_all_units.hybrid_frr` | 0.3658 | 0.2872 – 0.4349 |
+| `vs_main_reference_all_units.hybrid_listed_per_answer` | 6.487 | 6.0149 – 7.0221 |
+| `vs_main_reference_all_units.hybrid_precision` | 0.2117 | 0.1582 – 0.2683 |
+| `vs_main_reference_all_units.revealed_only_frr` | 0.4171 | 0.3298 – 0.4912 |
+| `vs_main_reference_all_units.revealed_only_listed_per_answer` | 5.192 | 4.8258 – 5.586 |
+| `vs_main_reference_all_units.revealed_only_precision` | 0.2431 | 0.183 – 0.3065 |
+| `vs_main_reference_all_units.selfcite_frr` | 0.4069 | 0.3188 – 0.4824 |
+| `vs_main_reference_all_units.selfcite_listed_per_answer` | 5.386 | 5.027 – 5.7841 |
+| `vs_main_reference_all_units.selfcite_precision` | 0.2384 | 0.1808 – 0.2995 |
+| `vs_main_reference_all_units.stv_any_frr` | 0.4079 | 0.3212 – 0.4826 |
+| `vs_main_reference_all_units.stv_any_listed_per_answer` | 5.682 | 5.2819 – 6.1111 |
+| `vs_main_reference_all_units.stv_any_precision` | 0.2256 | 0.1699 – 0.2862 |
+| `vs_main_reference_all_units.stv_frr` | 0.4148 | 0.3275 – 0.4898 |
+| `vs_main_reference_all_units.stv_listed_per_answer` | 5.332 | 4.956 – 5.7321 |
+| `vs_main_reference_all_units.stv_precision` | 0.2376 | 0.179 – 0.2994 |
+| `vs_main_reference_detectable_units.diff_frr_stv_minus_hybrid` | 0.049 | 0.0252 – 0.0775 |
+| `vs_main_reference_detectable_units.diff_frr_stv_minus_selfcite` | 0.0079 | -0.0045 – 0.023 |
+| `vs_main_reference_detectable_units.diff_precision_stv_minus_hybrid` | 0.0588 | 0.0239 – 0.0982 |
+| `vs_main_reference_detectable_units.diff_precision_stv_minus_selfcite` | 0.0088 | -0.0192 – 0.0409 |
+| `vs_main_reference_detectable_units.hybrid_frr` | 0.3658 | 0.2893 – 0.4314 |
+| `vs_main_reference_detectable_units.hybrid_listed_per_answer` | 4.9472 | 4.3611 – 5.5761 |
+| `vs_main_reference_detectable_units.hybrid_precision` | 0.7709 | 0.7283 – 0.8136 |
+| `vs_main_reference_detectable_units.revealed_only_frr` | 0.4171 | 0.3328 – 0.493 |
+| `vs_main_reference_detectable_units.revealed_only_listed_per_answer` | 4.1306 | 3.6615 – 4.6114 |
+| `vs_main_reference_detectable_units.revealed_only_precision` | 0.8487 | 0.814 – 0.8849 |
+| `vs_main_reference_detectable_units.selfcite_frr` | 0.4069 | 0.3217 – 0.4826 |
+| `vs_main_reference_detectable_units.selfcite_listed_per_answer` | 4.3444 | 3.8986 – 4.8473 |
+| `vs_main_reference_detectable_units.selfcite_precision` | 0.821 | 0.7791 – 0.8602 |
+| `vs_main_reference_detectable_units.stv_any_frr` | 0.4079 | 0.3225 – 0.4838 |
+| `vs_main_reference_detectable_units.stv_any_listed_per_answer` | 4.4917 | 3.9718 – 5.0 |
+| `vs_main_reference_detectable_units.stv_any_precision` | 0.7928 | 0.745 – 0.8421 |
+| `vs_main_reference_detectable_units.stv_frr` | 0.4148 | 0.3302 – 0.4901 |
+| `vs_main_reference_detectable_units.stv_listed_per_answer` | 4.2417 | 3.7478 – 4.7314 |
+| `vs_main_reference_detectable_units.stv_precision` | 0.8297 | 0.7856 – 0.8731 |
+
+## exploratory pilot `p2_label_stability` (PREREG amendment 5; not confirmatory)
+
+Produced by `python -m htl.cli pilot-p2` (`htl/pilots.py`); keys refer to `results/pilots/p2_label_stability.json`. CIs: percentile bootstrap over persons (2000, seed 7).
+
+| key (results/pilots/p2_label_stability.json → …) | value | 95% CI |
+|---|---|---|
+| `field_level_k10.kappa_between_runs` | 0.6031 | – |
+| `field_level_k10.label_agreement_between_runs` | 0.8148 | 0.7852 – 0.8411 |
+| `field_level_k10.retest_miss_rate` | 0.2498 | 0.2069 – 0.3009 |
+| `field_level_k10.share_units_with_any_used` | 0.9375 | 0.8875 – 0.975 |
+| `field_level_k10.share_used_labels_unstable_gt_0.2` | 0.1438 | 0.1199 – 0.1742 |
+| `field_level_k10.used_per_unit` | 6.4313 | 5.6436 – 7.3752 |
+| `field_level_k5.kappa_between_runs` | 0.5415 | – |
+| `field_level_k5.label_agreement_between_runs` | 0.8148 | 0.7793 – 0.8484 |
+| `field_level_k5.retest_miss_rate` | 0.3299 | 0.2688 – 0.3926 |
+| `field_level_k5.share_units_with_any_used` | 0.925 | 0.875 – 0.975 |
+| `field_level_k5.share_used_labels_unstable_gt_0.2` | 0.1656 | 0.13 – 0.2039 |
+| `field_level_k5.used_per_unit` | 4.8688 | 4.2311 – 5.5252 |
+| `ledgers_vs_B10.field_level.hybrid_frr` | 0.3591 | 0.3156 – 0.4007 |
+| `ledgers_vs_B10.field_level.hybrid_precision` | 0.7154 | 0.6592 – 0.7762 |
+| `ledgers_vs_B10.field_level.selfcite_frr` | 0.4172 | 0.361 – 0.4685 |
+| `ledgers_vs_B10.field_level.selfcite_precision` | 0.8103 | 0.7614 – 0.8567 |
+| `ledgers_vs_B10.strict.hybrid_frr` | 0.2099 | 0.0923 – 0.3273 |
+| `ledgers_vs_B10.strict.hybrid_precision` | 0.208 | 0.1101 – 0.3379 |
+| `ledgers_vs_B10.strict.selfcite_frr` | 0.2198 | 0.1037 – 0.3358 |
+| `ledgers_vs_B10.strict.selfcite_precision` | 0.2558 | 0.1379 – 0.3971 |
+| `n_persons` | 20 | – |
+| `n_units` | 80 | – |
+| `strict_k10.kappa_between_runs` | 0.6258 | – |
+| `strict_k10.label_agreement_between_runs` | 0.9344 | 0.9046 – 0.9601 |
+| `strict_k10.retest_miss_rate` | 0.3383 | 0.2329 – 0.4839 |
+| `strict_k10.share_units_detectable` | 0.5 | 0.3875 – 0.6125 |
+| `strict_k10.share_used_labels_unstable_gt_0.2` | 0.1822 | 0.1165 – 0.2549 |
+| `strict_k10.used_per_unit` | 1.6812 | 1.075 – 2.3252 |
+| `strict_k5.kappa_between_runs` | 0.2521 | – |
+| `strict_k5.label_agreement_between_runs` | 0.7968 | 0.7355 – 0.8559 |
+| `strict_k5.retest_miss_rate` | 0.6267 | 0.4826 – 0.7895 |
+| `strict_k5.share_units_detectable` | 0.5875 | 0.4875 – 0.6875 |
+| `strict_k5.share_used_labels_unstable_gt_0.2` | 0.3 | 0.217 – 0.4043 |
+| `strict_k5.used_per_unit` | 2.8125 | 2.0938 – 3.6314 |
+| `tau_field_level_calibrated.k10.Q1` | 0.4 | – |
+| `tau_field_level_calibrated.k10.Q2` | 0.5 | – |
+| `tau_field_level_calibrated.k10.Q3` | 0.6 | – |
+| `tau_field_level_calibrated.k10.Q4` | 0.5 | – |
+| `tau_field_level_calibrated.k5.Q1` | 0.5 | – |
+| `tau_field_level_calibrated.k5.Q2` | 0.7 | – |
+| `tau_field_level_calibrated.k5.Q3` | 0.7 | – |
+| `tau_field_level_calibrated.k5.Q4` | 0.7 | – |
+| `tau_strict_fixed_from_main_run.Q1` | 0.3 | – |
+| `tau_strict_fixed_from_main_run.Q2` | 0.4 | – |
+| `tau_strict_fixed_from_main_run.Q3` | 0.3 | – |
+| `tau_strict_fixed_from_main_run.Q4` | 0.3 | – |
 
 ## cost
 
-`cost.total_usd` = 32.2702 (all model calls logged in results/runlog.jsonl; written by `htl/report.py:cost_summary`).
+`cost.total_usd` = 36.1102 (all model calls logged in results/runlog.jsonl; written by `htl/report.py:cost_summary`).
 
