@@ -245,3 +245,19 @@ were computed before this amendment and are not changed by it.
 - **Cap change.** Hard cap raised US$ 20 → 35 (Nat, 2026-12-01) → **40** (by Nat's pre-approved
   rule, because the 15-person high case keeps total spend ≤ 40). The runner still stops before
   any batch whose estimate would exceed the cap.
+
+### Deviation 1 — 2026-12-02 (labelling procedure; recorded after the labels were finished, before κ was computed)
+
+- **What happened.** Nat labelled the 50 blind pairs of §7 in an Excel copy of
+  `data/labels/judge_pairs.csv`, and the labels were then written back to the CSV. The Excel
+  instructions wrongly said "10 pairs are identical text". In fact only pair 47 has identical
+  answers; the 10 control pairs are two independent baseline answers (resamples) and mostly differ
+  in wording or content.
+- **How labels were made.** Nat judged every pair on its content with the rubric in
+  `data/labels/README.md`, not by assuming any pair was identical. Nat did not see the key or any
+  rule decision. The question and answer text in the labelled CSV is identical to the committed
+  blank sheet (checked field by field); only `material_change` was filled (50/50: 37 × 1,
+  13 × 0; no unsure, no notes).
+- **Analysis.** Unchanged: κ for both rules on all 50 pairs, primary rule = higher κ, tie →
+  tolerant (Amendment 2), adequacy κ ≥ 0.6 (§7). The labels and this note are committed before
+  `python -m htl.cli kappa` is run.
