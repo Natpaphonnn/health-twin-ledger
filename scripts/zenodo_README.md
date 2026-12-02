@@ -54,8 +54,13 @@ gunzip -c "$B/runlog.jsonl.gz"                             > results/runlog.json
 .venv/bin/python -m htl.cli pilot-p3
 
 git diff --stat                                 # expected: only results/metrics.json and results/numbers_map.md,
-git diff -U0 results/ | grep '^[-+] '           #   and only their "generated" timestamp line
+git diff -U0 results/ | grep '^[-+] '           #   and only their "generated" timestamp line, plus
+                                                #   "spent_usd_total" in metrics.json (see below)
 ```
+
+`spent_usd_total` in each run's metadata is the total API spend recorded in the run log when that
+run was made. An offline re-run records the total of the whole log, US$ {TOTAL_USD}. Every
+result number, including all pilot and κ files, must be identical.
 
 `--offline` serves answers only from the cache and stops instead of calling a model, so none of
 these commands needs an API key, a GPU or the local model's weights. The `eval` commands take about
