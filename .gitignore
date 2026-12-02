@@ -235,3 +235,6 @@ results/batches/
 *.egg-info/
 results/runs/
 results/*.log
+
+# Zenodo bundle of the full response cache (built by scripts/make_zenodo_bundle.py, uploaded by Nat)
+zenodo_bundle/

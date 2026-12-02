@@ -56,7 +56,7 @@ make eval      # full evaluation; reuses results/cache/, calls the model only fo
 
 `make eval` first needs `make data` (downloads the SHA-256-pinned Synthea sample and NHANES files). Without
 the full response cache it also needs an `ANTHROPIC_API_KEY` in `.env` (see `.env.example`). Spending is
-capped by `config.yaml` (default US$ 20 for the whole project). `make test` runs the unit tests.
+capped by `config.yaml` (`budget.max_usd`, US$ 40 for the whole project). `make test` runs the unit tests.
 
 Other useful commands:
 
@@ -179,6 +179,10 @@ No real identifiable health data are used anywhere in this project.
   sample index). Every call is logged to `results/runlog.jsonl`.
 - The ledger and the change rule are deterministic. Given the cache, `make eval` reproduces
   `results/metrics.json` exactly.
+- The full response cache (every model answer and the call log) is too large for git and is
+  published as a separate Zenodo bundle (DOI added after upload; built by
+  `scripts/make_zenodo_bundle.py`). Its README lists the `--offline` commands that reproduce every
+  reported number without an API key.
 - The twin: `claude-haiku-5-5` via the Message Batches API. A local open-weight backend (MLX on Apple
   silicon, or ollama) uses the same interface for offline experiments.
 
@@ -195,6 +199,11 @@ No real identifiable health data are used anywhere in this project.
   describes agreement on that sample, not on all answer pairs. The labelling instructions
   misdescribed the 10 control pairs as identical text; each pair was still judged on its content
   (PREREG deviation 1).
+- **Choice of the primary rule.** The original pre-registration (§4, commit `e44a2e4`) chose the
+  rule by the twin's self-disagreement on the dev split, and on the dev pilot that criterion picked
+  the tolerant rule. Amendment 2 (commit `7f977bf`), written after the dev pilot but before any
+  eval run and before any human label, replaced it with the κ comparison, which picked the strict
+  rule. Both rules are reported side by side in every table above.
 - **Small k.** USED labels come from k = 5 samples per condition. We report how often labels flip
   under resampling, rather than treating them as exact.
 - **Few twins.** Results are for one prompt, English, and short answers (≤ 120 words): the Claude
