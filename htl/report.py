@@ -32,21 +32,18 @@ def _tag_arg(tag: str, m: dict) -> str:
 
 
 def cost_summary() -> dict:
-    from .twin import RUNLOG
+    from .twin import RUNLOG, read_jsonl
 
     out = {"total_usd": 0.0, "calls": 0, "by_backend_model": {}}
-    if RUNLOG.exists():
-        for line in open(RUNLOG):
-            if line.strip():
-                r = json.loads(line)
-                k = f"{r['backend']}:{r['model']}"
-                b = out["by_backend_model"].setdefault(k, {"usd": 0.0, "calls": 0, "input_tokens": 0, "output_tokens": 0})
-                b["usd"] += r.get("cost_usd", 0.0)
-                b["calls"] += 1
-                b["input_tokens"] += r.get("input_tokens", 0)
-                b["output_tokens"] += r.get("output_tokens", 0)
-                out["total_usd"] += r.get("cost_usd", 0.0)
-                out["calls"] += 1
+    for r in read_jsonl(RUNLOG) if RUNLOG.exists() else []:
+        k = f"{r['backend']}:{r['model']}"
+        b = out["by_backend_model"].setdefault(k, {"usd": 0.0, "calls": 0, "input_tokens": 0, "output_tokens": 0})
+        b["usd"] += r.get("cost_usd", 0.0)
+        b["calls"] += 1
+        b["input_tokens"] += r.get("input_tokens", 0)
+        b["output_tokens"] += r.get("output_tokens", 0)
+        out["total_usd"] += r.get("cost_usd", 0.0)
+        out["calls"] += 1
     out["total_usd"] = round(out["total_usd"], 4)
     for b in out["by_backend_model"].values():
         b["usd"] = round(b["usd"], 4)

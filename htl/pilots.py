@@ -346,3 +346,49 @@ def _save(name, res, rows):
             f.write(json.dumps({k: v for k, v in r.items() if k != "runs"} | (
                 {"runs": {n: {k: v for k, v in x.items() if not k.startswith("_")} for n, x in r["runs"].items()}}
                 if "runs" in r else {}), sort_keys=True, default=list) + "\n")
+
+
+# ---------------------------------------------------------------- P3: second model family (local MLX)
+P3_TAG = "pilot_p3_mlx"
+
+
+def _at_tau(units: list[dict], tau_p, tau_a, cfg) -> dict:
+    from .metrics import flip_metrics, ledger_metrics, used_prevalence
+
+    n, s = cfg["bootstrap"]["n"], cfg["bootstrap"]["seed"]
+    return {"tau_primary": tau_p, "tau_alt_rule": tau_a,
+            "ledger": ledger_metrics(units, tau_p, None, n, s, variants=["hybrid", "selfcite", "trace"]),
+            "ledger_alt_rule": ledger_metrics(units, tau_a, "alt", n, s, variants=["hybrid", "selfcite", "trace"]),
+            "used_prevalence": used_prevalence(units, tau_p, n, s),
+            "flip": flip_metrics(units, tau_p)}
+
+
+def p3() -> dict:
+    """Score the local-model run `pilot_p3_mlx` (produced by `eval --backend mlx --split pilot3 --tag
+    pilot_p3_mlx`, or its `--limit` offline re-run after the time box) next to Haiku on the same units."""
+    from .metrics import all_metrics
+    from .run import load_units
+
+    cfg = load_config()
+    mu, mmeta = load_units(P3_TAG)
+    keys = {(u["person_id"], u["qid"]) for u in mu}
+    hu, _ = load_units(MAIN)
+    hsub = [u for u in hu if (u["person_id"], u["qid"]) in keys]
+    assert len(hsub) == len(mu), "Haiku units do not cover the P3 units"
+    main = json.loads((ROOT / "results" / "metrics.json").read_text())["runs"][MAIN]["metrics"]
+    planned = select_persons("synthea", "pilot3", cfg)
+    res = {"pilot": "P3 second model family (PREREG amendment 5, exploratory)",
+           "local_model": mmeta["model"], "backend": mmeta["backend"], "cost_usd": 0.0,
+           "persons_planned": len(planned), "persons_evaluated": len({u["person_id"] for u in mu}),
+           "persons": sorted({u["person_id"] for u in mu}),
+           "mlx_tau_within_run": all_metrics(mu, cfg),
+           "haiku_same_units_tau_within_subset": all_metrics(hsub, cfg),
+           "mlx_tau_main_run": _at_tau(mu, main["tau_primary"], main["tau_alt_rule"], cfg),
+           "haiku_same_units_tau_main_run": _at_tau(hsub, main["tau_primary"], main["tau_alt_rule"], cfg)}
+    for k in ("mlx_tau_within_run", "haiku_same_units_tau_within_subset"):
+        res[k].pop("sensitivity", None)
+        res[k].pop("ledger_at_preregistered_tau_0.2", None)
+        res[k].pop("ledger_by_qtype", None)
+    PILOT_DIR.mkdir(parents=True, exist_ok=True)
+    (PILOT_DIR / "p3_second_family.json").write_text(json.dumps(res, indent=1, sort_keys=True, default=float) + "\n")
+    return res

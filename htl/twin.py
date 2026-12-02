@@ -78,6 +78,49 @@ def parse_answer(text: str) -> dict:
     return {"body": body, "verdict": verdict, "sources": sources, "has_footer": bool(vm and sm)}
 
 
+# ------------------------------------------------------------------ crash-safe JSONL
+
+SKIPPED_LINES: dict[str, int] = {}  # file path -> lines skipped as unreadable by the last read_jsonl
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    """Rows of a JSONL file. A line that is not valid JSON - in practice the last line, cut off when the
+    process was force-quit or crashed mid-write - is skipped with a warning and counted in SKIPPED_LINES
+    instead of stopping the run. The answer on that line is simply regenerated (it is not in the cache)."""
+    rows, bad = [], 0
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                bad += 1
+                continue
+            if isinstance(r, dict):
+                rows.append(r)
+            else:
+                bad += 1
+    SKIPPED_LINES[str(path)] = bad
+    if bad:
+        print(f"[warn] {path.name}: skipped {bad} unreadable line(s) (e.g. a truncated last line after a "
+              f"force quit); those rows are ignored", file=sys.stderr, flush=True)
+    return rows
+
+
+def append_jsonl(path: Path, row: dict) -> None:
+    """Append one row. If the file does not end with a newline (a truncated last line from an interrupted
+    write), a newline is written first so the new row stays on its own, readable line."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "ab") as f:
+        if f.tell() > 0:
+            with open(path, "rb") as r:
+                r.seek(-1, os.SEEK_END)
+                if r.read(1) != b"\n":
+                    f.write(b"\n")
+        f.write((json.dumps(row, sort_keys=True) + "\n").encode("utf-8"))
+
+
 # ------------------------------------------------------------------ requests / cache
 
 @dataclass
@@ -95,20 +138,16 @@ class Cache:
         self.data: dict[str, dict] = {}
         for p in [DEMO_CACHE, self.path]:
             if p.exists():
-                with open(p) as f:
-                    for line in f:
-                        if line.strip():
-                            r = json.loads(line)
-                            self.data[r["key"]] = r
+                for r in read_jsonl(p):
+                    if "key" in r:
+                        self.data[r["key"]] = r
 
     def get(self, key: str) -> dict | None:
         return self.data.get(key)
 
     def put(self, row: dict) -> None:
         self.data[row["key"]] = row
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.path, "a") as f:
-            f.write(json.dumps(row, sort_keys=True) + "\n")
+        append_jsonl(self.path, row)
 
 
 # ------------------------------------------------------------------ budget
@@ -120,16 +159,12 @@ class Budget:
         self.prices = b["pricing_usd_per_mtok"]
         self.batch_discount = b["batch_discount"]
         self.spent = self.calls = self.out_tokens = 0
-        if RUNLOG.exists():
-            with open(RUNLOG) as f:
-                for line in f:
-                    if line.strip():
-                        r = json.loads(line)
-                        if r.get("backend") != "anthropic":
-                            continue  # the caps guard paid API use; free mock/local calls do not count
-                        self.spent += r.get("cost_usd", 0.0)
-                        self.calls += 1
-                        self.out_tokens += r.get("output_tokens", 0)
+        for r in read_jsonl(RUNLOG) if RUNLOG.exists() else []:
+            if r.get("backend") != "anthropic":
+                continue  # the caps guard paid API use; free mock/local calls do not count
+            self.spent += r.get("cost_usd", 0.0)
+            self.calls += 1
+            self.out_tokens += r.get("output_tokens", 0)
 
     def cost(self, model: str, inp: int, out: int, batch: bool) -> float:
         p = self.prices.get(model)
@@ -151,15 +186,11 @@ class Budget:
     def observed_per_call(self, min_calls: int = 1000) -> tuple[float, float] | None:
         """Mean (input, output) tokens per Anthropic call in the run log, if enough calls exist."""
         n = ti = to = 0
-        if RUNLOG.exists():
-            with open(RUNLOG) as f:
-                for line in f:
-                    if line.strip():
-                        r = json.loads(line)
-                        if r.get("backend") == "anthropic":
-                            n += 1
-                            ti += r.get("input_tokens", 0)
-                            to += r.get("output_tokens", 0)
+        for r in read_jsonl(RUNLOG) if RUNLOG.exists() else []:
+            if r.get("backend") == "anthropic":
+                n += 1
+                ti += r.get("input_tokens", 0)
+                to += r.get("output_tokens", 0)
         return (ti / n, to / n) if n >= min_calls else None
 
     def record(self, cost: float, out_tokens: int) -> None:
@@ -169,9 +200,7 @@ class Budget:
 
 
 def _log(row: dict) -> None:
-    RUNLOG.parent.mkdir(parents=True, exist_ok=True)
-    with open(RUNLOG, "a") as f:
-        f.write(json.dumps(row, sort_keys=True) + "\n")
+    append_jsonl(RUNLOG, row)
 
 
 def _now() -> str:
@@ -402,6 +431,15 @@ class Twin:
         from mlx_lm.sample_utils import make_sampler
         import mlx.core as mx
 
+        if getattr(self, "_lock", None) is None:  # one local writer per cache: a second run would duplicate work
+            import fcntl
+
+            self._lock = open(self.cache.path.with_suffix(".lock"), "w")
+            try:
+                fcntl.flock(self._lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise SystemExit(f"another run is already generating into {self.cache.path.name}; "
+                                 "wait for it to finish (or stop it) before resuming") from None
         if self._mlx is None:
             self._say(f"[twin] loading {self.model} (first run downloads weights)")
             self._mlx = load(self.model)

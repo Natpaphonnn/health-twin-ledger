@@ -29,6 +29,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "zenodo_bundle" / "health-twin-ledger-cache"
 FILES = [("results/cache/anthropic__claude-haiku-5-5.jsonl", "cache/anthropic__claude-haiku-5-5.jsonl.gz"),
          ("results/cache/anthropic__claude-sonnet-5-5.jsonl", "cache/anthropic__claude-sonnet-5-5.jsonl.gz"),
+         ("results/cache/mlx__mlx-community_Qwen2.5-7B-Instruct-4bit.jsonl",
+          "cache/mlx__mlx-community_Qwen2.5-7B-Instruct-4bit.jsonl.gz"),
          ("results/runlog.jsonl", "runlog.jsonl.gz")]
 REPO = "https://github.com/Natpaphonnn/health-twin-ledger"
 
@@ -53,7 +55,11 @@ def counts(src: Path) -> dict:
     with open(src) as f:
         for line in f:
             if line.strip():
-                r = json.loads(line)
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError:  # e.g. a last line cut off by a force quit; the code skips it too
+                    by["unreadable_line_skipped_by_loader"] += 1
+                    continue
                 person = (r.get("meta") or {}).get("person") or r.get("meta_person") or ""
                 src_ = ("nhanes" if person.startswith("nh") else "synthea" if person.startswith("syn")
                         else "smoke_test" if (r.get("meta") or {}).get("smoke") or r.get("meta_smoke") else "other")

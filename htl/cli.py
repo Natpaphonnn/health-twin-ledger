@@ -9,6 +9,7 @@
   kappa        Cohen's kappa of the change rule vs the human labels
   pilot-p2     PREREG amendment 5 pilot: label stability (two k=10 reference runs, 20 persons)
   pilot-p1     PREREG amendment 5 pilot: suspect-then-verify ledger (Q2/Q3, verdict re-asks)
+  pilot-p3     PREREG amendment 5 pilot: score the local-model run pilot_p3_mlx next to Haiku (no model calls)
   kappa2       second labeller vs both rules and vs labeller 1 (validation only, PREREG amendment 4)
   budget       show spend so far vs the configured budget
   estimate     projected cost of a planned run from actual logged token counts
@@ -216,6 +217,14 @@ def cmd_pilot(a):
     print(json.dumps(fn(offline=a.offline, backend=a.backend), indent=1))
 
 
+def cmd_pilot_p3(a):
+    from . import pilots
+
+    r = pilots.p3()
+    print(json.dumps({k: r[k] for k in ("local_model", "persons_planned", "persons_evaluated", "persons")}, indent=1))
+    print(f"written to {pilots.PILOT_DIR / 'p3_second_family.json'}")
+
+
 def cmd_kappa2(a):
     from .judge_validation import kappa2_report
 
@@ -285,6 +294,7 @@ def main(argv=None):
         pp.add_argument("--offline", action="store_true")
         pp.add_argument("--backend", choices=["anthropic", "mock"])
         pp.set_defaults(fn=cmd_pilot, cmd=name)
+    sp.add_parser("pilot-p3").set_defaults(fn=cmd_pilot_p3)
     sp.add_parser("budget").set_defaults(fn=cmd_budget)
     sp.add_parser("readme").set_defaults(fn=cmd_readme)
     a = ap.parse_args(argv)

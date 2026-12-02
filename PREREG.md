@@ -378,3 +378,28 @@ Claude transcribed the labels into `data/labels/judge_pairs_labeller2.csv`. Chec
 pair ids, questions and answers are identical to the blank sheet; `material_change` is filled for
 50/50 pairs (19 × 1, 31 × 0); no notes. Scoring follows Amendment 4 unchanged; the primary rule is
 not revisited.
+
+### Note — 2026-12-02 (P3 run: crash safety and progress; during P3 generation, before any P3 metric)
+
+No change to P3's design, persons, questions, k, temperature, metrics or time box. Engineering only:
+
+- **Truncated lines.** The cache and run-log loaders now skip a line that is not valid JSON (in
+  practice a last line cut off by a force quit) with a warning and a count, instead of stopping.
+  Appends first add a newline when the file does not end with one. The lost answer is regenerated
+  on resume. Tests cover both.
+- **Single writer.** A lock stops a second local run from writing into the same cache, so a resume
+  cannot duplicate answers. Re-running the same command generates only the answers missing from the
+  cache (test added).
+- **Sleep.** The running process (started 08:11:31 UTC without `caffeinate`) was not restarted;
+  `caffeinate -i -w <pid>` was attached to it at about 10:39 UTC. Before that, the Mac idle-slept
+  once, from 09:41 to 09:52 UTC (power log); the run paused and continued with nothing lost.
+- **Time box.** The registered 12 hours count generation time. The first process is stopped
+  12 wall-clock hours after its start (20:11:31 UTC), which includes the 11-minute sleep, so it is
+  slightly conservative. A resumed run counts only gaps of 10 minutes or less between answers and
+  stops itself when the box is used up (`scripts/p3_progress.py` prints that command;
+  `notes/P3_resume.md` has the steps).
+- **Plan size.** P3 plans 5,540 answers (variants depend on each record's fields; 440–800 per person),
+  not a round number per person. Throughput is memory-bound on this 24 GB machine (about
+  0.11 answers/s from 08:15 UTC on), so the box may end before all 10 persons are done. In that
+  case the completed persons are evaluated offline with `--limit`, as registered.
+- **Cost.** US$ 0: the `mlx` backend has no API fallback, and the run uses `HF_HUB_OFFLINE=1`.
