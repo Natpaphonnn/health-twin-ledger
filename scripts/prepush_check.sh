@@ -52,7 +52,7 @@ for f in $files; do
     data/sample/*.json) ;;
     results/cache/demo_responses.jsonl) ;;
     results/*.json|results/*.md|results/*.csv|results/*.jsonl|results/*.svg|results/*.png) ;;
-    data/labels/*.csv|data/labels/*.jsonl) ;;
+    data/labels/*.csv|data/labels/*.jsonl|data/labels/judge_pairs_key.json) ;;
     *) err "path not on allow-list: $f";;
   esac
 done

@@ -77,7 +77,9 @@ def report(tags: list[str] | None = None) -> dict:
         hm = allm["runs"]["synthea_eval_anthropic"]["metrics"] if "synthea_eval_anthropic" in allm["runs"] else None
         if hm:
             sm = allm["runs"]["synthea_replication_sonnet"]["metrics"]
-            for name, tau, k in (("tolerant", hm["tau_primary"], None), ("strict", hm["tau_alt_rule"], "alt")):
+            prim = allm["runs"]["synthea_replication_sonnet"]["meta"].get("rule", "tolerant")
+            alt = "strict" if prim == "tolerant" else "tolerant"
+            for name, tau, k in ((prim, hm["tau_primary"], None), (alt, hm["tau_alt_rule"], "alt")):
                 lm = ledger_metrics(rep, tau, k, cfg["bootstrap"]["n"], cfg["bootstrap"]["seed"],
                                     variants=["hybrid", "selfcite", "trace"])
                 sm["sensitivity"][f"haiku_eval_tau_{name}"] = {
@@ -106,6 +108,18 @@ def report(tags: list[str] | None = None) -> dict:
                 lines.append(f"| `{key}` | {v['value']} | {v['ci95'][0]} – {v['ci95'][1]} |")
             elif isinstance(v, (int, float)) or v is None:
                 lines.append(f"| `{key}` | {v} | – |")
+        lines.append("")
+    jv = ROOT / "results" / "judge_validation.json"
+    if jv.exists():
+        j = json.loads(jv.read_text())
+        lines += ["## judge validation", "",
+                  "Produced by `python -m htl.cli kappa` (`htl/judge_validation.py:kappa_report`) from the blind labels in "
+                  "`data/labels/judge_pairs.csv` and the rule decisions in `data/labels/judge_pairs_key.json`; "
+                  "keys refer to `results/judge_validation.json`. " + j.get("note", ""), "",
+                  "| key (results/judge_validation.json → …) | value |", "|---|---|"]
+        for key, v in _flatten(j):
+            if isinstance(v, (int, float, str, bool)) and key != "note":
+                lines.append(f"| `{key}` | {v} |")
         lines.append("")
     lines += ["## cost", "", f"`cost.total_usd` = {cs['total_usd']} (all model calls logged in results/runlog.jsonl; "
               "written by `htl/report.py:cost_summary`).", ""]

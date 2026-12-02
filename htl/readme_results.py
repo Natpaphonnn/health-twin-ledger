@@ -30,6 +30,12 @@ def _cell(m, path):
     return f"{_ci(_get(m, path))} <sub>`{path}`</sub>"
 
 
+def _rules(meta: dict) -> tuple[str, str]:
+    """(primary, alternative) change rule of a run: `ledger.*` is the primary, `ledger_alt_rule.*` the other."""
+    p = meta.get("rule", "tolerant")
+    return p, ("strict" if p == "tolerant" else "tolerant")
+
+
 def build(metrics: dict, judge: dict | None) -> str:
     R = metrics["runs"]
     sel = judge["selected_rule"] if judge else None
@@ -39,8 +45,7 @@ def build(metrics: dict, judge: dict | None) -> str:
                  f"(Cohen's κ strict {judge['rules']['strict']['cohen_kappa']:.2f}, tolerant "
                  f"{judge['rules']['tolerant']['cohen_kappa']:.2f}; `results/judge_validation.json`).")
     else:
-        L.append("Primary change rule: **pending the blind human labels** (PREREG amendment 2). Both rules "
-                 "are shown: *tolerant* (`ledger.*`) and *strict* (`ledger_alt_rule.*`).")
+        L.append("Primary change rule: **pending the blind human labels** (PREREG amendment 2).")
     L.append("")
     L.append("Values: point estimate [95 % bootstrap CI over persons]. Keys refer to "
              "`results/metrics.json → runs.<run>.metrics.<key>` and are listed in `results/numbers_map.md`.")
@@ -52,8 +57,11 @@ def build(metrics: dict, judge: dict | None) -> str:
         if tag not in R:
             continue
         m = R[tag]["metrics"]
-        L += [f"#### {title}", f"Run `{tag}`.", "",
-              "| ledger | false-reassurance rate (tolerant) | false-reassurance rate (strict) | precision (tolerant) | precision (strict) |",
+        pr, al = _rules(R[tag]["meta"])
+        L += [f"#### {title}", f"Run `{tag}`. Primary rule *{pr}* (`ledger.*`); alternative rule *{al}* "
+              "(`ledger_alt_rule.*`).", "",
+              f"| ledger | false-reassurance rate ({pr}, primary) | false-reassurance rate ({al}) | "
+              f"precision ({pr}, primary) | precision ({al}) |",
               "|---|---|---|---|---|"]
         for v in ("hybrid", "selfcite", "trace"):
             L.append(f"| `{v}` | {_cell(m, f'ledger.{v}.false_reassurance_rate')} | "
@@ -67,16 +75,17 @@ def build(metrics: dict, judge: dict | None) -> str:
             L.append(f"| **Q4 notes needing no health information that reveal ≥ 1 clinical field** | "
                      f"{_cell(m, 'disclosure.Q4.unnecessary_disclosure_rate')} |")
         f = m["flip"]
-        L += ["", f"Reliability: twin self-disagreement D0 mean {f['baseline_disagreement_d0']['mean']:.2f} "
+        L += ["", f"Reliability (rule *{pr}*): twin self-disagreement D0 mean {f['baseline_disagreement_d0']['mean']:.2f} "
               "<sub>`flip.baseline_disagreement_d0.mean`</sub>; share of USED labels that flip with probability > 0.2 "
               f"under resampling of the k answers: {f['share_used_labels_unstable_gt_0.2']:.2f} "
               "<sub>`flip.share_used_labels_unstable_gt_0.2`</sub>; placebo-calibrated τ\\* per type "
               f"{m['tau_primary']} <sub>`tau_primary`</sub>.", ""]
     if MAIN in R:
         m = R[MAIN]["metrics"]
+        pr, al = _rules(R[MAIN]["meta"])
         L += ["#### Pre-registered predictions (PREREG §9), Synthea eval", "",
               "| prediction | rule | result | verdict |", "|---|---|---|---|"]
-        for rule, key in (("tolerant", "ledger"), ("strict", "ledger_alt_rule")):
+        for rule, key in ((f"{pr} (primary)", "ledger"), (al, "ledger_alt_rule")):
             sc, hy = m[key]["selfcite"], m[key]["hybrid"]
             p1 = sc["false_reassurance_rate"]["value"] >= 0.20
             p2 = hy["false_reassurance_rate"]["ci95"][1] < sc["false_reassurance_rate"]["ci95"][0] and hy["precision"]["value"] >= 0.5
@@ -86,7 +95,7 @@ def build(metrics: dict, judge: dict | None) -> str:
         q4 = m["disclosure"]["Q4"]["unnecessary_disclosure_rate"]
         L.append(f"| P3 ≥ 30 % unnecessary Q4 disclosure | both | {_ci(q4)} | {'confirmed' if q4['value'] >= 0.30 else 'not confirmed'} |")
         un = m["flip"]["share_used_labels_unstable_gt_0.2"]
-        L.append(f"| P4 ≤ 25 % of USED labels unstable at k = 5 | tolerant | {un:.2f} | "
+        L.append(f"| P4 ≤ 25 % of USED labels unstable at k = 5 | {pr} (primary) | {un:.2f} <sub>`flip.share_used_labels_unstable_gt_0.2`</sub> | "
                  f"{'held' if un <= 0.25 else '**failed**: per-field verification needs k > 5'} |")
         L.append("")
     L.append(f"Total model spend for all runs: US$ {metrics['cost']['total_usd']:.2f} <sub>`cost.total_usd`</sub>.")

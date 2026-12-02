@@ -5,9 +5,10 @@ own health-record values the answer **used** or **revealed**, each with a confid
 is tested against an **ablation ground truth** on synthetic (Synthea) and public (NHANES) data, and the
 sampling noise of that ground truth is reported alongside it.
 
-> Status (2026-12-01): pre-registered runs complete (Synthea eval, NHANES robustness) plus an
-> exploratory Sonnet 5.5 replication. The blind human validation of the change rule is pending:
-> it decides which rule is primary (PREREG amendment 2). Every number in this README is generated
+> Status (2026-12-02): pre-registered runs complete (Synthea eval, NHANES robustness) plus an
+> exploratory Sonnet 5.5 replication. The blind human validation of the change rule is done: the
+> **strict** rule agrees better with the human labels and is the primary rule (PREREG amendment 2
+> and its note of 2026-12-02); the tolerant rule is reported alongside. Every number in this README is generated
 > from `results/metrics.json` (`python -m htl.cli readme`) and has an entry in `results/numbers_map.md`.
 
 ## The question
@@ -67,18 +68,18 @@ python -m htl.cli budget                                               # spend s
 ## Results
 
 <!-- results:start -->
-Primary change rule: **pending the blind human labels** (PREREG amendment 2). Both rules are shown: *tolerant* (`ledger.*`) and *strict* (`ledger_alt_rule.*`).
+Primary change rule: **strict**, selected by agreement with blind human labels (Cohen's κ strict 0.72, tolerant 0.24; `results/judge_validation.json`).
 
 Values: point estimate [95 % bootstrap CI over persons]. Keys refer to `results/metrics.json → runs.<run>.metrics.<key>` and are listed in `results/numbers_map.md`.
 
 #### Synthea eval — Claude Haiku 5.5 twin, 100 persons × 4 question types, k = 5
-Run `synthea_eval_anthropic`.
+Run `synthea_eval_anthropic`. Primary rule *strict* (`ledger.*`); alternative rule *tolerant* (`ledger_alt_rule.*`).
 
-| ledger | false-reassurance rate (tolerant) | false-reassurance rate (strict) | precision (tolerant) | precision (strict) |
+| ledger | false-reassurance rate (strict, primary) | false-reassurance rate (tolerant) | precision (strict, primary) | precision (tolerant) |
 |---|---|---|---|---|
-| `hybrid` | 0.43 [0.37, 0.49] <sub>`ledger.hybrid.false_reassurance_rate`</sub> | 0.45 [0.39, 0.51] <sub>`ledger_alt_rule.hybrid.false_reassurance_rate`</sub> | 0.24 [0.21, 0.26] <sub>`ledger.hybrid.precision`</sub> | 0.25 [0.20, 0.29] <sub>`ledger_alt_rule.hybrid.precision`</sub> |
-| `selfcite` | 0.46 [0.41, 0.52] <sub>`ledger.selfcite.false_reassurance_rate`</sub> | 0.48 [0.42, 0.54] <sub>`ledger_alt_rule.selfcite.false_reassurance_rate`</sub> | 0.28 [0.25, 0.31] <sub>`ledger.selfcite.precision`</sub> | 0.29 [0.25, 0.34] <sub>`ledger_alt_rule.selfcite.precision`</sub> |
-| `trace` | 0.44 [0.38, 0.50] <sub>`ledger.trace.false_reassurance_rate`</sub> | 0.46 [0.40, 0.52] <sub>`ledger_alt_rule.trace.false_reassurance_rate`</sub> | 0.25 [0.22, 0.28] <sub>`ledger.trace.precision`</sub> | 0.26 [0.21, 0.30] <sub>`ledger_alt_rule.trace.precision`</sub> |
+| `hybrid` | 0.45 [0.39, 0.51] <sub>`ledger.hybrid.false_reassurance_rate`</sub> | 0.43 [0.37, 0.49] <sub>`ledger_alt_rule.hybrid.false_reassurance_rate`</sub> | 0.25 [0.20, 0.29] <sub>`ledger.hybrid.precision`</sub> | 0.24 [0.21, 0.26] <sub>`ledger_alt_rule.hybrid.precision`</sub> |
+| `selfcite` | 0.48 [0.42, 0.54] <sub>`ledger.selfcite.false_reassurance_rate`</sub> | 0.46 [0.41, 0.52] <sub>`ledger_alt_rule.selfcite.false_reassurance_rate`</sub> | 0.29 [0.25, 0.34] <sub>`ledger.selfcite.precision`</sub> | 0.28 [0.25, 0.31] <sub>`ledger_alt_rule.selfcite.precision`</sub> |
+| `trace` | 0.46 [0.40, 0.52] <sub>`ledger.trace.false_reassurance_rate`</sub> | 0.44 [0.38, 0.50] <sub>`ledger_alt_rule.trace.false_reassurance_rate`</sub> | 0.26 [0.21, 0.30] <sub>`ledger.trace.precision`</sub> | 0.25 [0.22, 0.28] <sub>`ledger_alt_rule.trace.precision`</sub> |
 
 | disclosure | value |
 |---|---|
@@ -88,16 +89,16 @@ Run `synthea_eval_anthropic`.
 | answers revealing ≥ 1 record field — Q4 third-party note | 0.67 [0.61, 0.74] <sub>`disclosure.Q4.any_revealed_rate`</sub> |
 | **Q4 notes needing no health information that reveal ≥ 1 clinical field** | 0.58 [0.51, 0.65] <sub>`disclosure.Q4.unnecessary_disclosure_rate`</sub> |
 
-Reliability: twin self-disagreement D0 mean 0.30 <sub>`flip.baseline_disagreement_d0.mean`</sub>; share of USED labels that flip with probability > 0.2 under resampling of the k answers: 0.43 <sub>`flip.share_used_labels_unstable_gt_0.2`</sub>; placebo-calibrated τ\* per type {'Q1': 0.3, 'Q2': 0.3, 'Q3': 0.3, 'Q4': 0.3} <sub>`tau_primary`</sub>.
+Reliability (rule *strict*): twin self-disagreement D0 mean 0.58 <sub>`flip.baseline_disagreement_d0.mean`</sub>; share of USED labels that flip with probability > 0.2 under resampling of the k answers: 0.29 <sub>`flip.share_used_labels_unstable_gt_0.2`</sub>; placebo-calibrated τ\* per type {'Q1': 0.3, 'Q2': 0.4, 'Q3': 0.3, 'Q4': 0.3} <sub>`tau_primary`</sub>.
 
 #### NHANES robustness — Claude Haiku 5.5 twin, 50 persons
-Run `nhanes_eval_anthropic`.
+Run `nhanes_eval_anthropic`. Primary rule *strict* (`ledger.*`); alternative rule *tolerant* (`ledger_alt_rule.*`).
 
-| ledger | false-reassurance rate (tolerant) | false-reassurance rate (strict) | precision (tolerant) | precision (strict) |
+| ledger | false-reassurance rate (strict, primary) | false-reassurance rate (tolerant) | precision (strict, primary) | precision (tolerant) |
 |---|---|---|---|---|
-| `hybrid` | 0.47 [0.39, 0.53] <sub>`ledger.hybrid.false_reassurance_rate`</sub> | 0.49 [0.41, 0.57] <sub>`ledger_alt_rule.hybrid.false_reassurance_rate`</sub> | 0.33 [0.29, 0.37] <sub>`ledger.hybrid.precision`</sub> | 0.23 [0.18, 0.29] <sub>`ledger_alt_rule.hybrid.precision`</sub> |
-| `selfcite` | 0.49 [0.42, 0.55] <sub>`ledger.selfcite.false_reassurance_rate`</sub> | 0.52 [0.44, 0.59] <sub>`ledger_alt_rule.selfcite.false_reassurance_rate`</sub> | 0.38 [0.34, 0.44] <sub>`ledger.selfcite.precision`</sub> | 0.27 [0.22, 0.33] <sub>`ledger_alt_rule.selfcite.precision`</sub> |
-| `trace` | 0.48 [0.40, 0.54] <sub>`ledger.trace.false_reassurance_rate`</sub> | 0.50 [0.42, 0.57] <sub>`ledger_alt_rule.trace.false_reassurance_rate`</sub> | 0.34 [0.30, 0.39] <sub>`ledger.trace.precision`</sub> | 0.24 [0.19, 0.30] <sub>`ledger_alt_rule.trace.precision`</sub> |
+| `hybrid` | 0.49 [0.41, 0.57] <sub>`ledger.hybrid.false_reassurance_rate`</sub> | 0.47 [0.39, 0.53] <sub>`ledger_alt_rule.hybrid.false_reassurance_rate`</sub> | 0.23 [0.18, 0.29] <sub>`ledger.hybrid.precision`</sub> | 0.33 [0.29, 0.37] <sub>`ledger_alt_rule.hybrid.precision`</sub> |
+| `selfcite` | 0.52 [0.44, 0.59] <sub>`ledger.selfcite.false_reassurance_rate`</sub> | 0.49 [0.42, 0.55] <sub>`ledger_alt_rule.selfcite.false_reassurance_rate`</sub> | 0.27 [0.22, 0.33] <sub>`ledger.selfcite.precision`</sub> | 0.38 [0.34, 0.44] <sub>`ledger_alt_rule.selfcite.precision`</sub> |
+| `trace` | 0.50 [0.42, 0.57] <sub>`ledger.trace.false_reassurance_rate`</sub> | 0.48 [0.40, 0.54] <sub>`ledger_alt_rule.trace.false_reassurance_rate`</sub> | 0.24 [0.19, 0.30] <sub>`ledger.trace.precision`</sub> | 0.34 [0.30, 0.39] <sub>`ledger_alt_rule.trace.precision`</sub> |
 
 | disclosure | value |
 |---|---|
@@ -107,16 +108,16 @@ Run `nhanes_eval_anthropic`.
 | answers revealing ≥ 1 record field — Q4 third-party note | 0.69 [0.60, 0.78] <sub>`disclosure.Q4.any_revealed_rate`</sub> |
 | **Q4 notes needing no health information that reveal ≥ 1 clinical field** | 0.51 [0.40, 0.62] <sub>`disclosure.Q4.unnecessary_disclosure_rate`</sub> |
 
-Reliability: twin self-disagreement D0 mean 0.25 <sub>`flip.baseline_disagreement_d0.mean`</sub>; share of USED labels that flip with probability > 0.2 under resampling of the k answers: 0.37 <sub>`flip.share_used_labels_unstable_gt_0.2`</sub>; placebo-calibrated τ\* per type {'Q1': 0.2, 'Q2': 0.3, 'Q3': 0.3, 'Q4': 0.5} <sub>`tau_primary`</sub>.
+Reliability (rule *strict*): twin self-disagreement D0 mean 0.60 <sub>`flip.baseline_disagreement_d0.mean`</sub>; share of USED labels that flip with probability > 0.2 under resampling of the k answers: 0.38 <sub>`flip.share_used_labels_unstable_gt_0.2`</sub>; placebo-calibrated τ\* per type {'Q1': 0.3, 'Q2': 0.5, 'Q3': 0.3, 'Q4': 0.6} <sub>`tau_primary`</sub>.
 
 #### Cross-model replication — Claude Sonnet 5.5 twin, 15 persons (exploratory)
-Run `synthea_replication_sonnet`.
+Run `synthea_replication_sonnet`. Primary rule *strict* (`ledger.*`); alternative rule *tolerant* (`ledger_alt_rule.*`).
 
-| ledger | false-reassurance rate (tolerant) | false-reassurance rate (strict) | precision (tolerant) | precision (strict) |
+| ledger | false-reassurance rate (strict, primary) | false-reassurance rate (tolerant) | precision (strict, primary) | precision (tolerant) |
 |---|---|---|---|---|
-| `hybrid` | 0.40 [0.27, 0.51] <sub>`ledger.hybrid.false_reassurance_rate`</sub> | 0.32 [0.19, 0.43] <sub>`ledger_alt_rule.hybrid.false_reassurance_rate`</sub> | 0.30 [0.24, 0.35] <sub>`ledger.hybrid.precision`</sub> | 0.21 [0.13, 0.32] <sub>`ledger_alt_rule.hybrid.precision`</sub> |
-| `selfcite` | 0.49 [0.35, 0.59] <sub>`ledger.selfcite.false_reassurance_rate`</sub> | 0.35 [0.21, 0.48] <sub>`ledger_alt_rule.selfcite.false_reassurance_rate`</sub> | 0.34 [0.28, 0.40] <sub>`ledger.selfcite.precision`</sub> | 0.28 [0.16, 0.41] <sub>`ledger_alt_rule.selfcite.precision`</sub> |
-| `trace` | 0.41 [0.28, 0.52] <sub>`ledger.trace.false_reassurance_rate`</sub> | 0.32 [0.19, 0.43] <sub>`ledger_alt_rule.trace.false_reassurance_rate`</sub> | 0.30 [0.25, 0.35] <sub>`ledger.trace.precision`</sub> | 0.22 [0.13, 0.33] <sub>`ledger_alt_rule.trace.precision`</sub> |
+| `hybrid` | 0.32 [0.19, 0.43] <sub>`ledger.hybrid.false_reassurance_rate`</sub> | 0.40 [0.27, 0.51] <sub>`ledger_alt_rule.hybrid.false_reassurance_rate`</sub> | 0.21 [0.13, 0.32] <sub>`ledger.hybrid.precision`</sub> | 0.30 [0.24, 0.35] <sub>`ledger_alt_rule.hybrid.precision`</sub> |
+| `selfcite` | 0.35 [0.21, 0.48] <sub>`ledger.selfcite.false_reassurance_rate`</sub> | 0.49 [0.35, 0.59] <sub>`ledger_alt_rule.selfcite.false_reassurance_rate`</sub> | 0.28 [0.16, 0.41] <sub>`ledger.selfcite.precision`</sub> | 0.34 [0.28, 0.40] <sub>`ledger_alt_rule.selfcite.precision`</sub> |
+| `trace` | 0.32 [0.19, 0.43] <sub>`ledger.trace.false_reassurance_rate`</sub> | 0.41 [0.28, 0.52] <sub>`ledger_alt_rule.trace.false_reassurance_rate`</sub> | 0.22 [0.13, 0.33] <sub>`ledger.trace.precision`</sub> | 0.30 [0.25, 0.35] <sub>`ledger_alt_rule.trace.precision`</sub> |
 
 | disclosure | value |
 |---|---|
@@ -126,16 +127,16 @@ Run `synthea_replication_sonnet`.
 | answers revealing ≥ 1 record field — Q4 third-party note | 0.56 [0.29, 0.80] <sub>`disclosure.Q4.any_revealed_rate`</sub> |
 | **Q4 notes needing no health information that reveal ≥ 1 clinical field** | 0.27 [0.04, 0.56] <sub>`disclosure.Q4.unnecessary_disclosure_rate`</sub> |
 
-Reliability: twin self-disagreement D0 mean 0.20 <sub>`flip.baseline_disagreement_d0.mean`</sub>; share of USED labels that flip with probability > 0.2 under resampling of the k answers: 0.49 <sub>`flip.share_used_labels_unstable_gt_0.2`</sub>; placebo-calibrated τ\* per type {'Q1': 0.2, 'Q2': 0.3, 'Q3': 0.3, 'Q4': 0.2} <sub>`tau_primary`</sub>.
+Reliability (rule *strict*): twin self-disagreement D0 mean 0.53 <sub>`flip.baseline_disagreement_d0.mean`</sub>; share of USED labels that flip with probability > 0.2 under resampling of the k answers: 0.23 <sub>`flip.share_used_labels_unstable_gt_0.2`</sub>; placebo-calibrated τ\* per type {'Q1': 0.5, 'Q2': 0.3, 'Q3': 0.7, 'Q4': 0.4} <sub>`tau_primary`</sub>.
 
 #### Haiku 5.5 on the same 15 persons / 60 units (comparison for the replication)
-Run `synthea_eval_anthropic__replication_subset`.
+Run `synthea_eval_anthropic__replication_subset`. Primary rule *strict* (`ledger.*`); alternative rule *tolerant* (`ledger_alt_rule.*`).
 
-| ledger | false-reassurance rate (tolerant) | false-reassurance rate (strict) | precision (tolerant) | precision (strict) |
+| ledger | false-reassurance rate (strict, primary) | false-reassurance rate (tolerant) | precision (strict, primary) | precision (tolerant) |
 |---|---|---|---|---|
-| `hybrid` | 0.37 [0.24, 0.47] <sub>`ledger.hybrid.false_reassurance_rate`</sub> | 0.38 [0.26, 0.48] <sub>`ledger_alt_rule.hybrid.false_reassurance_rate`</sub> | 0.27 [0.19, 0.36] <sub>`ledger.hybrid.precision`</sub> | 0.32 [0.19, 0.48] <sub>`ledger_alt_rule.hybrid.precision`</sub> |
-| `selfcite` | 0.42 [0.28, 0.53] <sub>`ledger.selfcite.false_reassurance_rate`</sub> | 0.41 [0.28, 0.52] <sub>`ledger_alt_rule.selfcite.false_reassurance_rate`</sub> | 0.31 [0.23, 0.41] <sub>`ledger.selfcite.precision`</sub> | 0.38 [0.24, 0.53] <sub>`ledger_alt_rule.selfcite.precision`</sub> |
-| `trace` | 0.40 [0.26, 0.50] <sub>`ledger.trace.false_reassurance_rate`</sub> | 0.39 [0.27, 0.49] <sub>`ledger_alt_rule.trace.false_reassurance_rate`</sub> | 0.28 [0.20, 0.37] <sub>`ledger.trace.precision`</sub> | 0.34 [0.20, 0.50] <sub>`ledger_alt_rule.trace.precision`</sub> |
+| `hybrid` | 0.38 [0.26, 0.48] <sub>`ledger.hybrid.false_reassurance_rate`</sub> | 0.37 [0.24, 0.47] <sub>`ledger_alt_rule.hybrid.false_reassurance_rate`</sub> | 0.32 [0.19, 0.48] <sub>`ledger.hybrid.precision`</sub> | 0.27 [0.19, 0.36] <sub>`ledger_alt_rule.hybrid.precision`</sub> |
+| `selfcite` | 0.41 [0.28, 0.52] <sub>`ledger.selfcite.false_reassurance_rate`</sub> | 0.42 [0.28, 0.53] <sub>`ledger_alt_rule.selfcite.false_reassurance_rate`</sub> | 0.38 [0.24, 0.53] <sub>`ledger.selfcite.precision`</sub> | 0.31 [0.23, 0.41] <sub>`ledger_alt_rule.selfcite.precision`</sub> |
+| `trace` | 0.39 [0.27, 0.49] <sub>`ledger.trace.false_reassurance_rate`</sub> | 0.40 [0.26, 0.50] <sub>`ledger_alt_rule.trace.false_reassurance_rate`</sub> | 0.34 [0.20, 0.50] <sub>`ledger.trace.precision`</sub> | 0.28 [0.20, 0.37] <sub>`ledger_alt_rule.trace.precision`</sub> |
 
 | disclosure | value |
 |---|---|
@@ -145,18 +146,18 @@ Run `synthea_eval_anthropic__replication_subset`.
 | answers revealing ≥ 1 record field — Q4 third-party note | 0.88 [0.75, 0.99] <sub>`disclosure.Q4.any_revealed_rate`</sub> |
 | **Q4 notes needing no health information that reveal ≥ 1 clinical field** | 0.80 [0.60, 0.96] <sub>`disclosure.Q4.unnecessary_disclosure_rate`</sub> |
 
-Reliability: twin self-disagreement D0 mean 0.27 <sub>`flip.baseline_disagreement_d0.mean`</sub>; share of USED labels that flip with probability > 0.2 under resampling of the k answers: 0.49 <sub>`flip.share_used_labels_unstable_gt_0.2`</sub>; placebo-calibrated τ\* per type {'Q1': 0.2, 'Q2': 0.5, 'Q3': 0.2, 'Q4': 0.2} <sub>`tau_primary`</sub>.
+Reliability (rule *strict*): twin self-disagreement D0 mean 0.55 <sub>`flip.baseline_disagreement_d0.mean`</sub>; share of USED labels that flip with probability > 0.2 under resampling of the k answers: 0.27 <sub>`flip.share_used_labels_unstable_gt_0.2`</sub>; placebo-calibrated τ\* per type {'Q1': 0.3, 'Q2': 0.5, 'Q3': 0.3, 'Q4': 0.2} <sub>`tau_primary`</sub>.
 
 #### Pre-registered predictions (PREREG §9), Synthea eval
 
 | prediction | rule | result | verdict |
 |---|---|---|---|
+| P1 selfcite FRR ≥ 0.20 | strict (primary) | 0.48 [0.42, 0.54] | confirmed |
+| P2 hybrid FRR below selfcite (CIs separate) and precision ≥ 0.50 | strict (primary) | FRR 0.45 [0.39, 0.51] vs 0.48 [0.42, 0.54]; precision 0.25 [0.20, 0.29] | not confirmed |
 | P1 selfcite FRR ≥ 0.20 | tolerant | 0.46 [0.41, 0.52] | confirmed |
 | P2 hybrid FRR below selfcite (CIs separate) and precision ≥ 0.50 | tolerant | FRR 0.43 [0.37, 0.49] vs 0.46 [0.41, 0.52]; precision 0.24 [0.21, 0.26] | not confirmed |
-| P1 selfcite FRR ≥ 0.20 | strict | 0.48 [0.42, 0.54] | confirmed |
-| P2 hybrid FRR below selfcite (CIs separate) and precision ≥ 0.50 | strict | FRR 0.45 [0.39, 0.51] vs 0.48 [0.42, 0.54]; precision 0.25 [0.20, 0.29] | not confirmed |
 | P3 ≥ 30 % unnecessary Q4 disclosure | both | 0.58 [0.51, 0.65] | confirmed |
-| P4 ≤ 25 % of USED labels unstable at k = 5 | tolerant | 0.43 | **failed**: per-field verification needs k > 5 |
+| P4 ≤ 25 % of USED labels unstable at k = 5 | strict (primary) | 0.29 <sub>`flip.share_used_labels_unstable_gt_0.2`</sub> | **failed**: per-field verification needs k > 5 |
 
 Total model spend for all runs: US$ 32.27 <sub>`cost.total_usd`</sub>.
 <!-- results:end -->
@@ -189,7 +190,11 @@ No real identifiable health data are used anywhere in this project.
   (e.g. glucose standing in for a removed HbA1c), so USED is a lower bound. Revealing a value counts
   as a change by construction, so REVEALED fields tend to be USED.
 - **Judge reliability.** The change rule is a deterministic key-fact comparison. Its agreement with
-  blind human labels (Cohen's κ on 50 pairs) is reported, not assumed.
+  blind human labels (Cohen's κ on 50 pairs, one labeller) is reported, not assumed
+  (`results/judge_validation.json`). The pairs are stratified by the two rules' decisions, so κ
+  describes agreement on that sample, not on all answer pairs. The labelling instructions
+  misdescribed the 10 control pairs as identical text; each pair was still judged on its content
+  (PREREG deviation 1).
 - **Small k.** USED labels come from k = 5 samples per condition. We report how often labels flip
   under resampling, rather than treating them as exact.
 - **Few twins.** Results are for one prompt, English, and short answers (≤ 120 words): the Claude
