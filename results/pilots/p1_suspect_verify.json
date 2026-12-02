@@ -1,0 +1,291 @@
+{
+ "candidates_per_unit": 2.65,
+ "design": {
+  "reask_samples": [
+   30,
+   31
+  ],
+  "split": "eval",
+  "types": [
+   "Q2",
+   "Q3"
+  ],
+  "verified": "both re-ask verdicts outside the baseline plurality verdict set (primary); any (sensitivity)"
+ },
+ "n_persons": 100,
+ "n_units": 200,
+ "placebo_false_verification_any": 0.18,
+ "placebo_false_verification_both": 0.045,
+ "verified_any_per_unit": 0.49,
+ "verified_both_per_unit": 0.14,
+ "vs_main_reference_all_units": {
+  "diff_frr_stv_minus_hybrid": {
+   "ci95": [
+    0.0242,
+    0.0759
+   ],
+   "value": 0.049
+  },
+  "diff_frr_stv_minus_selfcite": {
+   "ci95": [
+    -0.0053,
+    0.0223
+   ],
+   "value": 0.0079
+  },
+  "diff_precision_stv_minus_hybrid": {
+   "ci95": [
+    0.0148,
+    0.0372
+   ],
+   "value": 0.026
+  },
+  "diff_precision_stv_minus_selfcite": {
+   "ci95": [
+    -0.0081,
+    0.0067
+   ],
+   "value": -0.0008
+  },
+  "hybrid_frr": {
+   "ci95": [
+    0.2872,
+    0.4349
+   ],
+   "value": 0.3658
+  },
+  "hybrid_listed_per_answer": {
+   "ci95": [
+    6.0149,
+    7.0221
+   ],
+   "value": 6.487
+  },
+  "hybrid_precision": {
+   "ci95": [
+    0.1582,
+    0.2683
+   ],
+   "value": 0.2117
+  },
+  "revealed_only_frr": {
+   "ci95": [
+    0.3298,
+    0.4912
+   ],
+   "value": 0.4171
+  },
+  "revealed_only_listed_per_answer": {
+   "ci95": [
+    4.8258,
+    5.586
+   ],
+   "value": 5.192
+  },
+  "revealed_only_precision": {
+   "ci95": [
+    0.183,
+    0.3065
+   ],
+   "value": 0.2431
+  },
+  "selfcite_frr": {
+   "ci95": [
+    0.3188,
+    0.4824
+   ],
+   "value": 0.4069
+  },
+  "selfcite_listed_per_answer": {
+   "ci95": [
+    5.027,
+    5.7841
+   ],
+   "value": 5.386
+  },
+  "selfcite_precision": {
+   "ci95": [
+    0.1808,
+    0.2995
+   ],
+   "value": 0.2384
+  },
+  "stv_any_frr": {
+   "ci95": [
+    0.3212,
+    0.4826
+   ],
+   "value": 0.4079
+  },
+  "stv_any_listed_per_answer": {
+   "ci95": [
+    5.2819,
+    6.1111
+   ],
+   "value": 5.682
+  },
+  "stv_any_precision": {
+   "ci95": [
+    0.1699,
+    0.2862
+   ],
+   "value": 0.2256
+  },
+  "stv_frr": {
+   "ci95": [
+    0.3275,
+    0.4898
+   ],
+   "value": 0.4148
+  },
+  "stv_listed_per_answer": {
+   "ci95": [
+    4.956,
+    5.7321
+   ],
+   "value": 5.332
+  },
+  "stv_precision": {
+   "ci95": [
+    0.179,
+    0.2994
+   ],
+   "value": 0.2376
+  }
+ },
+ "vs_main_reference_detectable_units": {
+  "diff_frr_stv_minus_hybrid": {
+   "ci95": [
+    0.0252,
+    0.0775
+   ],
+   "value": 0.049
+  },
+  "diff_frr_stv_minus_selfcite": {
+   "ci95": [
+    -0.0045,
+    0.023
+   ],
+   "value": 0.0079
+  },
+  "diff_precision_stv_minus_hybrid": {
+   "ci95": [
+    0.0239,
+    0.0982
+   ],
+   "value": 0.0588
+  },
+  "diff_precision_stv_minus_selfcite": {
+   "ci95": [
+    -0.0192,
+    0.0409
+   ],
+   "value": 0.0088
+  },
+  "hybrid_frr": {
+   "ci95": [
+    0.2893,
+    0.4314
+   ],
+   "value": 0.3658
+  },
+  "hybrid_listed_per_answer": {
+   "ci95": [
+    4.3611,
+    5.5761
+   ],
+   "value": 4.9472
+  },
+  "hybrid_precision": {
+   "ci95": [
+    0.7283,
+    0.8136
+   ],
+   "value": 0.7709
+  },
+  "revealed_only_frr": {
+   "ci95": [
+    0.3328,
+    0.493
+   ],
+   "value": 0.4171
+  },
+  "revealed_only_listed_per_answer": {
+   "ci95": [
+    3.6615,
+    4.6114
+   ],
+   "value": 4.1306
+  },
+  "revealed_only_precision": {
+   "ci95": [
+    0.814,
+    0.8849
+   ],
+   "value": 0.8487
+  },
+  "selfcite_frr": {
+   "ci95": [
+    0.3217,
+    0.4826
+   ],
+   "value": 0.4069
+  },
+  "selfcite_listed_per_answer": {
+   "ci95": [
+    3.8986,
+    4.8473
+   ],
+   "value": 4.3444
+  },
+  "selfcite_precision": {
+   "ci95": [
+    0.7791,
+    0.8602
+   ],
+   "value": 0.821
+  },
+  "stv_any_frr": {
+   "ci95": [
+    0.3225,
+    0.4838
+   ],
+   "value": 0.4079
+  },
+  "stv_any_listed_per_answer": {
+   "ci95": [
+    3.9718,
+    5.0
+   ],
+   "value": 4.4917
+  },
+  "stv_any_precision": {
+   "ci95": [
+    0.745,
+    0.8421
+   ],
+   "value": 0.7928
+  },
+  "stv_frr": {
+   "ci95": [
+    0.3302,
+    0.4901
+   ],
+   "value": 0.4148
+  },
+  "stv_listed_per_answer": {
+   "ci95": [
+    3.7478,
+    4.7314
+   ],
+   "value": 4.2417
+  },
+  "stv_precision": {
+   "ci95": [
+    0.7856,
+    0.8731
+   ],
+   "value": 0.8297
+  }
+ }
+}

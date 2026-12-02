@@ -43,3 +43,19 @@ def test_pipeline_mock_deterministic(tmp_path, monkeypatch):
     assert set(m["tau_primary"]) == {"Q1", "Q2", "Q3", "Q4"} and all(v >= 0.2 for v in m["tau_primary"].values())
     log = (tmp_path / "runlog.jsonl").read_text().splitlines()
     assert len(log) == len({json.loads(x)["key"] for x in log})  # each response generated once
+
+
+def test_budget_counts_only_paid_calls(tmp_path, monkeypatch):
+    import json as _json
+
+    from htl import twin as tw
+    from htl.config import load_config
+
+    log = tmp_path / "runlog.jsonl"
+    log.write_text("\n".join(_json.dumps(r) for r in [
+        {"backend": "anthropic", "cost_usd": 0.5, "output_tokens": 10},
+        {"backend": "mock", "cost_usd": 0.0, "output_tokens": 0},
+        {"backend": "mlx", "cost_usd": 0.0, "output_tokens": 99}]) + "\n")
+    monkeypatch.setattr(tw, "RUNLOG", log)
+    b = tw.Budget(load_config())
+    assert b.calls == 1 and b.spent == 0.5 and b.out_tokens == 10

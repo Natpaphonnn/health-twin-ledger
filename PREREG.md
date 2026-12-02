@@ -355,3 +355,10 @@ bootstrap over persons, 2,000 resamples, seed 7.
   the shortfall is reported. Metrics: all §6 metrics with τ\* calibrated within the run, and with
   the main run's τ\* as sensitivity, next to Haiku on the same persons. If the download fails, P3 is
   reported as not run.
+
+### Note — 2026-12-02 (run guard; after P1, before P2's first call)
+
+P2 was refused before submitting anything: the call-count guard (`budget.max_calls` 200,000) also
+counted 50,200 free mock calls from pipeline tests. The guards now count only paid Anthropic calls
+(123,081 so far + 34,740 planned for P2 = 157,821). Cap values are unchanged (US$ 42.27, 200,000
+calls). No analysis setting changes.

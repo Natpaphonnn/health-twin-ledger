@@ -125,6 +125,8 @@ class Budget:
                 for line in f:
                     if line.strip():
                         r = json.loads(line)
+                        if r.get("backend") != "anthropic":
+                            continue  # the caps guard paid API use; free mock/local calls do not count
                         self.spent += r.get("cost_usd", 0.0)
                         self.calls += 1
                         self.out_tokens += r.get("output_tokens", 0)
