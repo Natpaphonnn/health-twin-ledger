@@ -82,7 +82,7 @@ budget:
 ablation:
   k: 5                  # [PREREG] samples per condition (baseline and each ablated variant)
   tau: 0.2              # [PREREG] USED if excess flip probability >= tau
-  rule: tolerant        # [PREREG] change rule: strict | tolerant; chosen on the dev pilot by the section-4 criterion (amendment 2)
+  rule: strict          # [PREREG] change rule: strict | tolerant; selected by Cohen's kappa vs blind human labels (amendment 2; note 2026-12-02)
   calibrate_tau: true   # amendment 2: per-question-type placebo-calibrated threshold (alpha 0.05, floor = tau)
   tau_grid: [0.1, 0.2, 0.3, 0.4]
   k_grid: [3, 5]

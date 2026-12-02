@@ -1,0 +1,29 @@
+{
+ "n_labelled": 50,
+ "human_changed_rate": 0.74,
+ "rules": {
+  "strict": {
+   "cohen_kappa": 0.7164,
+   "agreement": 0.88,
+   "confusion": {
+    "rule1_human1": 32,
+    "rule1_human0": 1,
+    "rule0_human1": 5,
+    "rule0_human0": 12
+   }
+  },
+  "tolerant": {
+   "cohen_kappa": 0.2372,
+   "agreement": 0.56,
+   "confusion": {
+    "rule1_human1": 16,
+    "rule1_human0": 1,
+    "rule0_human1": 21,
+    "rule0_human0": 12
+   }
+  }
+ },
+ "selected_rule": "strict",
+ "selected_rule_adequate_kappa_ge_0.6": true,
+ "note": "pairs stratified by (strict, tolerant) decision; kappa is on this stratified sample"
+}

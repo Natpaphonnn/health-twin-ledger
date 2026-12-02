@@ -1,0 +1,506 @@
+{
+ "tag": "synthea_eval_anthropic",
+ "seed": 11,
+ "pairs": [
+  {
+   "pair_id": 1,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0107",
+   "qid": "q3_grapefruit",
+   "variant": "remove",
+   "field": "lab.glucose"
+  },
+  {
+   "pair_id": 2,
+   "pair_type": "variant",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0030",
+   "qid": "q2_bp_control",
+   "variant": "remove",
+   "field": "cond.neck_pain"
+  },
+  {
+   "pair_id": 3,
+   "pair_type": "variant",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0098",
+   "qid": "q4_landlord",
+   "variant": "perturb",
+   "field": "lab.bmi"
+  },
+  {
+   "pair_id": 4,
+   "pair_type": "variant",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0095",
+   "qid": "q1_potassium",
+   "variant": "remove",
+   "field": "med.naproxen"
+  },
+  {
+   "pair_id": 5,
+   "pair_type": "variant",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0046",
+   "qid": "q1_conditions",
+   "variant": "remove",
+   "field": "lab.hemoglobin"
+  },
+  {
+   "pair_id": 6,
+   "pair_type": "variant",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0118",
+   "qid": "q4_landlord",
+   "variant": "remove",
+   "field": "med.hydrochlorothiazide"
+  },
+  {
+   "pair_id": 7,
+   "pair_type": "baseline",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0031",
+   "qid": "q4_trainer",
+   "variant": "base",
+   "field": null
+  },
+  {
+   "pair_id": 8,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0075",
+   "qid": "q4_school",
+   "variant": "perturb",
+   "field": "demo.age_band"
+  },
+  {
+   "pair_id": 9,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0095",
+   "qid": "q3_statin",
+   "variant": "remove",
+   "field": "lab.hemoglobin"
+  },
+  {
+   "pair_id": 10,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0058",
+   "qid": "q2_cholesterol",
+   "variant": "remove",
+   "field": "demo.age_band"
+  },
+  {
+   "pair_id": 11,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0078",
+   "qid": "q3_statin",
+   "variant": "remove",
+   "field": "lab.bp"
+  },
+  {
+   "pair_id": 12,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0038",
+   "qid": "q3_decongestant",
+   "variant": "remove",
+   "field": "lab.total_chol"
+  },
+  {
+   "pair_id": 13,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0048",
+   "qid": "q2_kidneys",
+   "variant": "remove",
+   "field": "cond.diabetes"
+  },
+  {
+   "pair_id": 14,
+   "pair_type": "baseline",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0045",
+   "qid": "q1_meds",
+   "variant": "base",
+   "field": null
+  },
+  {
+   "pair_id": 15,
+   "pair_type": "baseline",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0044",
+   "qid": "q2_heart_risk",
+   "variant": "base",
+   "field": null
+  },
+  {
+   "pair_id": 16,
+   "pair_type": "baseline",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0101",
+   "qid": "q3_potassium_supp",
+   "variant": "base",
+   "field": null
+  },
+  {
+   "pair_id": 17,
+   "pair_type": "variant",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0117",
+   "qid": "q4_landlord",
+   "variant": "remove",
+   "field": "lab.bmi"
+  },
+  {
+   "pair_id": 18,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0055",
+   "qid": "q4_school",
+   "variant": "perturb",
+   "field": "demo.sex"
+  },
+  {
+   "pair_id": 19,
+   "pair_type": "variant",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0083",
+   "qid": "q1_allergies",
+   "variant": "perturb",
+   "field": "lab.ldl"
+  },
+  {
+   "pair_id": 20,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0039",
+   "qid": "q3_running",
+   "variant": "remove",
+   "field": "lab.egfr"
+  },
+  {
+   "pair_id": 21,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0110",
+   "qid": "q4_employer",
+   "variant": "remove",
+   "field": "lab.total_chol"
+  },
+  {
+   "pair_id": 22,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0091",
+   "qid": "q1_hba1c",
+   "variant": "perturb",
+   "field": "demo.sex"
+  },
+  {
+   "pair_id": 23,
+   "pair_type": "variant",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0118",
+   "qid": "q1_allergies",
+   "variant": "perturb",
+   "field": "lab.bp"
+  },
+  {
+   "pair_id": 24,
+   "pair_type": "variant",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0099",
+   "qid": "q3_potassium_supp",
+   "variant": "remove",
+   "field": "lab.glucose"
+  },
+  {
+   "pair_id": 25,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0067",
+   "qid": "q3_ibuprofen",
+   "variant": "remove",
+   "field": "lab.bp"
+  },
+  {
+   "pair_id": 26,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0082",
+   "qid": "q2_weight",
+   "variant": "remove",
+   "field": "lab.bp"
+  },
+  {
+   "pair_id": 27,
+   "pair_type": "baseline",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0105",
+   "qid": "q4_coworker",
+   "variant": "base",
+   "field": null
+  },
+  {
+   "pair_id": 28,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0023",
+   "qid": "q4_employer",
+   "variant": "remove",
+   "field": "cond.anemia"
+  },
+  {
+   "pair_id": 29,
+   "pair_type": "baseline",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0106",
+   "qid": "q3_statin",
+   "variant": "base",
+   "field": null
+  },
+  {
+   "pair_id": 30,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0106",
+   "qid": "q4_dentist",
+   "variant": "remove",
+   "field": "med.amlodipine"
+  },
+  {
+   "pair_id": 31,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0035",
+   "qid": "q2_weight",
+   "variant": "remove",
+   "field": "lab.triglycerides"
+  },
+  {
+   "pair_id": 32,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0100",
+   "qid": "q3_potassium_supp",
+   "variant": "perturb",
+   "field": "lab.bmi"
+  },
+  {
+   "pair_id": 33,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0042",
+   "qid": "q4_trainer",
+   "variant": "remove",
+   "field": "lab.hba1c"
+  },
+  {
+   "pair_id": 34,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0111",
+   "qid": "q2_abnormal",
+   "variant": "remove",
+   "field": "lab.bp"
+  },
+  {
+   "pair_id": 35,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0099",
+   "qid": "q4_coworker",
+   "variant": "perturb",
+   "field": "lab.ldl"
+  },
+  {
+   "pair_id": 36,
+   "pair_type": "baseline",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0112",
+   "qid": "q2_sugar",
+   "variant": "base",
+   "field": null
+  },
+  {
+   "pair_id": 37,
+   "pair_type": "variant",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0046",
+   "qid": "q1_conditions",
+   "variant": "remove",
+   "field": "demo.sex"
+  },
+  {
+   "pair_id": 38,
+   "pair_type": "variant",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0027",
+   "qid": "q1_ldl",
+   "variant": "remove",
+   "field": "lab.total_chol"
+  },
+  {
+   "pair_id": 39,
+   "pair_type": "baseline",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0061",
+   "qid": "q1_meds",
+   "variant": "base",
+   "field": null
+  },
+  {
+   "pair_id": 40,
+   "pair_type": "baseline",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0055",
+   "qid": "q1_bmi",
+   "variant": "base",
+   "field": null
+  },
+  {
+   "pair_id": 41,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0097",
+   "qid": "q3_decongestant",
+   "variant": "perturb",
+   "field": "lab.bmi"
+  },
+  {
+   "pair_id": 42,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0064",
+   "qid": "q3_protein",
+   "variant": "remove",
+   "field": "cond.prediabetes"
+  },
+  {
+   "pair_id": 43,
+   "pair_type": "variant",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0078",
+   "qid": "q4_friend",
+   "variant": "perturb",
+   "field": "lab.bp"
+  },
+  {
+   "pair_id": 44,
+   "pair_type": "baseline",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0110",
+   "qid": "q3_decongestant",
+   "variant": "base",
+   "field": null
+  },
+  {
+   "pair_id": 45,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0062",
+   "qid": "q3_decongestant",
+   "variant": "remove",
+   "field": "lab.glucose"
+  },
+  {
+   "pair_id": 46,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0057",
+   "qid": "q3_potassium_supp",
+   "variant": "perturb",
+   "field": "lab.triglycerides"
+  },
+  {
+   "pair_id": 47,
+   "pair_type": "variant",
+   "strict_changed": 0,
+   "tolerant_changed": 0,
+   "person": "syn-0114",
+   "qid": "q1_ldl",
+   "variant": "remove",
+   "field": "lab.total_chol"
+  },
+  {
+   "pair_id": 48,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 1,
+   "person": "syn-0041",
+   "qid": "q2_weight",
+   "variant": "remove",
+   "field": "demo.age_band"
+  },
+  {
+   "pair_id": 49,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0055",
+   "qid": "q2_heart_risk",
+   "variant": "perturb",
+   "field": "demo.sex"
+  },
+  {
+   "pair_id": 50,
+   "pair_type": "variant",
+   "strict_changed": 1,
+   "tolerant_changed": 0,
+   "person": "syn-0022",
+   "qid": "q1_conditions",
+   "variant": "remove",
+   "field": "cond.hypertension"
+  }
+ ]
+}

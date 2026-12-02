@@ -261,3 +261,21 @@ were computed before this amendment and are not changed by it.
 - **Analysis.** Unchanged: κ for both rules on all 50 pairs, primary rule = higher κ, tie →
   tolerant (Amendment 2), adequacy κ ≥ 0.6 (§7). The labels and this note are committed before
   `python -m htl.cli kappa` is run.
+
+### Note — 2026-12-02 (applying the κ selection of Amendment 2; after κ, before any metric was recomputed)
+
+- **κ result** (`python -m htl.cli kappa` → `results/judge_validation.json`, 50/50 pairs):
+  rule S κ = 0.716 (agreement 0.88), rule T κ = 0.237 (agreement 0.56). By Amendment 2 the
+  **primary rule is S (strict)**. It meets the §7 adequacy criterion (κ ≥ 0.6).
+- **How it is applied.** `config.yaml` `ablation.rule` is set to `strict` and the three reported
+  runs (`synthea_eval_anthropic`, `nhanes_eval_anthropic`, `synthea_replication_sonnet`) are
+  rebuilt **offline from the response cache** (no new model calls, same answers). The primary-rule
+  quantities (τ\*, USED labels, flip probability, label instability, k = 3 sensitivity and the P4
+  verdict) are then computed under S, as Amendment 2 requires ("at the threshold actually used").
+  Rule T is still reported in full as the alternative rule.
+- **Key names in `results/metrics.json` swap meaning.** From now on `ledger.*`, `tau_primary`,
+  `flip.*` and `used_prevalence` refer to rule **S**, and `ledger_alt_rule.*`, `tau_alt_rule` and
+  `used_prevalence_alt_rule` refer to rule **T** (the opposite of what Amendment 2 stated for the
+  period before the labels existed). Each run's `meta.rule` records the primary rule.
+- No other change: same answers, question set, k, τ grid, calibration, ledger variants,
+  predictions and bootstrap.
