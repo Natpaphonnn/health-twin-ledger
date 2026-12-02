@@ -69,6 +69,7 @@ python -m htl.cli budget                                               # spend s
 
 <!-- results:start -->
 Primary change rule: **strict**, selected by agreement with blind human labels (Cohen's κ strict 0.72, tolerant 0.24; `results/judge_validation.json`).
+Second, independent labeller (validation only; the primary rule is not re-selected, PREREG amendment 4; n = 50): κ vs strict 0.18 [-0.04, 0.41] <sub>`labeller2_vs_rule.strict.cohen_kappa`</sub>, vs tolerant 0.22 [-0.06, 0.49] <sub>`labeller2_vs_rule.tolerant.cohen_kappa`</sub>; κ between the two humans 0.21 [0.02, 0.42] <sub>`labeller2_vs_labeller1.cohen_kappa`</sub> (`results/judge_validation_labeller2.json`).
 
 Values: point estimate [95 % bootstrap CI over persons]. Keys refer to `results/metrics.json → runs.<run>.metrics.<key>` and are listed in `results/numbers_map.md`.
 
@@ -198,7 +199,13 @@ No real identifiable health data are used anywhere in this project.
   (`results/judge_validation.json`). The pairs are stratified by the two rules' decisions, so κ
   describes agreement on that sample, not on all answer pairs. The labelling instructions
   misdescribed the 10 control pairs as identical text; each pair was still judged on its content
-  (PREREG deviation 1).
+  (PREREG deviation 1). A second, independent human labelled the same pairs blind (PREREG
+  amendment 4, validation only). They agreed poorly with both rules **and with Nat** (results
+  section above; `results/judge_validation_labeller2.json`), and marked far fewer pairs as
+  changed, mostly where a single value appears in one answer but not the other. So the strict
+  rule's adequacy is **not confirmed** by a second human, and the rubric itself does not yet give
+  a reliable human reference. Sharpening it and adding labellers comes before any further rule
+  validation.
 - **Choice of the primary rule.** The original pre-registration (§4, commit `e44a2e4`) chose the
   rule by the twin's self-disagreement on the dev split, and on the dev pilot that criterion picked
   the tolerant rule. Amendment 2 (commit `7f977bf`), written after the dev pilot but before any

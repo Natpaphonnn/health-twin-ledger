@@ -23,7 +23,7 @@
   "calls": 208021,
   "total_usd": 36.1102
  },
- "generated": "2026-12-02T06:14:11+00:00",
+ "generated": "2026-12-02T06:17:43+00:00",
  "runs": {
   "nhanes_eval_anthropic": {
    "meta": {

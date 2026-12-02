@@ -3,7 +3,7 @@
 Every number in README / proposal / video must appear here. Each row: the key in
 `results/metrics.json`, its value (95% bootstrap CI over persons), and how it was produced.
 
-Generated 2026-12-02T06:14:11+00:00 by `make eval` → `python -m htl.cli report` (`htl/report.py` → `htl/metrics.py:all_metrics`).
+Generated 2026-12-02T06:17:43+00:00 by `make eval` → `python -m htl.cli report` (`htl/report.py` → `htl/metrics.py:all_metrics`).
 
 ## run `synthea_eval_anthropic`
 
@@ -1863,6 +1863,55 @@ Produced by `python -m htl.cli kappa` (`htl/judge_validation.py:kappa_report`) f
 | `rules.tolerant.confusion.rule0_human0` | 12 | – |
 | `selected_rule` | strict | – |
 | `selected_rule_adequate_kappa_ge_0.6` | True | – |
+
+## judge validation, second labeller (validation only, PREREG amendment 4)
+
+Produced by `python -m htl.cli kappa2` (`htl/judge_validation.py:kappa2_report`) from the blind labels in `data/labels/judge_pairs_labeller2.csv` and the rule decisions in `data/labels/judge_pairs_key.json`; keys refer to `results/judge_validation_labeller2.json`. pairs stratified by (strict, tolerant) decision; kappa describes this sample. CIs: percentile bootstrap over pairs, 2000 resamples, seed 7
+
+| key (results/judge_validation_labeller2.json → …) | value | 95% CI |
+|---|---|---|
+| `labeller` | labeller 2 | – |
+| `n_rows` | 50 | – |
+| `n_labelled` | 50 | – |
+| `n_excluded_not_0_or_1` | 0 | – |
+| `human_changed_rate` | 0.38 | – |
+| `labeller2_vs_rule.strict.n` | 50 | – |
+| `labeller2_vs_rule.strict.cohen_kappa` | 0.1828 | -0.0401 – 0.4131 |
+| `labeller2_vs_rule.strict.agreement` | 0.56 | – |
+| `labeller2_vs_rule.strict.confusion.rule1_l2_1` | 15 | – |
+| `labeller2_vs_rule.strict.confusion.rule1_l2_0` | 18 | – |
+| `labeller2_vs_rule.strict.confusion.rule0_l2_1` | 4 | – |
+| `labeller2_vs_rule.strict.confusion.rule0_l2_0` | 13 | – |
+| `labeller2_vs_rule.tolerant.n` | 50 | – |
+| `labeller2_vs_rule.tolerant.cohen_kappa` | 0.2201 | -0.0553 – 0.4898 |
+| `labeller2_vs_rule.tolerant.agreement` | 0.64 | – |
+| `labeller2_vs_rule.tolerant.confusion.rule1_l2_1` | 9 | – |
+| `labeller2_vs_rule.tolerant.confusion.rule1_l2_0` | 8 | – |
+| `labeller2_vs_rule.tolerant.confusion.rule0_l2_1` | 10 | – |
+| `labeller2_vs_rule.tolerant.confusion.rule0_l2_0` | 23 | – |
+| `labeller2_vs_labeller1.n` | 50 | – |
+| `labeller2_vs_labeller1.cohen_kappa` | 0.2109 | 0.0231 – 0.4222 |
+| `labeller2_vs_labeller1.agreement` | 0.56 | – |
+| `labeller2_vs_labeller1.confusion.l1_1_l2_1` | 17 | – |
+| `labeller2_vs_labeller1.confusion.l1_1_l2_0` | 20 | – |
+| `labeller2_vs_labeller1.confusion.l1_0_l2_1` | 2 | – |
+| `labeller2_vs_labeller1.confusion.l1_0_l2_0` | 11 | – |
+| `labeller1_vs_rule.strict.n` | 50 | – |
+| `labeller1_vs_rule.strict.cohen_kappa` | 0.7164 | 0.4782 – 0.9049 |
+| `labeller1_vs_rule.strict.agreement` | 0.88 | – |
+| `labeller1_vs_rule.strict.confusion.rule1_l1_1` | 32 | – |
+| `labeller1_vs_rule.strict.confusion.rule1_l1_0` | 1 | – |
+| `labeller1_vs_rule.strict.confusion.rule0_l1_1` | 5 | – |
+| `labeller1_vs_rule.strict.confusion.rule0_l1_0` | 12 | – |
+| `labeller1_vs_rule.tolerant.n` | 50 | – |
+| `labeller1_vs_rule.tolerant.cohen_kappa` | 0.2372 | 0.0714 – 0.4327 |
+| `labeller1_vs_rule.tolerant.agreement` | 0.56 | – |
+| `labeller1_vs_rule.tolerant.confusion.rule1_l1_1` | 16 | – |
+| `labeller1_vs_rule.tolerant.confusion.rule1_l1_0` | 1 | – |
+| `labeller1_vs_rule.tolerant.confusion.rule0_l1_1` | 21 | – |
+| `labeller1_vs_rule.tolerant.confusion.rule0_l1_0` | 12 | – |
+| `strict_adequacy_confirmed_by_labeller2_kappa_ge_0.6` | False | – |
+| `primary_rule` | strict (unchanged: these labels are validation only, PREREG amendment 4) | – |
 
 ## exploratory pilot `p1_suspect_verify` (PREREG amendment 5; not confirmatory)
 
