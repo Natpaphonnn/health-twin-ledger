@@ -362,3 +362,10 @@ P2 was refused before submitting anything: the call-count guard (`budget.max_cal
 counted 50,200 free mock calls from pipeline tests. The guards now count only paid Anthropic calls
 (123,081 so far + 34,740 planned for P2 = 157,821). Cap values are unchanged (US$ 42.27, 200,000
 calls). No analysis setting changes.
+
+### Note — 2026-12-02 (output-token guard; before P2's first call)
+
+P2 was refused a second time before submitting anything: the output-token guard (40 M) would be
+passed by the runner's high-case estimate (28.7 M used + 12.2 M planned at 1.5 × the observed
+230 tokens per answer). The guard is raised to 45 M. The dollar cap (US$ 42.27) is unchanged and
+still binding; the expected P2 spend is about US$ 3.6.

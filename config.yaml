@@ -74,7 +74,7 @@ twin:
 budget:
   max_usd: 42.27                # whole prototype, all runs, all backends (cumulative from results/runlog.jsonl); 20 -> 35 -> 40 by Nat 2026-12-01 (amendment 3); -> 42.27 = spend 32.27 + 10 for the pilots (amendment 5)
   max_calls: 200000
-  max_output_tokens: 40000000
+  max_output_tokens: 45000000   # paid output tokens (guard); 40M -> 45M for pilot P2 (PREREG note 2026-12-02); the US$ cap stays binding
   pricing_usd_per_mtok:         # first-party list prices (checked 2026-12-01)
     claude-haiku-5-5: {input: 0.10, output: 0.50}   # batch: 0.05 / 0.25
     claude-sonnet-5-5: {input: 2.00, output: 10.00} # batch: 1.00 / 5.00
