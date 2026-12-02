@@ -56,7 +56,7 @@ def counts(src: Path) -> dict:
                 r = json.loads(line)
                 person = (r.get("meta") or {}).get("person") or r.get("meta_person") or ""
                 src_ = ("nhanes" if person.startswith("nh") else "synthea" if person.startswith("syn")
-                        else "smoke_test" if (r.get("meta") or {}).get("smoke") else "other")
+                        else "smoke_test" if (r.get("meta") or {}).get("smoke") or r.get("meta_smoke") else "other")
                 by[f"{r.get('backend')}:{r.get('model')}:{src_}"] += 1
     return dict(sorted(by.items()))
 
