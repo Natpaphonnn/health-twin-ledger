@@ -6,7 +6,7 @@ has no fallback. Run every command below from the repository root.
 ## 1. Is it still running? How far along is it?
 
 ```bash
-pgrep -fl "htl.cli eval.*pilot_p3_mlx"        # prints a line if the run is alive
+pgrep -fl '^[^ ]*[Pp]ython[0-9.]* -m htl.cli eval .*pilot_p3_mlx'   # prints a line only if the run is alive
 .venv/bin/python scripts/p3_progress.py         # persons done / 10, answers done / 5,540, ETA, time box left
 ```
 
@@ -28,7 +28,9 @@ caffeinate -i env HF_HUB_OFFLINE=1 .venv/bin/python -m htl.cli eval --source syn
 - **A half-written last line is safe.** It is skipped with a `[warn] … skipped 1 unreadable line`
   message. The next answer starts on a new line.
 - **Two runs cannot share the cache.** A second run started while one is alive stops at once with
-  "another run is already generating into …".
+  "another run is already generating into …". Exception: the first P3 process (PID 87556, started
+  before the lock existed) does not hold the lock, so check `pgrep` before resuming while it may
+  still be alive.
 - **Sleep.** `caffeinate -i` keeps the Mac from idle sleep for the length of the run. On battery,
   closing the lid still sleeps it; sleep pauses the run but does not lose anything.
 - **Network.** `HF_HUB_OFFLINE=1` stops any download: the weights are already in the local Hugging
