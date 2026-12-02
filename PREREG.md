@@ -369,3 +369,12 @@ P2 was refused a second time before submitting anything: the output-token guard 
 passed by the runner's high-case estimate (28.7 M used + 12.2 M planned at 1.5 × the observed
 230 tokens per answer). The guard is raised to 45 M. The dollar cap (US$ 42.27) is unchanged and
 still binding; the expected P2 spend is about US$ 3.6.
+
+### Note — 2026-12-02 (labeller 2 provenance; labels committed before `kappa2` is run)
+
+Labeller 2 is a real person, not Nat, who used no AI help (including no Gemini in Google Sheets)
+and read the instructions (confirmed by Nat). They filled a Google Sheets copy of the blank sheet;
+Claude transcribed the labels into `data/labels/judge_pairs_labeller2.csv`. Checked field by field:
+pair ids, questions and answers are identical to the blank sheet; `material_change` is filled for
+50/50 pairs (19 × 1, 31 × 0); no notes. Scoring follows Amendment 4 unchanged; the primary rule is
+not revisited.
